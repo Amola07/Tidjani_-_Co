@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TIDJANI &amp; Co · Proposition 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f0ea;--ink:#141414;--mu:#6f6a62;--line:#ddd6ca;--card:#e9e3d8;--or:#ff5a1f;--pad:20px;--bar:74px;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:70px;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img,video{display:block}
+.d{font-family:Archivo,Inter,sans-serif;font-weight:900;font-stretch:68%;text-transform:uppercase;line-height:.86}
+.d em{font-style:normal;color:var(--or)}
+.k{font:600 11px/1 Inter;letter-spacing:.2em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:600 15px Inter}
+.btn.or{background:var(--or);color:#fff}.btn.wh{background:#fff;color:var(--ink)}.btn.ink{background:var(--ink);color:#fff}
+.btn svg{width:19px;height:19px}
+
+/* loader: black screen, construction animation */
+#ld{position:fixed;inset:0;z-index:90;background:#000;display:grid;place-items:center;transition:opacity .7s,visibility .7s;animation:ldoff 0s 90s forwards}
+#ld.out{opacity:0;visibility:hidden}@keyframes ldoff{to{opacity:0;visibility:hidden}}
+#ld .in{display:grid;justify-items:center;gap:22px;width:210px;color:#f3efe8}
+#ld svg{width:190px;overflow:visible}
+#ld .b{fill:#6b6760;animation:br 3s cubic-bezier(.3,.7,.3,1) infinite both}#ld .b.o{fill:var(--or)}
+@keyframes br{0%{transform:translateY(-46px);opacity:0}9%{opacity:1}16%,84%{transform:none;opacity:1}94%,100%{transform:none;opacity:0}}
+#ld .hook{animation:hk 3s ease-in-out infinite}@keyframes hk{0%,100%{transform:translateY(0)}50%{transform:translateY(16px)}}
+#ld .brand{font:900 15px/1 Archivo;font-stretch:80%;letter-spacing:.16em;text-transform:uppercase}
+#ld .ln{width:100%;height:2px;background:#26262a}#ld .ln i{display:block;height:100%;background:var(--or);transform-origin:left;transform:scaleX(0);transition:transform .3s}
+#ld .n{font:500 12px/1 Inter;color:#8e8a83;letter-spacing:.08em;font-variant-numeric:tabular-nums;margin-top:-10px}
+
+/* header + bottom bar: hidden while the film plays */
+.hd{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) var(--pad) 12px;background:rgba(243,240,234,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.brand{font:900 17px/1 Archivo;font-stretch:80%;letter-spacing:.06em;text-transform:uppercase}.brand i{font-style:normal;color:var(--or)}
+.burger{width:46px;height:46px;display:grid;place-items:center}.burger i{display:block;width:26px;height:2px;background:currentColor;box-shadow:0 7px currentColor}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(243,240,234,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.bar .btn{min-height:50px}
+.hd,.bar{transition:transform .7s var(--e),opacity .7s}
+body.film .hd{transform:translateY(-100%);opacity:0;pointer-events:none}
+body.film .bar{transform:translateY(100%);opacity:0;pointer-events:none}
+.menu{position:fixed;inset:0;overflow:hidden;z-index:60;background:var(--or);color:var(--ink);padding:calc(16px + env(safe-area-inset-top)) var(--pad) 28px;display:flex;flex-direction:column;clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.8,0,.15,1);visibility:hidden}
+.menu.open{clip-path:inset(0);visibility:visible}
+.menu .x{align-self:flex-end;width:46px;height:46px;font-size:30px;line-height:1}
+.menu nav{margin-top:18px;display:flex;flex-direction:column}
+.menu nav a{font-size:15vw;padding:4px 0}
+.menu .mf{margin-top:auto;display:grid;gap:10px}
+
+/* ---------- the film ---------- */
+#film{position:relative;height:100svh;background:#000}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
+.stage video,.stage .po{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mark{position:absolute;z-index:6;left:var(--pad);top:calc(16px + env(safe-area-inset-top));color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.35);transition:opacity .5s}
+/* the name, cut out of the film */
+.knock{position:absolute;inset:0;z-index:5;background:var(--bg);color:#000;mix-blend-mode:screen;display:flex;flex-direction:column;justify-content:center;align-items:center;will-change:transform}
+.knock .d{white-space:nowrap;width:max-content;font-size:25vw;line-height:.82}
+.skip{position:absolute;z-index:7;right:var(--pad);top:calc(12px + env(safe-area-inset-top));color:#fff;padding:12px 0 12px 16px;text-shadow:0 1px 8px rgba(0,0,0,.4);transition:opacity .4s}
+.fin .again{display:inline-flex;margin-top:14px;font:600 12px Inter;letter-spacing:.14em;text-transform:uppercase;color:#fff;padding:10px 0;opacity:.85}
+.hint{position:absolute;z-index:6;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink);transition:opacity .4s}
+.hint span{width:1px;height:40px;background:var(--ink);animation:sc 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes sc{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+/* chapter rail */
+.rail{position:absolute;z-index:6;right:12px;top:50%;transform:translateY(-50%);display:grid;gap:14px;transition:opacity .5s}
+.rail b{display:block;font:600 10px/1 Inter;letter-spacing:.12em;color:rgba(255,255,255,.55);text-align:right;text-shadow:0 1px 8px rgba(0,0,0,.4);transition:color .3s}
+.rail b::after{content:"";display:inline-block;width:10px;height:2px;margin-left:6px;vertical-align:middle;background:currentColor;transition:width .3s}
+.rail b.on{color:#fff}.rail b.on::after{width:22px;background:var(--or)}
+.tag{position:absolute;z-index:6;left:var(--pad);top:calc(54px + env(safe-area-inset-top));color:#fff;background:rgba(0,0,0,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:9px 12px;border-radius:999px;opacity:0;transition:opacity .4s}
+.tag i{font-style:normal;color:var(--or)}
+/* scene text: extruded letters that live in the shot */
+.fx{position:absolute;z-index:4;left:0;right:0;pointer-events:none;will-change:transform,opacity;opacity:0}
+.x3{color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.18),0 2px 28px rgba(0,0,0,.38)}
+.x3 .d em{color:#fff;font-weight:300;font-stretch:75%}
+.sub{display:block;margin-top:14px;font:600 11px/1.5 Inter;letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.sub i{font-style:normal;color:var(--or)}
+.tx{padding:0 var(--pad);filter:drop-shadow(0 2px 16px rgba(0,0,0,.42))}
+.tx.x3,.tx .sub{text-shadow:none}
+.tx.m{top:30%}.tx.t{top:19%}.tx.b{bottom:calc(13% + env(safe-area-inset-bottom))}
+.tx.c{top:0;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.tx .ln{display:block;font-size:13vw;line-height:.94;padding:.16em .3em .08em;margin:-.16em -.3em -.08em}
+.tx.cap .ln{font-size:9.4vw}
+.tx .w{display:inline-block;will-change:transform}
+.sb{display:flex;align-items:center;gap:12px;margin-top:18px}
+.tx.c .sb{justify-content:center}
+.sb b{flex:none;width:30px;height:2px;background:var(--or);transform:scaleX(0);transform-origin:left}
+.sb .sub{margin:0}
+.sb p{margin:0;font:500 15px/1.4 Inter;max-width:300px;text-shadow:0 1px 12px rgba(0,0,0,.55)}
+.tx.cap .sb{align-items:flex-start}.tx.cap .sb b{margin-top:.7em}
+.flash{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;mix-blend-mode:screen;background:radial-gradient(120% 70% at 50% 42%,rgba(255,246,232,.95),rgba(255,214,170,.55) 45%,rgba(255,190,140,0) 80%)}
+.flash.eve{background:radial-gradient(120% 70% at 50% 55%,rgba(255,196,130,.85),rgba(255,120,60,.4) 45%,rgba(255,110,50,0) 80%)}
+#v{transform-origin:50% 45%}
+/* transitions that hide the generator's dissolves */
+.strips{position:absolute;inset:0;z-index:5;display:flex;pointer-events:none}
+.strips i{flex:1;height:100%;background:var(--or);transform:translateY(-101%)}
+.strips i:nth-child(even){background:#ff6a30}
+.strips.k i{background:var(--ink)}.strips.k i:nth-child(even){background:#1d1d1f}
+.strips .lb{position:absolute;inset:0;display:grid;place-items:center;color:#fff;opacity:0}
+.strips .lb .d{font-size:24vw}
+.bigT{position:absolute;inset:0;z-index:5;display:grid;place-items:center;pointer-events:none;opacity:0}
+.bigT .d{font-size:60vw;color:var(--bg);line-height:1;will-change:transform}
+/* finale */
+.fin{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;justify-content:space-between;padding:calc(70px + env(safe-area-inset-top)) var(--pad) calc(var(--bar) + 22px + env(safe-area-inset-bottom));pointer-events:none;opacity:0}
+.fin.on{pointer-events:auto}
+.fin .logo{font-size:23vw;color:#fff;line-height:.82}
+.fin .logo .sl{display:block;overflow:hidden}
+.fin .logo .sl span{display:block}
+.fin .lo{color:#fff}
+.fin .lo .d{font-size:8.6vw;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+.fin .lo p{margin-top:10px;font:500 15px/1.4 Inter;max-width:320px;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.fin .bt{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.vig{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 62%,rgba(0,0,0,.5));opacity:.8}
+
+/* ---------- after the film ---------- */
+.intro{background:var(--or);color:var(--ink);padding:90px var(--pad) 70px}
+.intro .big{font-size:14vw;margin-top:14px}
+.intro p{font:500 18px/1.45 Inter;margin-top:22px;max-width:520px}
+.sec{padding:84px var(--pad) 30px}
+.sec h2{font-size:16vw;margin-top:12px}
+.sec .lead{color:#55514a;margin-top:16px;max-width:560px}
+.note{display:block;margin-top:14px;font-size:12.5px;color:var(--mu)}
+.cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px var(--pad) 8px;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.card{flex:0 0 78vw;scroll-snap-align:center;background:#fff;border-radius:22px;overflow:hidden}
+.card .im{height:48vw;position:relative;background:var(--card)}
+.card .im img{width:100%;height:100%;object-fit:cover}
+.card .im b{position:absolute;left:14px;bottom:8px;font-size:20vw;color:#fff;line-height:.8;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.card .tx{padding:16px 18px 22px}.card h3{font-size:8.5vw}.card p{color:#5f5a52;font-size:14.5px;margin-top:8px}
+.nav2{display:flex;gap:10px;padding:14px var(--pad) 0}
+.nav2 button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);font-size:18px}
+.rows{margin-top:26px;border-top:1.5px solid var(--ink)}
+.rows a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.rows b{font-size:11vw}.rows small{display:block;font:500 13px Inter;color:var(--mu);margin-top:6px;text-transform:none}
+.rows i{width:46px;height:46px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;flex:none;font-style:normal;font-size:20px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:26px}
+.gal div{aspect-ratio:3/4;border-radius:14px;background:repeating-linear-gradient(135deg,#e7e1d6 0 14px,#ede8df 14px 28px);display:grid;place-items:center;color:var(--mu);font-size:12px}
+.gal div:first-child{grid-column:span 2;aspect-ratio:16/10}
+.qs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:26px calc(var(--pad) * -1) 0;padding:0 var(--pad);scrollbar-width:none}
+.qs figure{flex:0 0 82vw;scroll-snap-align:center;background:var(--ink);color:#f3efe8;border-radius:22px;padding:24px}
+.qs blockquote{font:500 19px/1.35 Inter}.qs figcaption{margin-top:16px;font-size:13px;color:#a7a29a}.qs .st{color:var(--or);letter-spacing:.2em;margin-bottom:12px}
+.faq{margin-top:26px;border-top:1.5px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font:600 17px/1.3 Inter;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--or);font-size:24px;line-height:.9;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{padding:0 0 18px;color:#55514a}
+.cta{background:var(--ink);color:#f3efe8;padding:90px var(--pad) 60px;margin-top:60px}
+.cta .big{font-size:19vw}.cta .big em{color:var(--or)}
+.cta form{display:grid;gap:10px;margin-top:34px}
+.cta label{display:grid;gap:6px;font:600 12px Inter;letter-spacing:.1em;text-transform:uppercase;color:#bdb7ad}
+.cta input,.cta select,.cta textarea{font:16px Inter;padding:15px 16px;border-radius:14px;border:0;background:#26262a;color:#f3efe8}
+.cta textarea{min-height:90px;resize:vertical}
+.info{margin-top:34px;border-top:1px solid #34343a}
+.info div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #34343a;font-size:15px}.info span{color:#a7a29a}
+.foot{padding:30px var(--pad) calc(var(--bar) + 30px);display:flex;justify-content:space-between;color:var(--mu);font-size:12.5px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s var(--e)}.rv.in{opacity:1;transform:none}
+@media (min-width:700px){:root{--pad:48px}
+  .knock .d{font-size:14vw}.tx .ln{font-size:9vw}.tx.cap .ln{font-size:6vw}
+  .fin .logo{font-size:12vw}.fin .lo .d{font-size:6vw}.intro .big,.sec h2,.cta .big{font-size:9vw}.card{flex-basis:380px}.card .im{height:230px}.card .im b{font-size:90px}.card h3{font-size:40px}.rows b{font-size:6vw}.qs figure{flex-basis:420px}.menu nav a{font-size:8vw}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="film">
+
+<div id="ld" role="status" aria-live="polite">
+  <div class="in">
+    <svg viewBox="0 -20 150 100" aria-hidden="true"><g stroke="#f3efe8" stroke-width="1.2" fill="none" stroke-linejoin="round"><path d="M112 78V-2M118 78V-2M118 78L112 70M112 70L118 62M118 62L112 54M112 54L118 46M118 46L112 38M112 38L118 30M118 30L112 22M112 22L118 14M118 14L112 6M112 6L118 -2"/><path d="M30 -2H146M30 -6H118M115 -2V-16M115 -16L34 -6M115 -16L144 -2"/><path d="M106 78h18"/></g><rect x="136" y="-2" width="10" height="9" fill="#f3efe8"/><rect x="118" y="0" width="7" height="6" fill="#ff5a1f"/><g class="hook"><rect x="56" y="-4" width="6" height="3" fill="#f3efe8"/><path d="M59 -1v16" stroke="#f3efe8" stroke-width=".8"/><path d="M55 15h8v4h-8z" fill="#ff5a1f"/></g><rect class="b" x="0.0" y="69.0" width="16.0" height="8" rx="1" style="animation-delay:0.00s"/><rect class="b" x="18.0" y="69.0" width="16.0" height="8" rx="1" style="animation-delay:0.06s"/><rect class="b" x="36.0" y="69.0" width="16.0" height="8" rx="1" style="animation-delay:0.11s"/><rect class="b" x="54.0" y="69.0" width="16.0" height="8" rx="1" style="animation-delay:0.17s"/><rect class="b" x="72.0" y="69.0" width="16.0" height="8" rx="1" style="animation-delay:0.22s"/><rect class="b" x="0.0" y="59.0" width="7.0" height="8" rx="1" style="animation-delay:0.28s"/><rect class="b" x="9.0" y="59.0" width="16.0" height="8" rx="1" style="animation-delay:0.33s"/><rect class="b" x="27.0" y="59.0" width="16.0" height="8" rx="1" style="animation-delay:0.39s"/><rect class="b" x="45.0" y="59.0" width="16.0" height="8" rx="1" style="animation-delay:0.44s"/><rect class="b" x="63.0" y="59.0" width="16.0" height="8" rx="1" style="animation-delay:0.49s"/><rect class="b" x="81.0" y="59.0" width="11.0" height="8" rx="1" style="animation-delay:0.55s"/><rect class="b" x="0.0" y="49.0" width="16.0" height="8" rx="1" style="animation-delay:0.60s"/><rect class="b" x="18.0" y="49.0" width="16.0" height="8" rx="1" style="animation-delay:0.66s"/><rect class="b o" x="36.0" y="49.0" width="16.0" height="8" rx="1" style="animation-delay:0.71s"/><rect class="b" x="54.0" y="49.0" width="16.0" height="8" rx="1" style="animation-delay:0.77s"/><rect class="b" x="72.0" y="49.0" width="16.0" height="8" rx="1" style="animation-delay:0.82s"/><rect class="b" x="0.0" y="39.0" width="7.0" height="8" rx="1" style="animation-delay:0.88s"/><rect class="b" x="9.0" y="39.0" width="16.0" height="8" rx="1" style="animation-delay:0.94s"/><rect class="b" x="27.0" y="39.0" width="16.0" height="8" rx="1" style="animation-delay:0.99s"/><rect class="b" x="45.0" y="39.0" width="16.0" height="8" rx="1" style="animation-delay:1.04s"/><rect class="b" x="63.0" y="39.0" width="16.0" height="8" rx="1" style="animation-delay:1.10s"/><rect class="b" x="81.0" y="39.0" width="11.0" height="8" rx="1" style="animation-delay:1.16s"/><rect class="b" x="0.0" y="29.0" width="16.0" height="8" rx="1" style="animation-delay:1.21s"/><rect class="b" x="18.0" y="29.0" width="16.0" height="8" rx="1" style="animation-delay:1.26s"/><rect class="b" x="36.0" y="29.0" width="16.0" height="8" rx="1" style="animation-delay:1.32s"/><rect class="b" x="54.0" y="29.0" width="16.0" height="8" rx="1" style="animation-delay:1.38s"/><rect class="b" x="72.0" y="29.0" width="16.0" height="8" rx="1" style="animation-delay:1.43s"/><path d="M-4 78.5h154" stroke="#f3efe8" stroke-width="1.1"/></svg>
+    <div class="brand">Tidjani &amp; Co</div>
+    <div class="ln"><i id="ldL"></i></div>
+    <div class="n" id="ldN">Chargement…</div>
+  </div>
+</div>
+
+<header class="hd">
+  <a class="brand" href="#film">Tidjani <i>&amp;</i> Co</a>
+  <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><i></i></button>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+  <button class="x" id="mclose" aria-label="Fermer le menu">×</button>
+  <nav class="d"><a href="#film">Le film</a><a href="#metiers">Métiers</a><a href="#location">Location</a><a href="#faq">Questions</a><a href="#contact">Contact</a></nav>
+  <div class="mf"><a class="btn ink" href="https://wa.me/22900000000">Écrire sur WhatsApp</a><a class="btn wh" href="tel:+22900000000">Appeler +229 00 00 00 00</a></div>
+</div>
+
+<section id="film" aria-label="Film : du terrain à la clé, un vol de drone sur un chantier TIDJANI &amp; Co">
+  <div class="stage" id="stage">
+    <img class="po" id="po" src="first.webp" alt="Vol de drone au-dessus d'un terrain de chantier à Cotonou">
+    <video id="v" muted playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
+    <div class="vig"></div>
+
+    <div class="fx tx x3 m" data-in="0.6" data-out="4.6" data-m="t"><span class="ln d">Préparer</span><span class="ln d"><em>le terrain.</em></span><div class="sb"><b></b><span class="sub">Terrassement <i>·</i> Engins de chantier</span></div></div>
+    <div class="fx tx x3 m" data-in="5.0" data-out="9.8" data-m="t"><span class="ln d">Des fondations</span><span class="ln d"><em>solides.</em></span><div class="sb"><b></b><span class="sub">Étude de sol <i>·</i> Béton armé</span></div></div>
+    <div class="fx tx x3 b" data-in="10.4" data-out="15.3" data-m="t"><span class="ln d">Bâtir</span><span class="ln d"><em>avec</em></span><span class="ln d">précision.</span><div class="sb"><b></b><span class="sub">Gros œuvre <i>·</i> Immeubles <i>·</i> Villas</span></div></div>
+    <div class="flash" data-in="14.95" data-out="16.45" data-m="whip"></div>
+    <div class="fx tx x3 t" data-in="18.0" data-out="22.7" data-m="t"><span class="ln d">Concevoir</span><span class="ln d"><em>l'exception.</em></span><div class="sb"><b></b><span class="sub">Architecture <i>·</i> Plans <i>·</i> Permis</span></div></div>
+    <div class="bigT" data-in="22.73" data-out="24.41" data-m="bigT"><span class="d" id="bT">T</span></div>
+    <div class="fx tx x3 b cap" data-in="24.4" data-out="28.9" data-m="t"><span class="ln d">Pensée par</span><span class="ln d">nos architectes.</span><div class="sb"><b></b><p>Réalisée par nos propres équipes, sans intermédiaire.</p></div></div>
+    <div class="fx tx x3 c" data-in="29.2" data-out="32.6" data-m="t"><span class="ln d">L'intérieur,</span><span class="ln d"><em>sur mesure.</em></span></div>
+    <div class="fx tx x3 t" data-in="33.0" data-out="37.6" data-m="t"><span class="ln d">Chaque détail</span><span class="ln d"><em>à sa place.</em></span><div class="sb"><b></b><span class="sub">Design intérieur <i>·</i> Mobilier <i>·</i> Lumière</span></div></div>
+    <div class="fx tx x3 c" data-in="37.9" data-out="40.8" data-m="t"><span class="ln d">Livré</span><span class="ln d"><em>clés en main.</em></span></div>
+    <div class="flash eve" data-in="40.75" data-out="42.35" data-m="whip"></div>
+
+    <div class="tag k" id="tag"></div>
+    <div class="rail" id="rail"><b>01</b><b>02</b><b>03</b><b>04</b><b>05</b></div>
+
+    <div class="fin" id="fin">
+      <div class="logo d" aria-label="TIDJANI &amp; Co"><span class="sl"><span>Tidjani</span></span><span class="sl"><span><em>&amp;</em> Co</span></span></div>
+      <div class="lo">
+        <div class="d">Construisez la maison <em style="color:var(--or)">de vos rêves.</em></div>
+        <p>Du terrain à la remise des clés : un seul interlocuteur, nos propres équipes, notre propre matériel.</p>
+        <div class="bt"><a class="btn or" href="https://wa.me/22900000000?text=Bonjour%2C%20je%20souhaite%20un%20devis">Demander un devis</a><a class="btn wh" href="#metiers">Nos métiers</a></div>
+        <button class="again" id="again">↻ Revoir le film</button>
+      </div>
+    </div>
+
+    <div class="knock" id="knock" aria-hidden="true"><div class="d" id="kt1">T<span id="kI">I</span>DJANI</div><div class="d" id="kt2">&amp; Co</div></div>
+    <div class="mark brand" id="mark">Tidjani <i>&amp;</i> Co</div>
+    <button class="skip k" id="skip">Passer ›</button>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="k">Ce que vous venez de voir</div>
+  <p class="big d rv">Un seul <em style="color:#fff">interlocuteur.</em></p>
+  <p class="rv">Terrassement, gros œuvre, architecture, design intérieur et location d'engins : TIDJANI &amp; Co mène votre projet du terrain nu à la remise des clés, avec ses propres équipes et son propre matériel.</p>
+</section>
+
+<section class="sec" id="metiers" style="padding-bottom:0">
+  <div class="k" style="color:var(--mu)">Nos métiers</div>
+  <h2 class="d rv">Tout, sous <em>un même toit.</em></h2>
+</section>
+<div class="cards" id="cards"></div>
+<div class="nav2"><button id="cPrev" aria-label="Métier précédent">←</button><button id="cNext" aria-label="Métier suivant">→</button></div>
+<p class="note" style="padding:0 var(--pad)">Liste provisoire : à compléter avec vos 9 corps de métier.</p>
+
+<section class="sec" id="location">
+  <div class="k" style="color:var(--mu)">Location d'engins</div>
+  <h2 class="d rv">Notre matériel. <em>Votre chantier.</em></h2>
+  <p class="lead rv">Avec ou sans opérateur, livré sur place. Pièce d'identité, caution et durée minimale selon le matériel.</p>
+  <div class="rows d" id="rows"></div>
+</section>
+
+<section class="sec" id="realisations">
+  <div class="k" style="color:var(--mu)">Réalisations</div>
+  <h2 class="d rv">Nos chantiers, <em>en vrai.</em></h2>
+  <div class="gal rv"><div>Photo chantier 1</div><div>Photo chantier 2</div><div>Photo chantier 3</div><div>Photo chantier 4</div><div>Photo chantier 5</div></div>
+  <span class="note">Emplacements à remplacer par vos photos de chantiers.</span>
+</section>
+
+<section class="sec" id="avis">
+  <div class="k" style="color:var(--mu)">Avis clients</div>
+  <h2 class="d rv">Ils nous ont <em>fait confiance.</em></h2>
+  <div class="qs rv">
+    <figure><div class="st">★★★★★</div><blockquote>« Exemple d'avis : chantier livré à la date prévue, équipe sérieuse et à l'écoute. »</blockquote><figcaption>Prénom N. · Akpakpa</figcaption></figure>
+    <figure><div class="st">★★★★★</div><blockquote>« Exemple d'avis : location de grue rapide, matériel en bon état et opérateur compétent. »</blockquote><figcaption>Prénom N. · Calavi</figcaption></figure>
+    <figure><div class="st">★★★★★</div><blockquote>« Exemple d'avis : l'aménagement intérieur a complètement transformé notre maison. »</blockquote><figcaption>Prénom N. · Fidjrossè</figcaption></figure>
+  </div>
+  <span class="note">Avis d'exemple, à remplacer par de vrais témoignages.</span>
+</section>
+
+<section class="sec" id="faq">
+  <div class="k" style="color:var(--mu)">Questions</div>
+  <h2 class="d rv">Vos <em>questions.</em></h2>
+  <div class="faq" id="faqs"></div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="k" style="color:#a7a29a">Contact</div>
+  <p class="big d rv" style="margin-top:14px">On commence <em>quand ?</em></p>
+  <form id="waForm">
+    <label>Votre nom<input id="fName" autocomplete="name" placeholder="Ex. : Koffi"></label>
+    <label>Votre projet<select id="fType"><option>Construction (BTP)</option><option>Architecture &amp; plans</option><option>Design intérieur</option><option>Rénovation</option><option>Location d'engins</option></select></label>
+    <label>Quelques détails<textarea id="fMsg" placeholder="Lieu, surface, délai…"></textarea></label>
+    <button class="btn or" type="submit">Envoyer sur WhatsApp</button>
+  </form>
+  <div class="info"><div><span>Adresse</span><b>Cotonou, Bénin</b></div><div><span>Horaires</span><b>Lun – Sam · 8 h – 18 h</b></div><div><span>Téléphone</span><b>+229 00 00 00 00</b></div></div>
+  <p style="margin-top:20px"><a class="btn wh" style="width:100%" href="https://www.google.com/maps/search/?api=1&amp;query=Cotonou%2C%20B%C3%A9nin">Ouvrir le plan d'accès</a></p>
+  <span class="note" style="color:#8e8a83">Adresse, horaires et numéros provisoires.</span>
+</section>
+<footer class="foot"><span>© 2026 TIDJANI &amp; Co</span><span>Cotonou · Bénin</span></footer>
+
+<div class="bar">
+  <a class="btn or" href="https://wa.me/22900000000"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 .9c.3.1.4.2.5.3.1.2.1.7-.1 1.3Z"/></svg>WhatsApp</a>
+  <a class="btn ink" href="tel:+22900000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>Appeler</a>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>1-Math.pow(1-t,3),eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,expo=t=>t>=1?1:1-Math.pow(2,-10*t),ein=t=>t*t*t;
+const conn=navigator.connection||{};
+const lite=matchMedia('(prefers-reduced-motion: reduce)').matches||conn.saveData||/(^|-)2g/.test(conn.effectiveType||'');
+
+// ---------- content below the film ----------
+const trades=[['Terrassement & VRD','Préparation de terrain, voiries et réseaux, démolition propre.',0.06],['Gros œuvre','Fondations, structures béton, immeubles et bâtiments industriels.',0.3],
+['Architecture','Conception, plans, dossiers de permis et rendus 3D.',0.52],['Design intérieur','Aménagement, mobilier, matériaux et lumière.',0.75],['Maisons & villas','Villas et maisons familiales, du gros œuvre aux finitions.',0.995],
+['Rénovation','Façades, enduits, menuiseries, carrelage.',0.6],['Location d\'engins','Grue, étais, échafaudages et camions, avec ou sans opérateur.',0.02]];
+$('cards').innerHTML=trades.map(([t,d],i)=>`<article class="card"><div class="im"><canvas width="540" height="290" style="width:100%;height:100%;object-fit:cover"></canvas><b class="d">${String(i+1).padStart(2,'0')}</b></div><div class="tx"><h3 class="d">${t}</h3><p>${d}</p></div></article>`).join('');
+const rent=[['Grue','Levage sur chantier, avec opérateur'],['Camions-bennes','Transport de matériaux et déblais'],['Échafaudages','Montage et démontage inclus'],['Étais métalliques','Coffrage et soutènement']];
+$('rows').innerHTML=rent.map(([t,d])=>`<a href="https://wa.me/22900000000?text=${encodeURIComponent('Bonjour, je souhaite louer : '+t)}"><span><b>${t}</b><small>${d}</small></span><i>→</i></a>`).join('');
+const faq=[['Quels documents faut-il pour louer du matériel ?',"Une pièce d'identité en cours de validité et une caution, restituée au retour du matériel en bon état."],['Y a-t-il une durée minimale de location ?',"Oui, une durée minimale s'applique selon le matériel. Nous vous l'indiquons avec le devis."],['Livrez-vous sur le chantier ?','Oui, nous livrons et récupérons le matériel directement sur votre chantier.'],['Peut-on louer avec un opérateur ?','Oui. Le matériel se loue avec ou sans opérateur qualifié, selon vos besoins.'],['Proposez-vous les plans et le design intérieur ?','Oui : architecture, plans, permis et aménagement intérieur, en plus de la construction.'],['Intervenez-vous hors de Cotonou ?',"Oui, partout au Bénin et à l'international. Contactez-nous pour étudier votre projet."]];
+$('faqs').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+const cw=()=>$('cards').firstElementChild.offsetWidth+12;
+$('cPrev').onclick=()=>$('cards').scrollBy({left:-cw(),behavior:'smooth'});$('cNext').onclick=()=>$('cards').scrollBy({left:cw(),behavior:'smooth'});
+const menu=$('menu'),burger=$('burger');const setMenu=o=>{menu.classList.toggle('open',o);menu.setAttribute('aria-hidden',!o);burger.setAttribute('aria-expanded',o)};
+burger.onclick=()=>setMenu(true);$('mclose').onclick=()=>setMenu(false);menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+$('waForm').addEventListener('submit',e=>{e.preventDefault();const t=`Bonjour TIDJANI & Co, je m'appelle ${$('fName').value||'…'}. Projet : ${$('fType').value}. ${$('fMsg').value}`;location.href='https://wa.me/22900000000?text='+encodeURIComponent(t)});
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>rio.observe(el));
+
+// ---------- film ----------
+const film=$('film'),v=$('v'),po=$('po'),knock=$('knock'),fin=$('fin'),tag=$('tag'),rail=[...$('rail').children],mark=$('mark');
+v.muted=true;
+const T=45.18,CH=[[0.0,'01','Terrassement · Engins'],[10.0,'02','Gros œuvre'],[17.63,'03','Architecture'],[27.59,'04','Design intérieur'],[37.54,'05','Livraison']];
+const fxs=[...document.querySelectorAll('[data-m]')].map(el=>({el,m:el.dataset.m,a:+el.dataset.in,b:+el.dataset.out,at:(el.dataset.at||'').split(',').filter(Boolean).map(Number),
+  rows:[...el.querySelectorAll('.r span')],chars:null}));
+// split headlines into words for the staggered mask reveal
+fxs.filter(f=>f.m==='t').forEach(f=>{f.lns=[...f.el.querySelectorAll('.ln')];
+  f.lns.forEach(d=>{const walk=n=>[...n.childNodes].forEach(c=>{if(c.nodeType===3){const fr=document.createDocumentFragment();c.textContent.split(/( +)/).forEach(w=>{if(!w)return;if(/^ +$/.test(w)){fr.append(w);return}const s=document.createElement('span');s.className='w';s.textContent=w;fr.append(s)});c.replaceWith(fr)}else walk(c)});walk(d)});
+  f.ws=f.lns.map(l=>[...l.querySelectorAll('.w')]);f.n=f.ws.flat().length;f.sb=f.el.querySelector('.sb');f.rule=f.el.querySelector('.sb b');f.st=f.el.querySelector('.sb>:last-child')});
+const logo=[...fin.querySelectorAll('.sl span')];
+
+function fit(el,frac){el.style.fontSize='';el.style.fontSize=(parseFloat(getComputedStyle(el).fontSize)*innerWidth*frac/el.offsetWidth)+'px'}
+function setupKnock(){fit($('kt1'),.9);$('kt2').style.fontSize=$('kt1').style.fontSize;const kr=knock.getBoundingClientRect(),ir=$('kI').getBoundingClientRect();
+  knock.style.transformOrigin=`${ir.left+ir.width/2-kr.left}px ${ir.top+ir.height*.5-kr.top}px`}
+
+function apply(f,t,vel){
+  const u=(t-f.a)/(f.b-f.a),el=f.el,on=u>=0&&u<=1;
+  if(!on){if(f.m==='whip'&&f.on){f.on=0;v.style.transform='';v.style.filter=''}if(el.style.opacity!=='0'){el.style.opacity=0;if(f.m==='strips')el.querySelectorAll('i').forEach(i=>i.style.transform='translateY(-101%)')}return}
+  const fade=Math.min(cl(u/.12),cl((1-u)/.12)),mb=Math.min(7,vel*60).toFixed(1);
+  switch(f.m){
+  case 't':{const IN=1.35,GAP=.12,OUT=.65,OG=.06,n=f.n,ex=f.b-OUT-OG*(n-1)-.05,leaving=t>=ex;
+    let i=0,busy=false;
+    f.ws.forEach(ws=>ws.forEach(w=>{const ki=expo(cl((t-f.a-.05-i*GAP)/IN)),ko=ein(cl((t-ex-i*OG)/OUT));
+      w.style.transform=`translateY(${(ko>0?-ko:1-ki)*118}%)`;if(ki<1||ko>0)busy=true;i++}));
+    f.lns.forEach(l=>l.style.clipPath=busy?'inset(0 -50% 0 -50%)':'none');
+    if(f.sb){const kr=expo(cl((t-f.a-.35-n*GAP*.5)/.8)),ks=ease(cl((t-f.a-.6-n*GAP*.5)/.7)),ko=cl((t-ex)/.35);
+      f.rule.style.transform=`scaleX(${kr*(1-ko)})`;f.st.style.opacity=ks*(1-ko);f.st.style.transform=`translateX(${(1-ks)*-14}px)`}
+    el.style.transform=`translateY(${-u*16}px)`;el.style.opacity=1;break}
+  case 'whip':{const b=Math.pow(Math.sin(Math.PI*u),1.6);v.style.transform=`scale(${1+b*.2})`;v.style.filter=`blur(${(b*13).toFixed(1)}px) brightness(${1+b*.3}) saturate(${1+b*.2})`;el.style.opacity=b*.6;f.on=1;break}
+  case 'strips':{el.style.opacity=1;const is=el.querySelectorAll('i');is.forEach((s,i)=>{const d=i*.035,inn=eio(cl((u-d)/.38)),outt=eio(cl((u-.52-d)/.38));
+      s.style.transform=`translateY(${outt>0?outt*101:(inn-1)*101}%)`});el.querySelector('.lb').style.opacity=cl(1-Math.abs(u-.5)/.12);break}
+  case 'bigT':{el.style.opacity=u<.55?1:cl(1-(u-.55)/.3);const s=Math.exp(Math.log(.35)+(Math.log(70)-Math.log(.35))*eio(cl(u/.5)));$('bT').style.transform=`scale(${s})`;break}
+  }
+}
+// autoplay: wait → knock (the name, then we fly through the I) → play → end
+let state='wait',k0=0,cur=0,last=0,vel=0,endAt=0;const RATE=1;
+function frame(){
+  const now=performance.now();
+  if(state==='knock'){const kz=cl((now-k0-1500)/950);knock.style.transform=`scale(${1+Math.pow(kz,3)*90})`;
+    if(kz>=1){state='play';knock.style.display='none';v.playbackRate=RATE}}
+  cur=state==='end'?T:v.currentTime;
+  vel=vel*.8+Math.abs(cur-last)*.2;last=cur;
+  const playing=state==='play';
+  mark.style.opacity=playing&&cur<T-1.6?1:0;
+  let ci=0;CH.forEach((c,i)=>{if(cur>=c[0])ci=i});
+  rail.forEach((b,i)=>b.classList.toggle('on',i===ci));const showUI=playing&&cur<T-1.6;$('rail').style.opacity=showUI?1:0;
+  const tt=`<i>${CH[ci][1]}</i> — ${CH[ci][2]}`;if(tag.dataset.c!==tt){tag.dataset.c=tt;tag.innerHTML=tt}tag.style.opacity=showUI?1:0;
+  fxs.forEach(f=>apply(f,state==='wait'||state==='knock'?-1:cur,vel*.5));
+  // finale over the lit residence, starts in the last second of the film
+  const fq=state==='end'?Math.max(.6,cl((now-endAt)/1400+.6)):cl((cur-(T-1.5))/2.5);
+  fin.style.opacity=cl(fq*3);fin.classList.toggle('on',fq>.3);
+  logo.forEach((s,i)=>s.style.transform=`translateY(${(1-ease(cl(fq*2.2-i*.25)))*105}%)`);
+  const lo=fin.querySelector('.lo');lo.style.transform=`translateY(${(1-ease(cl(fq*2-.5)))*40}px)`;lo.style.opacity=cl(fq*2-.5);
+  $('skip').style.opacity=state==='knock'||playing?1:0;$('skip').style.pointerEvents=state==='knock'||playing?'auto':'none';
+  // header and call bar: hidden during the film, back at the end or once the visitor scrolls past it
+  const r=film.getBoundingClientRect();
+  document.body.classList.toggle('film',state!=='end'&&r.bottom>innerHeight*.5);
+  requestAnimationFrame(frame);
+}
+function toEnd(){if(state==='end')return;state='end';endAt=performance.now()-(cur>=T-1.5?600:0);knock.style.display='none';
+  if(!(v.currentTime>=T-.3)){if(v.readyState>=2){v.pause();v.currentTime=Math.max(0,(v.duration||T)-.05)}else po.src='last.webp'}}
+v.addEventListener('ended',toEnd);
+$('skip').onclick=toEnd;
+async function playFilm(){
+  state='knock';k0=performance.now();knock.style.display='flex';knock.style.transform='scale(1)';
+  try{v.currentTime=0;v.playbackRate=.6;await v.play();po.style.opacity=0}catch(e){po.src='last.webp';po.style.opacity=1;toEnd()}
+}
+$('again').onclick=()=>{fxs.forEach(f=>apply(f,-1,0));playFilm()};
+
+// ---------- load the whole film before showing anything ----------
+async function grab(url,size,on){
+  try{const r=await fetch(url);if(!r.ok)throw 0;const len=+r.headers.get('content-length')||size,rd=r.body&&r.body.getReader();
+    if(!rd){const b=await r.blob();on(1);return URL.createObjectURL(b)}
+    const parts=[];let got=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;on(Math.min(1,got/len))}
+    return URL.createObjectURL(new Blob(parts,{type:'video/mp4'}))}catch(e){on(1);return url}
+}
+const ready2=()=>new Promise(r=>{if(v.readyState>=2)return r();let d=0;const f=()=>{if(!d){d=1;r()}};v.addEventListener('loadeddata',f);setTimeout(f,8000);v.load()});
+async function start(){
+  setupKnock();addEventListener('resize',setupKnock);document.fonts&&document.fonts.ready.then(setupKnock);
+  if(lite){$('ld').classList.add('out');document.body.classList.remove('film');film.style.height='100svh';po.src='last.webp';knock.style.display='none';
+    fin.style.opacity=1;fin.classList.add('on');logo.forEach(s=>s.style.transform='none');state='end';endAt=0;$('skip').style.display='none';$('again').style.display='none';$('rail').style.display='none';tag.style.display='none';return}
+  const n=$('ldN'),l=$('ldL');let shown=0,target=0;const T0=performance.now();
+  const cnt=setInterval(()=>{shown+=Math.max(1,Math.round((target-shown)*.25));if(shown>target)shown=target;n.textContent=shown+' %';l.style.transform=`scaleX(${shown/100})`},40);
+  const u=await grab('v/film.mp4',9128879,p=>target=Math.min(99,Math.round(p*100)));
+  v.src=u;await ready2();
+  target=100;await new Promise(r=>setTimeout(r,Math.max(400,1300-(performance.now()-T0))));clearInterval(cnt);n.textContent='100 %';l.style.transform='scaleX(1)';
+  $('ld').classList.add('out');await new Promise(r=>setTimeout(r,500));playFilm();
+}
+start();frame();
+
+// thumbnails for the trade cards, taken from the film itself
+v.addEventListener('loadeddata',async function shots(){v.removeEventListener('loadeddata',shots);
+  const c2=document.createElement('video');c2.muted=true;c2.src=v.src;c2.preload='auto';await new Promise(r=>c2.addEventListener('loadeddata',r,{once:true}));
+  const cvs=[...document.querySelectorAll('.card canvas')];
+  for(let i=0;i<trades.length;i++){c2.currentTime=trades[i][2]*T;await new Promise(r=>c2.addEventListener('seeked',r,{once:true}));
+    const cx=cvs[i].getContext('2d'),w=c2.videoWidth,h=c2.videoHeight,sh=w*290/540;cx.drawImage(c2,0,(h-sh)*.55,w,sh,0,0,540,290)}
+  c2.removeAttribute('src');c2.load()});
+}
+</script>
+</body>
+</html>

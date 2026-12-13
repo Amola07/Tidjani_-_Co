@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TIDJANI &amp; Co</title>
+<meta name="description" content="TIDJANI &amp; Co, Cotonou : BTP, architecture et design intérieur. Construction, rénovation et location d'engins. Devis sur WhatsApp.">
+<meta name="theme-color" content="#f4f1ec">
+<link rel="preload" as="image" href="s1/first.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f1ec;--paper:#fbfaf7;--ink:#1e1f22;--mut:#6f6b64;--line:#e0dad0;--or:#e8561e;--pad:22px;--bar:76px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.eyebrow{font:600 11px/1.2 Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--or)}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.03em;margin:0}
+h2{font-weight:300;font-size:clamp(32px,8.6vw,54px);line-height:1.04;margin-top:14px}
+h2 b{font-weight:500}
+h2 em{font-style:normal;color:var(--or);font-weight:500}
+.lead{color:#55524c;margin:16px 0 0;font-size:16.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:600 15px/1 Inter;background:var(--ink);color:#fff;border:0;cursor:pointer}
+.btn.or{background:var(--or)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn svg{width:19px;height:19px;flex:none}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) var(--pad) 14px;transition:background .35s,box-shadow .35s}
+.top.solid{background:rgba(244,241,236,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.brand{font:600 15px/1 "Inter Tight";letter-spacing:.14em;text-transform:uppercase}
+.brand i{font-style:normal;color:var(--or)}
+.burger{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.75);display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px)}
+.burger span{display:block;width:18px;height:1.6px;background:var(--ink);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:1.6px;background:var(--ink)}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.menu{position:fixed;inset:0;z-index:50;background:var(--ink);color:#f4f1ec;padding:calc(18px + env(safe-area-inset-top)) var(--pad) 30px;display:flex;flex-direction:column;clip-path:circle(0% at calc(100% - 45px) 37px);transition:clip-path .55s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.menu.open{clip-path:circle(150% at calc(100% - 45px) 37px);visibility:visible}
+.menu .x{align-self:flex-end;width:46px;height:46px;border-radius:50%;border:1px solid #45464b;background:none;color:#fff;font-size:22px;cursor:pointer}
+.menu nav{margin-top:30px;display:flex;flex-direction:column}
+.menu nav a{font:300 34px/1.1 "Inter Tight";letter-spacing:-.03em;padding:12px 0;border-bottom:1px solid #34353a;display:flex;justify-content:space-between;align-items:baseline}
+.menu nav a small{font:500 12px Inter;color:var(--or);letter-spacing:.1em}
+.menu .mfoot{margin-top:auto;display:grid;gap:10px}
+.menu .btn.line{color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+
+/* film */
+#film{position:relative;height:100svh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:linear-gradient(#e8dad5,#e4d6d2)}
+/* cover, but never crop more than 6% of the width: keeps the brick logo whole on narrow phones */
+.stage .media{position:absolute;left:50%;top:55%;width:max(100%,min(106%,calc(100svh*.5625)));height:auto;aspect-ratio:9/16;transform:translate(-50%,-55%);object-fit:cover;display:block}
+.stage video.media{opacity:0;transition:opacity .4s}.stage video.media.on{opacity:1}
+.ov{position:absolute;left:var(--pad);right:var(--pad);pointer-events:none}
+.o-intro{top:calc(88px + env(safe-area-inset-top))}
+.o-intro .eyebrow{color:#5f5b55}
+.o-intro p{margin:12px 0 0;font:300 21px/1.25 "Inter Tight";letter-spacing:-.02em;max-width:300px}
+.o-chap{top:calc(92px + env(safe-area-inset-top));opacity:0}
+.o-chap .num{font:500 13px/1 Inter;letter-spacing:.18em;color:var(--or)}
+.o-chap h2{font-size:clamp(38px,11vw,60px);margin-top:10px}
+.o-chap p{margin:10px 0 0;font-size:14px;color:#55524c;letter-spacing:.02em}
+.o-end{top:calc(84px + env(safe-area-inset-top));opacity:0}
+.o-end .logo{font:600 clamp(30px,9vw,52px)/1 "Inter Tight";letter-spacing:.06em;text-transform:uppercase}
+.o-end .logo i{font-style:normal;color:var(--or)}
+.o-end h1{margin-top:16px;font:300 clamp(25px,7vw,40px)/1.1 "Inter Tight";letter-spacing:-.03em;max-width:340px}
+.o-end h1 b{font-weight:500}
+.o-end .btns{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.o-end.on{pointer-events:auto}
+.veil{position:absolute;inset:0 0 auto;height:60%;background:linear-gradient(rgba(244,241,236,.96),rgba(244,241,236,.86) 55%,rgba(244,241,236,0));opacity:0;pointer-events:none}
+.hint{opacity:0;transition:opacity .6s;position:absolute;left:50%;bottom:calc(var(--bar) + 26px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font:600 10px/1 Inter;letter-spacing:.24em;text-transform:uppercase;color:#7b766e}
+.hint span{width:1px;height:38px;background:linear-gradient(var(--ink),transparent);animation:sc 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes sc{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.pbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(30,31,34,.07)}
+.pbar i{position:absolute;inset:0;background:var(--or);transform-origin:left;transform:scaleX(0)}
+.wipe{position:absolute;inset:0;background:var(--or);clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%)}
+.wipe.k{background:var(--ink)}
+
+
+.scene{position:relative;height:100svh;overflow:hidden;background:#efeae2}
+.scene img.poster,.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block}
+.scene video{opacity:0;transition:opacity .4s}.scene video.on{opacity:1}
+.scene.wait .pbar i{width:30%;transform:none;animation:wt 1.1s ease-in-out infinite}
+@keyframes wt{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
+/* loader */
+.ld{position:fixed;inset:0;z-index:80;background:var(--bg);display:grid;place-items:center;transition:opacity .7s,visibility .7s;animation:ldoff 0s 60s forwards}
+.ld.out{opacity:0;visibility:hidden}
+@keyframes ldoff{to{opacity:0;visibility:hidden}}
+.ld-in{display:grid;justify-items:center;gap:22px;width:200px}
+.ld svg{width:190px;overflow:visible}
+.ld .b{fill:#d9c9b4;animation:br 3s cubic-bezier(.3,.7,.3,1) infinite both}
+.ld .b.o{fill:var(--or)}
+@keyframes br{0%{transform:translateY(-46px);opacity:0}9%{opacity:1}16%,84%{transform:none;opacity:1}94%,100%{transform:none;opacity:0}}
+.ld .hook{animation:hk 3s ease-in-out infinite}
+@keyframes hk{0%,100%{transform:translateY(0)}50%{transform:translateY(16px)}}
+.ld-logo{font:600 15px/1 "Inter Tight";letter-spacing:.16em;text-transform:uppercase}.ld-logo i{font-style:normal;color:var(--or)}
+.ld-bar{width:100%;height:2px;background:rgba(30,31,34,.1);position:relative;overflow:hidden}
+.ld-bar i{position:absolute;inset:0;background:var(--or);transform-origin:left;transform:scaleX(0);transition:transform .25s}
+.ld-pc{font:500 12px/1 Inter;color:#7b766e;letter-spacing:.08em;font-variant-numeric:tabular-nums;margin-top:-10px}
+@media (prefers-reduced-motion:reduce){.ld .b,.ld .hook{animation:none}}
+.scene .sveil{position:absolute;inset:0 0 auto;height:34%;background:linear-gradient(rgba(244,241,236,.92),rgba(244,241,236,0));pointer-events:none}
+.o-top{top:calc(84px + env(safe-area-inset-top))}
+.o-top .num{font:500 13px/1 Inter;letter-spacing:.18em;color:var(--or)}
+.o-top h2{font-size:clamp(34px,9.6vw,58px);margin-top:10px;max-width:360px}
+.o-top>*{opacity:0;transform:translateY(16px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.scene.on .o-top>*{opacity:1;transform:none}
+.scene.on .o-top h2{transition-delay:.15s}
+.replay{position:absolute;right:var(--pad);bottom:22px;border:0;border-radius:999px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);font:600 13px Inter;padding:11px 16px;color:var(--ink);opacity:0;pointer-events:none;transition:opacity .5s;cursor:pointer}
+.scene.done .replay{opacity:1;pointer-events:auto}
+/* sections */
+section.s{padding:84px var(--pad) 80px;position:relative}
+.dark{background:var(--ink);color:#f4f1ec}
+.dark .eyebrow{color:#a29d94}.dark .lead{color:#b9b3a9}
+.chap{display:grid;gap:22px}
+.chap .tile{aspect-ratio:4/5;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(160deg,#ebe5db,#d9d0c2)}
+.chap .tile.k{background:linear-gradient(160deg,#2a2b2f,#3a3934)}
+.chap .tile .tag{position:absolute;left:14px;top:14px;font:600 10.5px/1 Inter;letter-spacing:.16em;text-transform:uppercase;background:rgba(255,255,255,.85);color:var(--ink);padding:8px 11px;border-radius:999px}
+.chap .tile svg{position:absolute;inset:auto 0 0 0;width:100%;height:70%}
+.chap .num{font:500 13px/1 Inter;letter-spacing:.18em;color:var(--or)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{font-size:13px;padding:8px 13px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+.dark .chips span{border-color:#45464b;background:transparent;color:#d6d0c6}
+.list{margin-top:34px;border-top:1px solid var(--line)}
+.list details{border-bottom:1px solid var(--line)}
+.list summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;cursor:pointer;font:400 20px/1.25 "Inter Tight";letter-spacing:-.01em}
+.list summary::-webkit-details-marker{display:none}
+.list summary i{font-style:normal;color:var(--or);font:500 12px Inter;letter-spacing:.1em;min-width:24px}
+.list summary b{flex:1;font-weight:400}
+.list summary::after{content:"+";font:300 26px/1 Inter;color:var(--mut);transition:transform .3s}
+.list details[open] summary::after{transform:rotate(45deg)}
+.list details p{margin:-6px 0 20px 40px;color:#5a5650;font-size:15px}
+.dark .list,.dark .list details{border-color:#38393e}
+.dark .list details p{color:#b9b3a9}
+.rent{display:grid;gap:12px;margin-top:30px}
+.rent article{display:flex;align-items:center;gap:16px;padding:16px;border:1px solid #38393e;border-radius:16px}
+.rent .ic{width:56px;height:56px;border-radius:12px;background:#2c2d31;display:grid;place-items:center;flex:none}
+.rent .ic svg{width:32px;height:32px}
+.rent h3{font:500 17px/1.2 "Inter Tight"}
+.rent p{margin:3px 0 0;font-size:13px;color:#a7a197}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}
+.gal div{aspect-ratio:3/4;border-radius:14px;background:linear-gradient(160deg,#e8e2d7,#d5cbbb);display:flex;align-items:flex-end;padding:12px;font-size:12px;color:#6a655d}
+.gal div:nth-child(1){grid-row:span 2;aspect-ratio:auto}
+.quotes{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:30px calc(-1*var(--pad)) 0;padding:0 var(--pad) 6px;scrollbar-width:none}
+.quotes::-webkit-scrollbar{display:none}
+.quotes figure{flex:0 0 84%;scroll-snap-align:start;margin:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px}
+.quotes blockquote{margin:0;font:300 19px/1.35 "Inter Tight";letter-spacing:-.01em}
+.quotes figcaption{margin-top:16px;font-size:13px;color:var(--mut)}
+.stars{color:var(--or);letter-spacing:2px;font-size:13px;margin-bottom:10px}
+.news{display:grid;gap:12px;margin-top:30px}
+.news a{display:block;padding:20px 0;border-top:1px solid var(--line)}
+.news time{font:600 11px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+.news h3{font:400 21px/1.2 "Inter Tight";letter-spacing:-.02em;margin-top:8px}
+.news p{margin:6px 0 0;color:#5a5650;font-size:14.5px}
+.map{margin-top:28px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:
+ linear-gradient(90deg,transparent 49.5%,#e4ded3 49.5% 50.5%,transparent 50.5%) 0 0/46px 46px,
+ linear-gradient(transparent 49.5%,#e4ded3 49.5% 50.5%,transparent 50.5%) 0 0/46px 46px,var(--paper);aspect-ratio:4/3;position:relative}
+.map::before{content:"";position:absolute;left:-10%;right:-10%;top:58%;height:14px;background:#ebe4d8;transform:rotate(-12deg)}
+.map .pin{position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.map .pin b{background:var(--ink);color:#fff;font:600 12px Inter;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.map .pin i{width:14px;height:14px;border-radius:50%;background:var(--or);box-shadow:0 0 0 6px rgba(232,86,30,.2)}
+.info{margin-top:22px;display:grid;gap:2px}
+.info div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.info span{color:var(--mut)}
+form.wa{display:grid;gap:12px;margin-top:28px}
+form.wa label{display:grid;gap:6px;font:600 12px Inter;letter-spacing:.08em;text-transform:uppercase;color:#a29d94}
+form.wa input,form.wa select,form.wa textarea{font:400 16px Inter;color:#fff;background:#2a2b2f;border:1px solid #3d3e43;border-radius:12px;padding:14px;width:100%;appearance:none}
+form.wa textarea{min-height:96px;resize:vertical}
+.foot{padding:40px var(--pad) 30px;font-size:13px;color:var(--mut);display:grid;gap:8px}
+.foot .big{font:600 13vw/1 "Inter Tight";letter-spacing:.02em;text-transform:uppercase;color:#e4ded4}
+.foot .big i{font-style:normal;color:var(--or)}
+.note{display:inline-block;margin-top:14px;font-size:12px;color:var(--mut);background:#ebe5db;border-radius:8px;padding:6px 10px}
+.dark .note{background:#2c2d31;color:#a7a197}
+
+/* sticky action bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom));background:rgba(244,241,236,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 -1px 0 var(--line)}
+.bar .btn{min-height:52px;width:100%}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* larger screens */
+@media (min-width:900px){
+  :root{--pad:56px}
+  .bar{display:none}
+  body{padding-bottom:0}
+  section.s{padding:130px var(--pad)}
+  .chap{grid-template-columns:1fr 1fr;align-items:center;gap:70px}
+  .rent{grid-template-columns:1fr 1fr}
+  .gal{grid-template-columns:repeat(4,1fr)}
+  .quotes figure{flex-basis:32%}
+  .wrapw{max-width:1180px;margin:0 auto}
+  .o-intro,.o-chap,.o-end{max-width:520px}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="ld" id="ld" role="status" aria-live="polite">
+  <div class="ld-in">
+    <svg viewBox="0 -20 150 100" aria-hidden="true"><g stroke="#1e1f22" stroke-width="1.3" fill="none" stroke-linejoin="round"><path d="M112 78V-2M118 78V-2M118 78L112 70M112 70L118 62M118 62L112 54M112 54L118 46M118 46L112 38M112 38L118 30M118 30L112 22M112 22L118 14M118 14L112 6M112 6L118 -2"/><path d="M30 -2H146M30 -6H118M115 -2V-16M115 -16L34 -6M115 -16L144 -2"/><path d="M106 78h18"/></g><rect x="136" y="-2" width="10" height="9" fill="#1e1f22"/><rect x="118" y="0" width="7" height="6" fill="#e8561e"/><g class="hook"><rect x="56" y="-4" width="6" height="3" fill="#1e1f22"/><path d="M59 -1v16" stroke="#1e1f22" stroke-width=".8"/><path d="M55 15h8v4h-8z" fill="#e8561e"/></g><rect class="b" x="0.0" y="69.0" width="16.0" height="8" rx="1" style="animation-delay:0.00s"/><rect class="b" x="18.0" y="69.0" width="16.0" height="8" rx="1" style="animation-delay:0.06s"/><rect class="b" x="36.0" y="69.0" width="16.0" height="8" rx="1" style="animation-delay:0.11s"/><rect class="b" x="54.0" y="69.0" width="16.0" height="8" rx="1" style="animation-delay:0.17s"/><rect class="b" x="72.0" y="69.0" width="16.0" height="8" rx="1" style="animation-delay:0.22s"/><rect class="b" x="0.0" y="59.0" width="7.0" height="8" rx="1" style="animation-delay:0.28s"/><rect class="b" x="9.0" y="59.0" width="16.0" height="8" rx="1" style="animation-delay:0.33s"/><rect class="b" x="27.0" y="59.0" width="16.0" height="8" rx="1" style="animation-delay:0.39s"/><rect class="b" x="45.0" y="59.0" width="16.0" height="8" rx="1" style="animation-delay:0.44s"/><rect class="b" x="63.0" y="59.0" width="16.0" height="8" rx="1" style="animation-delay:0.49s"/><rect class="b" x="81.0" y="59.0" width="11.0" height="8" rx="1" style="animation-delay:0.55s"/><rect class="b" x="0.0" y="49.0" width="16.0" height="8" rx="1" style="animation-delay:0.60s"/><rect class="b" x="18.0" y="49.0" width="16.0" height="8" rx="1" style="animation-delay:0.66s"/><rect class="b o" x="36.0" y="49.0" width="16.0" height="8" rx="1" style="animation-delay:0.71s"/><rect class="b" x="54.0" y="49.0" width="16.0" height="8" rx="1" style="animation-delay:0.77s"/><rect class="b" x="72.0" y="49.0" width="16.0" height="8" rx="1" style="animation-delay:0.82s"/><rect class="b" x="0.0" y="39.0" width="7.0" height="8" rx="1" style="animation-delay:0.88s"/><rect class="b" x="9.0" y="39.0" width="16.0" height="8" rx="1" style="animation-delay:0.94s"/><rect class="b" x="27.0" y="39.0" width="16.0" height="8" rx="1" style="animation-delay:0.99s"/><rect class="b" x="45.0" y="39.0" width="16.0" height="8" rx="1" style="animation-delay:1.04s"/><rect class="b" x="63.0" y="39.0" width="16.0" height="8" rx="1" style="animation-delay:1.10s"/><rect class="b" x="81.0" y="39.0" width="11.0" height="8" rx="1" style="animation-delay:1.16s"/><rect class="b" x="0.0" y="29.0" width="16.0" height="8" rx="1" style="animation-delay:1.21s"/><rect class="b" x="18.0" y="29.0" width="16.0" height="8" rx="1" style="animation-delay:1.26s"/><rect class="b" x="36.0" y="29.0" width="16.0" height="8" rx="1" style="animation-delay:1.32s"/><rect class="b" x="54.0" y="29.0" width="16.0" height="8" rx="1" style="animation-delay:1.38s"/><rect class="b" x="72.0" y="29.0" width="16.0" height="8" rx="1" style="animation-delay:1.43s"/><path d="M-4 78.5h154" stroke="#1e1f22" stroke-width="1.2"/></svg>
+    <div class="ld-logo">Tidjani <i>&amp;</i> Co</div>
+    <div class="ld-bar"><i id="ldBar"></i></div>
+    <div class="ld-pc" id="ldPc">Chargement…</div>
+  </div>
+</div>
+<header class="top" id="top">
+  <a class="brand" href="#film" aria-label="TIDJANI &amp; Co, accueil">Tidjani <i>&amp;</i> Co</a>
+  <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span></button>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <button class="x" id="mclose" aria-label="Fermer le menu">×</button>
+  <nav>
+    <a href="#architecture">Architecture <small>02</small></a>
+    <a href="#interieur">Design intérieur <small>03</small></a>
+    <a href="#metiers">Nos métiers <small>BTP</small></a>
+    <a href="#location">Location d'engins</a>
+    <a href="#realisations">Réalisations</a>
+    <a href="#faq">Questions</a>
+    <a href="#acces">Contact &amp; accès</a>
+  </nav>
+  <div class="mfoot">
+    <a class="btn or" href="https://wa.me/22900000000">Écrire sur WhatsApp</a>
+    <a class="btn line" href="tel:+22900000000">Appeler +229 00 00 00 00</a>
+  </div>
+</div>
+
+<section id="film" aria-label="TIDJANI &amp; Co, BTP, architecture et design intérieur">
+  <div class="stage" id="stage">
+    <img class="poster media" id="poster" src="s1/first.webp" alt="" fetchpriority="high">
+    <video class="media" id="hv" muted playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
+    <div class="veil" id="veil"></div>
+    <div class="ov o-intro" id="oIntro">
+      <div class="eyebrow">Cotonou · Bénin</div>
+      <p>BTP, architecture et design intérieur.</p>
+    </div>
+    <div class="ov o-chap" id="oChap">
+      <div class="num">01 — BTP</div>
+      <h2>Bâtir <b>solide.</b></h2>
+      <p>Gros œuvre · Terrassement · Engins</p>
+    </div>
+    <div class="ov o-end" id="oEnd">
+      <div class="logo">Tidjani <i>&amp;</i> Co</div>
+      <h1>Avec TIDJANI &amp; Co, <b>construisez la maison de vos rêves.</b></h1>
+      <div class="btns"><a class="btn or" href="https://wa.me/22900000000?text=Bonjour%2C%20je%20souhaite%20un%20devis">Demander un devis</a><a class="btn line" href="#architecture">Découvrir</a></div>
+    </div>
+    <div class="hint" id="hint">Faites défiler<span></span></div>
+    <div class="pbar"><i id="pbar"></i></div>
+    
+  </div>
+</section>
+
+<section id="architecture" aria-label="Architecture">
+  <div class="scene" id="sc2">
+    <img class="poster" src="s2/first.webp" alt="Chantier d'une villa moderne en construction" loading="lazy">
+    <video muted playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
+    <div class="sveil"></div>
+    <div class="ov o-top">
+      <div class="num">02 — Architecture</div>
+      <h2>Concevoir des lieux <b>qui durent.</b></h2>
+    </div>
+    <button class="replay" aria-label="Revoir la construction">↻ Revoir</button>
+    <div class="pbar"><i></i></div>
+  </div>
+  <div class="s dark" style="padding-top:44px">
+    <div class="wrapw rv">
+      <p class="lead" style="margin-top:0">Plans, permis, rendus 3D : nos architectes dessinent votre projet avec vous, puis nos équipes le bâtissent. Un seul interlocuteur, du croquis à la remise des clés.</p>
+      <div class="chips"><span>Plans &amp; permis</span><span>Rendus 3D</span><span>Villas</span><span>Immeubles</span><span>Bâtiments pros</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="interieur" aria-label="Design intérieur">
+  <div class="scene" id="sc3">
+    <img class="poster" src="s3/first.webp" alt="Salon de villa en cours d'aménagement par les équipes" loading="lazy">
+    <video muted playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
+    <div class="sveil"></div>
+    <div class="ov o-top">
+      <div class="num">03 — Design intérieur</div>
+      <h2>Habiter <b>la lumière.</b></h2>
+    </div>
+    <button class="replay" aria-label="Revoir l'aménagement">↻ Revoir</button>
+    <div class="pbar"><i></i></div>
+  </div>
+  <div class="s" style="padding-top:44px">
+    <div class="wrapw rv">
+      <p class="lead" style="margin-top:0">Aménagement, mobilier, matériaux, éclairage : nous transformons les pièces brutes en intérieurs chaleureux, à votre image.</p>
+      <div class="chips"><span>Aménagement</span><span>Mobilier sur mesure</span><span>Cuisines &amp; salles de bain</span><span>Éclairage</span><span>Décoration</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s dark" id="metiers">
+  <div class="wrapw">
+    <div class="eyebrow rv">Nos métiers</div>
+    <h2 class="rv">Du terrain nu <em>à la remise des clés.</em></h2>
+    <p class="lead rv">Tous nos corps de métier sous un même toit, avec un seul interlocuteur pour votre projet.</p>
+    <div class="list rv">
+      <details><summary><i>01</i><b>Maisons &amp; villas</b></summary><p>Villas, maisons familiales, extensions : gros œuvre, second œuvre et finitions par nos propres équipes.</p></details>
+      <details><summary><i>02</i><b>Immeubles &amp; bâtiments industriels</b></summary><p>Structures béton sur plusieurs niveaux, entrepôts et ateliers, avec notre grue, nos étais et nos échafaudages.</p></details>
+      <details><summary><i>03</i><b>Terrassement, VRD &amp; démolition</b></summary><p>Préparation de terrain, voiries et réseaux, démolition propre avant reconstruction.</p></details>
+      <details><summary><i>04</i><b>Rénovation &amp; second œuvre</b></summary><p>Façades, enduits, menuiseries, carrelage : on redonne vie aux bâtiments existants.</p></details>
+      <details><summary><i>05</i><b>Architecture &amp; plans</b></summary><p>Conception, plans, dossiers de permis et rendus 3D.</p></details>
+      <details><summary><i>06</i><b>Design intérieur</b></summary><p>Aménagement, mobilier et décoration de vos espaces.</p></details>
+      <details><summary><i>07</i><b>Location d'engins</b></summary><p>Grue, étais, échafaudages et camions, avec ou sans opérateur.</p></details>
+    </div>
+    <span class="note">Liste provisoire : à compléter avec vos 9 corps de métier.</span>
+  </div>
+</section>
+
+<section class="s dark" id="location" style="padding-top:0">
+  <div class="wrapw">
+    <div class="eyebrow rv">Location d'engins</div>
+    <h2 class="rv">Notre matériel, <em>votre chantier.</em></h2>
+    <p class="lead rv">Avec ou sans opérateur, livré sur place. Pièce d'identité, caution et durée minimale selon le matériel.</p>
+    <div class="rent">
+      <article class="rv"><div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#e8561e" stroke-width="1.6"><path d="M8 29V5h3v24M11 7h17M11 7l6-3M25 7v8M23 15h4v3h-4zM5 29h10"/></svg></div><div><h3>Grue</h3><p>Levage sur chantier, avec opérateur</p></div></article>
+      <article class="rv"><div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#e8561e" stroke-width="1.6"><path d="M3 22h17v5H3zM20 22l3-9 6 2-2 7M6 27a2 2 0 1 0 0 .1M17 27a2 2 0 1 0 0 .1M3 22l4-6h9l4 6"/></svg></div><div><h3>Camions-bennes</h3><p>Transport de matériaux et déblais</p></div></article>
+      <article class="rv"><div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#e8561e" stroke-width="1.6"><path d="M6 4v24M26 4v24M6 10h20M6 18h20M6 26h20M6 10l20 8M26 10L6 18"/></svg></div><div><h3>Échafaudages</h3><p>Montage et démontage inclus</p></div></article>
+      <article class="rv"><div class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="#e8561e" stroke-width="1.6"><path d="M16 3v26M12 3h8M10 29h12M14 12h4M14 18h4"/></svg></div><div><h3>Étais métalliques</h3><p>Coffrage et soutènement</p></div></article>
+    </div>
+    <p style="margin-top:22px" class="rv"><a class="btn or" href="https://wa.me/22900000000?text=Bonjour%2C%20je%20souhaite%20louer%20du%20mat%C3%A9riel">Devis de location sur WhatsApp</a></p>
+  </div>
+</section>
+
+<section class="s" id="realisations">
+  <div class="wrapw">
+    <div class="eyebrow rv">Réalisations</div>
+    <h2 class="rv">Nos chantiers, <em>en vrai.</em></h2>
+    <div class="gal rv"><div>Photo chantier 1</div><div>Photo chantier 2</div><div>Photo chantier 3</div><div>Photo chantier 4</div><div>Photo chantier 5</div></div>
+    <span class="note">Emplacements à remplacer par vos photos de chantiers.</span>
+  </div>
+</section>
+
+<section class="s" id="avis" style="padding-top:20px">
+  <div class="wrapw">
+    <div class="eyebrow rv">Avis clients</div>
+    <h2 class="rv">Ils nous ont <em>fait confiance.</em></h2>
+    <div class="quotes rv">
+      <figure><div class="stars">★★★★★</div><blockquote>« Exemple d'avis : chantier livré à la date prévue, équipe sérieuse et à l'écoute. »</blockquote><figcaption>Prénom N. · Akpakpa</figcaption></figure>
+      <figure><div class="stars">★★★★★</div><blockquote>« Exemple d'avis : location de grue rapide, matériel en bon état et opérateur compétent. »</blockquote><figcaption>Prénom N. · Calavi</figcaption></figure>
+      <figure><div class="stars">★★★★★</div><blockquote>« Exemple d'avis : l'aménagement intérieur a complètement transformé notre maison. »</blockquote><figcaption>Prénom N. · Fidjrossè</figcaption></figure>
+    </div>
+    <span class="note">Avis d'exemple, à remplacer par de vrais témoignages.</span>
+  </div>
+</section>
+
+<section class="s" id="actus" style="padding-top:20px">
+  <div class="wrapw">
+    <div class="eyebrow rv">Actualités</div>
+    <h2 class="rv">Sur nos <em>chantiers.</em></h2>
+    <div class="news">
+      <a class="rv" href="#actus"><time>Exemple · 2026</time><h3>Livraison d'une villa R+1 à Cotonou</h3><p>Titre et texte d'exemple, à remplacer par vos actualités.</p></a>
+      <a class="rv" href="#actus"><time>Exemple · 2026</time><h3>Une nouvelle grue dans notre parc</h3><p>Titre et texte d'exemple, à remplacer par vos actualités.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="faq" style="padding-top:20px">
+  <div class="wrapw">
+    <div class="eyebrow rv">Questions fréquentes</div>
+    <h2 class="rv">Vos <em>questions.</em></h2>
+    <div class="list rv" id="faqs"></div>
+  </div>
+</section>
+
+<section class="s dark" id="acces">
+  <div class="wrapw">
+    <div class="eyebrow rv">Contact &amp; accès</div>
+    <h2 class="rv">Parlons de <em>votre projet.</em></h2>
+    <p class="lead rv">Un terrain, des plans, un intérieur à aménager ou un engin à louer : écrivez-nous, nous répondons vite.</p>
+    <form class="wa rv" id="waForm">
+      <label>Votre nom<input id="fName" autocomplete="name" placeholder="Ex. : Koffi"></label>
+      <label>Votre projet<select id="fType"><option>Construction (BTP)</option><option>Architecture &amp; plans</option><option>Design intérieur</option><option>Rénovation</option><option>Location d'engins</option></select></label>
+      <label>Quelques détails<textarea id="fMsg" placeholder="Lieu, surface, délai…"></textarea></label>
+      <button class="btn or" type="submit">Envoyer sur WhatsApp</button>
+      <a class="btn line" style="color:#fff;box-shadow:inset 0 0 0 1.5px #fff" href="tel:+22900000000">Appeler +229 00 00 00 00</a>
+    </form>
+    <div class="map rv" style="background-color:#2a2b2f;border-color:#38393e"><div class="pin"><b>TIDJANI &amp; Co</b><i></i></div></div>
+    <div class="info rv" style="--line:#38393e">
+      <div><span>Adresse</span><b>Cotonou, Bénin</b></div>
+      <div><span>Horaires</span><b>Lun – Sam · 8 h – 18 h</b></div>
+      <div><span>Téléphone</span><b>+229 00 00 00 00</b></div>
+    </div>
+    <p style="margin-top:20px"><a class="btn line" style="color:#fff;box-shadow:inset 0 0 0 1.5px #fff;width:100%" href="https://www.google.com/maps/search/?api=1&amp;query=Cotonou%2C%20B%C3%A9nin">Ouvrir dans Google Maps</a></p>
+    <span class="note">Adresse, horaires et numéros provisoires.</span>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="big">Tidjani <i>&amp;</i> Co</div>
+  <div>BTP · Architecture · Design intérieur · Location d'engins</div>
+  <div>© 2026 TIDJANI &amp; Co · Cotonou, Bénin</div>
+</footer>
+
+<div class="bar" id="bar">
+  <a class="btn or" href="https://wa.me/22900000000"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>WhatsApp</a>
+  <a class="btn" href="tel:+22900000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Appeler</a>
+</div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+// FAQ
+const faq=[['Quels documents faut-il pour louer du matériel ?',"Une pièce d'identité en cours de validité et une caution, restituée au retour du matériel en bon état."],['Y a-t-il une durée minimale de location ?',"Oui, une durée minimale s'applique selon le matériel. Nous vous l'indiquons avec le devis."],['Livrez-vous sur le chantier ?','Oui, nous livrons et récupérons le matériel directement sur votre chantier.'],['Peut-on louer avec un opérateur ?','Oui. Le matériel se loue avec ou sans opérateur qualifié, selon vos besoins.'],['Proposez-vous les plans et le design intérieur ?','Oui : architecture, plans, permis et aménagement intérieur, en plus de la construction.'],['Intervenez-vous hors de Cotonou ?',"Oui, partout au Bénin et à l'international. Contactez-nous pour étudier votre projet."]];
+$('faqs').innerHTML=faq.map(([q,a],i)=>`<details><summary><i>${String(i+1).padStart(2,'0')}</i><b>${q}</b></summary><p>${a}</p></details>`).join('');
+// menu
+const menu=$('menu'),burger=$('burger');
+const setMenu=o=>{menu.classList.toggle('open',o);menu.setAttribute('aria-hidden',!o);burger.setAttribute('aria-expanded',o)};
+burger.onclick=()=>setMenu(true);$('mclose').onclick=()=>setMenu(false);
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+// WhatsApp form
+$('waForm').addEventListener('submit',e=>{e.preventDefault();
+  const t=`Bonjour TIDJANI & Co, je m'appelle ${$('fName').value||'…'}. Projet : ${$('fType').value}. ${$('fMsg').value}`;
+  location.href='https://wa.me/22900000000?text='+encodeURIComponent(t)});
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// ---------- videos ----------
+const conn=navigator.connection||{};
+const lite=matchMedia('(prefers-reduced-motion: reduce)').matches||conn.saveData||/(^|-)2g/.test(conn.effectiveType||'');
+const film=$('film'),hv=$('hv');hv.muted=true;const poster=$('poster'),ld=$('ld');
+const oIntro=$('oIntro'),oChap=$('oChap'),oEnd=$('oEnd'),veil=$('veil'),hint=$('hint'),pbar=$('pbar'),top=$('top');
+const cl=v=>Math.max(0,Math.min(1,v)),seg=(p,a,b)=>cl((p-a)/(b-a)),ease=t=>1-Math.pow(1-t,3);
+const T0=performance.now();
+// download a whole clip into memory (smooth playback, no buffering), reporting progress
+async function grab(url,size,on){
+  try{const r=await fetch(url);if(!r.ok)throw 0;
+    const len=+r.headers.get('content-length')||size,rd=r.body&&r.body.getReader();
+    if(!rd){const b=await r.blob();on&&on(1);return URL.createObjectURL(b)}
+    const parts=[];let got=0;
+    for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;on&&on(Math.min(1,got/len))}
+    return URL.createObjectURL(new Blob(parts,{type:'video/mp4'}))
+  }catch(e){on&&on(1);return url}
+}
+const ready=v=>new Promise(r=>{if(v.readyState>=3)return r();const f=()=>{v.removeEventListener('canplaythrough',f);v.removeEventListener('loadeddata',g);r()},g=()=>setTimeout(f,150);v.addEventListener('canplaythrough',f);v.addEventListener('loadeddata',g);v.load()});
+function hideLoader(){const w=Math.max(0,1300-(performance.now()-T0));setTimeout(()=>ld.classList.add('out'),w)}
+
+let hState='wait',hEnd=0;const HD=5200;  // wait | play | end
+function finalHero(){hState='end';hEnd=performance.now()-HD*1.2;poster.src='s1/last.webp';hv.classList.remove('on')}
+let heroDone,clipsP;const preps=[];
+if(lite){ld.classList.add('out');film.style.height='100svh';poster.src='s1/last.webp';hint.style.display='none';oIntro.style.display='none';oEnd.style.opacity=1;veil.style.opacity=1;oEnd.classList.add('on');heroDone=Promise.resolve()}
+else{
+  const bar=$('ldBar'),pc=$('ldPc');
+  // every clip is downloaded before the site shows: no waiting once inside
+  const CL={hero:['v/hero.mp4',1470155],archi:['v/archi.mp4',2755033],interieur:['v/interieur.mp4',2247603]},TOT=1470155+2755033+2247603,got={};
+  const prog=()=>{const p=Math.min(.99,Object.values(got).reduce((a,b)=>a+b,0)/TOT);bar.style.transform=`scaleX(${p})`;pc.textContent=Math.round(p*100)+' %'};
+  clipsP=Promise.all(Object.keys(CL).map(k=>grab(CL[k][0],CL[k][1],p=>{got[k]=p*CL[k][1];prog()}).then(u=>[k,u]))).then(Object.fromEntries);
+  heroDone=clipsP.then(async urls=>{
+    hv.src=urls.hero;await Promise.all([ready(hv),...preps.map(f=>f(urls))]);bar.style.transform='scaleX(1)';pc.textContent='100 %';hideLoader();
+    await new Promise(r=>setTimeout(r,Math.max(0,1300-(performance.now()-T0))+250));
+    try{await hv.play();hv.classList.add('on');hState='play'}catch(e){finalHero()}
+  });
+  hv.addEventListener('ended',()=>{hState='end';hEnd=performance.now()});
+}
+function paint(){
+  const r=film.getBoundingClientRect();
+  top.classList.toggle('solid',r.bottom<innerHeight*.5);
+  if(lite)return;
+  const q=hState==='wait'?0:hState==='play'?hv.currentTime*1000/HD:1+(performance.now()-hEnd)/HD;
+  oIntro.style.opacity=1-seg(q,.04,.14);
+  const c=seg(q,.14,.24)*(1-seg(q,.74,.84));oChap.style.opacity=c;oChap.style.transform=`translateY(${(1-c)*14}px)`;
+  const e=seg(q,.9,1.08);oEnd.style.opacity=e;oEnd.style.transform=`translateY(${(1-ease(e))*22}px)`;oEnd.classList.toggle('on',e>.5);
+  veil.style.opacity=Math.max(e,c*.75);
+  pbar.style.transform=`scaleX(${Math.min(1,q)})`;
+  hint.style.opacity=q>1.25&&scrollY<40?1:0;
+  requestAnimationFrame(paint);
+}
+paint();
+
+// ---------- scenes: load after the hero, play once when on screen ----------
+function scene(el,dir,size){
+  const v=el.querySelector('video');v.muted=true;const poster=el.querySelector('.poster'),bar=el.querySelector('.pbar i');
+  if(lite){poster.src=dir+'/last.webp';el.classList.add('on');return}
+  let loaded=null,want=false,started=false;
+  const key=dir==='s2'?'archi':'interieur';preps.push(u=>loaded=(v.src=u[key],ready(v)));const load=()=>loaded||(loaded=clipsP.then(u=>(v.src=u[key],ready(v))));
+  function tick(){if(v.duration)bar.style.transform=`scaleX(${v.currentTime/v.duration})`;if(!v.paused&&!v.ended)requestAnimationFrame(tick)}
+  async function play(){el.classList.remove('done');el.classList.add('wait');await load();el.classList.remove('wait');
+    try{v.currentTime=0;await v.play();v.classList.add('on');requestAnimationFrame(tick)}catch(e){poster.src=dir+'/last.webp';el.classList.add('done')}}
+  v.addEventListener('ended',()=>{bar.style.transform='scaleX(1)';el.classList.add('done')});
+  el.querySelector('.replay').onclick=play;
+  const vis=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>=.55&&!started){started=true;el.classList.add('on');play()}}),{threshold:[.55]});vis.observe(el);
+}
+scene($('sc2'),'s2',2755033);
+scene($('sc3'),'s3',2247603);
+})();
+</script>
+</body>
+</html>
