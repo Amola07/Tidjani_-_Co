@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#14213D">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/villa-creme-m.webp" fetchpriority="high">
 <style>
 /* 60 % fond (--cm), 30 % foncé (--mm), 10 % couleur vive (--or), réservée au bouton de devis. Les palettes sont dans PAL. */
 :root{--cm:243 237 224;--mm:20 33 61;--or:#FF6B1A;--so:#14213D;--doux:#5A6377;--n1:#22345c;--n2:#0d1629;--creme:rgb(var(--cm));--marine:rgb(var(--mm));--trait:rgb(var(--mm)/.18);--pad:22px;--ease:cubic-bezier(.2,.75,.2,1)}
@@ -336,9 +337,9 @@ dialog::backdrop{background:var(--creme,#F3EDE0)}
 <section id="film" aria-label="Du plan à la remise des clés">
 <div class="pin">
   <div class="grille"></div><div class="jour"></div><div class="soir"></div>
-  <img class="fg" src="img/grue-m.webp" alt="" loading="lazy"><img class="fe" src="img/echafaudage-m.webp" alt="" loading="lazy">
-  <div class="mz"><img src="img/villa-plan.webp" alt="Une villa, du plan jusqu'à la nuit"><img src="img/villa-brute.webp" alt=""><img src="img/villa-creme.webp" alt=""><img src="img/villa-nuit.webp" alt=""><span class="laser"></span></div>
-  <div class="int"><div class="sn"><img src="img/salon-nuit.webp" alt="" loading="lazy"></div><div class="sc"><img src="img/salon-clair.webp" alt="" loading="lazy"></div><div class="cu"><img src="img/cuisine.webp" alt="" loading="lazy"></div></div>
+  <img class="fg" data-src="img/grue-m.webp" alt=""><img class="fe" data-src="img/echafaudage-m.webp" alt="">
+  <div class="mz"><img data-src="img/villa-plan.webp" alt="Une villa, du plan jusqu'à la nuit"><img data-src="img/villa-brute.webp" alt=""><img data-src="img/villa-creme.webp" alt=""><img data-src="img/villa-nuit.webp" alt=""><span class="laser"></span></div>
+  <div class="int"><div class="sn"><img data-src="img/salon-nuit.webp" alt=""></div><div class="sc"><img data-src="img/salon-clair.webp" alt=""></div><div class="cu"><img data-src="img/cuisine.webp" alt=""></div></div>
   <div class="leg" id="leg"></div><div class="avc" id="avc" aria-hidden="true"><u></u></div>
 </div>
 </section>
@@ -466,7 +467,7 @@ let retard=0,ys=scrollY,film=0,encore=false;
 const pose=(e,x,y)=>{e.style.webkitMaskPosition=e.style.maskPosition=`${x}% ${y}%`};
 const bord=v=>10+80*v;
 const balaie=(n,ms)=>{n.classList.add('bal');return n.animate([{webkitMaskPosition:'100% 0',maskPosition:'100% 0'},{webkitMaskPosition:'0 0',maskPosition:'0 0'}],{duration:ms,easing:'cubic-bezier(.45,0,.25,1)'})};
-const prete=i=>i.complete&&i.naturalWidth?i.decode().catch(()=>{}):new Promise(ok=>{i.addEventListener('load',()=>i.decode().catch(()=>{}).then(ok),{once:true});i.addEventListener('error',ok,{once:true})});
+const prete=i=>i.complete&&i.getAttribute('src')?i.decode().catch(()=>{}):new Promise(ok=>{i.addEventListener('load',()=>i.decode().catch(()=>{}).then(ok),{once:true});i.addEventListener('error',ok,{once:true})});
 function arrive(i){
   if(i.complete&&i.naturalWidth)return;
   i.classList.add('att');prete(i).then(()=>{i.classList.remove('att');i.classList.add('arrive');i.addEventListener('animationend',()=>i.classList.remove('arrive'),{once:true})});
@@ -481,12 +482,12 @@ const sc=$('scene'), gs=[...new Set(O.map(o=>o.g))];
 $('mot').innerHTML=gs.map(g=>`<span data-g="${g}" style="font-size:min(${(94/(g.length*.67)).toFixed(1)}vw,var(--mh,25svh))">${g.toUpperCase()}</span>`).join('');
 O.forEach((o,i)=>{
   const e=o.e=document.createElement('div');e.className='ob';e.dataset.i=i;
-  const l=o.t||[[0,0,o.i]];e.innerHTML=`<div class="dess" style="--d:url(img/${l[0][2]}-p.webp)"></div><div class="col">`+l.map((t,k)=>`<img src="img/${t[2]}-m.webp" alt="${k?'':o.n}" style="opacity:${k?0:1}" draggable="false">`).join('')+'</div><span class="niv"></span>';
+  const l=o.t||[[0,0,o.i]];e.innerHTML=`<div class="dess att" data-d="img/${l[0][2]}-p.webp"></div><div class="col">`+l.map((t,k)=>`<img data-src="img/${t[2]}-m.webp" alt="${k?'':o.n}" style="opacity:${k?0:1}" draggable="false">`).join('')+'</div><span class="niv"></span>';
   o.col=e.querySelector('.col');sc.append(e);
 });
 sc.insertAdjacentHTML('afterbegin',`<div id="rond"><svg viewBox="-100 -100 200 200"><circle r="99" stroke-width=".35" opacity=".5"/><circle r="91" stroke-width=".25" opacity=".3"/>${Array.from({length:72},(_,i)=>`<path d="M0 ${i%9?95:91}V99" transform="rotate(${i*5})" stroke-width="${i%9?.3:.7}" opacity=".55"/>`).join('')}</svg></div>`);
 $('cote').innerHTML=O.map((o,i)=>`<button data-i="${i}" aria-label="${o.n}"></button>`).join('');
-let pos=0,but=0,act=-1,pas=200,W=0,w=0,anim=0,R=0,hb=0;
+let libre=false,pos=0,but=0,act=-1,pas=200,W=0,w=0,anim=0,R=0,hb=0;
 const mod=(a,n)=>((a%n)+n)%n, ecart=(i,p)=>mod(i-p+N/2,N)-N/2;
 function mesure(){
   W=innerWidth;const h=sc.clientHeight-10;
@@ -515,6 +516,7 @@ function choisit(n){
   $('cote').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',i===n));
   $('nom').textContent=o.n;$('res').textContent=o.r;$('dv').href=wa(msg(o));
   teintes($('tc'),o);
+  if(libre){vient(o.col.children[o.c]);[n-1,n,n+1].forEach(k=>dessin(O[mod(k,N)]))}
 }
 function teintes(z,o,apres){
   z.innerHTML=(o.t||[]).map((t,k)=>`<button aria-label="${o.tl} ${t[0]}" aria-pressed="${k===o.c}" style="--c:${t[1]}"><i></i></button>`).join('');
@@ -527,11 +529,15 @@ function teintes(z,o,apres){
 let bati=null;
 function peint(o){
   const l=[...o.col.children],n=l[o.c];bati&&bati();
+  vient(n).then(()=>l[o.c]===n&&recouvre(l,n,950));
+}
+// La nouvelle image passe par-dessus l'ancienne, qui ne s'efface qu'à la fin.
+function recouvre(l,n,ms){
   l.forEach(x=>{x.getAnimations().forEach(a=>a.cancel());x.style.zIndex=x===n?2:x.style.opacity==='1'?1:0});
   n.style.opacity=1;
   const fin=()=>l.forEach(x=>x.style.opacity=x===n?1:0);
   if(calme)return fin();
-  balaie(n,950).onfinish=fin;
+  balaie(n,ms).onfinish=fin;
 }
 function va(p){but=p;if(calme){pos=but;return dessine()}if(!anim)anim=requestAnimationFrame(tic)}
 let avant=0;
@@ -661,8 +667,7 @@ let ay=0;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-ay)<6)retu
 (()=>{
   const o=par('villa'),z=$('pe');z.innerHTML=o.t.map((t,k)=>`<img src="img/${t[2]}.webp" alt="${k?'':'Villa, façade au choix'}" loading="lazy" style="opacity:${k?0:1}">`).join('');
   let vu=0;
-  bati=()=>{if(o.c===vu)return;vu=o.c;const l=[...z.children],n=l[vu];l.forEach(x=>{x.getAnimations().forEach(a=>a.cancel());x.style.zIndex=x===n?2:x.style.opacity==='1'?1:0});n.style.opacity=1;
-    const fin=()=>l.forEach(x=>x.style.opacity=x===n?1:0);calme?fin():balaie(n,1000).onfinish=fin;
+  bati=()=>{if(o.c===vu)return;vu=o.c;const l=[...z.children],n=l[vu];prete(n).then(()=>l[vu]===n&&recouvre(l,n,1000));
     [...$('tb').children].forEach((x,j)=>x.setAttribute('aria-pressed',j===vu))};
   teintes($('tb'),o);
 })();
@@ -735,24 +740,29 @@ document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 
 $('fo').onsubmit=e=>{e.preventDefault();const a=document.createElement('a');a.target='_blank';a.rel='noopener';a.href=wa(`Bonjour TIDJANI & Co, je m'appelle ${$('cn').value.trim()}. Projet : ${$('cp').value.toLowerCase()}. ${$('cd').value.trim()}${PJ.length?`\nMa sélection : ${PJ.map(x=>`${x.n} (${x.d})`).join(', ')}`:''}`.trim());a.click()};
 
-/* ---- images : préparées en avance, dans l'ordre de la page ---- */
+/* ---- images : ce qui se voit d'abord arrive d'abord ---- */
 document.querySelectorAll('main img').forEach(arrive);
-const dessins=O.map(o=>{const e=o.e.querySelector('.dess'),i=new Image();i.src=e.style.getPropertyValue('--d').match(/url\(["']?(.*?)["']?\)/)[1];e.classList.add('att');return prete(i).then(()=>{e.classList.remove('att');e.classList.add('arrive')})});
+function vient(i){if(i.dataset.src){i.src=i.dataset.src;i.removeAttribute('data-src')}i.loading='eager';return prete(i)}
+function dessin(o){
+  if(o.p)return o.p;const e=o.e.querySelector('.dess'),i=new Image();i.crossOrigin='';i.src=e.dataset.d;
+  return o.p=prete(i).then(()=>{e.style.setProperty('--d',`url(${e.dataset.d})`);e.classList.replace('att','arrive')});
+}
+// Une file pour le carrousel, du plus proche au plus loin, et deux pour la page, dans l'ordre du défilement.
 function avance(){
-  const l=[...document.querySelectorAll('main img[loading=lazy]')];
-  const suite=()=>{const i=l.shift();if(!i)return;i.loading='eager';prete(i).then(suite)};
-  suite();suite();suite();
+  const file=async l=>{while(l.length)await l.shift()()},tour=O.map((o,i)=>[Math.abs(ecart(i,0)),o]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  file([...tour.flatMap(o=>[()=>dessin(o),()=>vient(o.col.firstChild)]),...[...sc.querySelectorAll('img')].map(i=>()=>vient(i))]);
+  const page=[...new Set([...document.querySelectorAll('.mz img'),...document.querySelectorAll('main img')])].filter(i=>!sc.contains(i)).map(i=>()=>vient(i));
+  file(page);file(page);
 }
 
 /* ---- ouverture ---- */
 mesure();if(!calme){pos=-2;dessine()}
 (()=>{
-  const t0=performance.now(),duree=calme?300:2300;let pret=false,fini=false;
-  const im=[0,1,N-1].map(i=>O[i].e.querySelector('.col img'));
-  Promise.all([...im.map(prete),dessins[1],dessins[N-1],prete(document.querySelector('.mz img')),document.fonts.ready]).then(()=>pret=true);
-  const fin=()=>{if(fini)return;fini=true;avance();$('cpt').textContent=100;setTimeout(()=>{$('ouv').classList.add('fini');document.body.classList.remove('fixe');mesure();va(0);setTimeout(()=>$('ouv').remove(),1100)},calme?0:350)};
+  const t0=performance.now(),duree=calme?300:2300;let villa=false,pret=false,fini=false;
+  vient(O[0].col.firstChild).then(()=>{villa=true;return Promise.all([dessin(O[N-1]),dessin(O[1]),document.fonts.ready])}).then(()=>{pret=true;avance()});
+  const fin=()=>{if(fini)return;fini=true;$('cpt').textContent=100;setTimeout(()=>{$('ouv').classList.add('fini');document.body.classList.remove('fixe');mesure();va(0);setTimeout(()=>{$('ouv').remove();libre=true},1100)},calme?0:350)};
   $('ouv').onclick=fin;
-  (function pas(){const t=performance.now()-t0,k=Math.min(1,t/duree);if((k===1&&pret)||t>6000)return fin();if(fini)return;$('cpt').textContent=Math.round((1-Math.pow(1-k,1.6))*(pret?100:92));requestAnimationFrame(pas)})();
+  (function pas(){const t=performance.now()-t0,k=Math.min(1,t/duree);if((k===1&&pret)||(t>6000&&villa)||t>15000)return fin();if(fini)return;$('cpt').textContent=Math.round((1-Math.pow(1-k,1.6))*(pret?100:92)+(k===1?7*(1-Math.exp((duree-t)/5000)):0));requestAnimationFrame(pas)})();
 })();
 </script>
 </body>
