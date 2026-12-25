@@ -766,21 +766,24 @@ function avance(){
 /* ---- ouverture ---- */
 // Le mur est fait de panneaux unis, agrandis autour du point visé dans le T. Un second mur, plus clair, lui donne son épaisseur.
 function traverse(X,suite){
-  const L=innerWidth,H=innerHeight,T=X.querySelector('.plein'),t=T.getBoundingClientRect(),e=t.width/5,g=t.left,d=t.right,h=t.top,b=t.bottom,pg=g+2*e,pd=d-2*e,debout=L<H,ms=1400,n=40;
+  const L=innerWidth,H=innerHeight,T=X.querySelector('.plein'),t=T.getBoundingClientRect(),e=t.width/5,g=t.left,d=t.right,h=t.top,b=t.bottom,pg=g+2*e,pd=d-2*e,debout=L<H,ms=1400;
   // Téléphone debout : on passe par le pied du T. Écran large : par la barre.
-  const S=1.03*(debout?L:H)/e,x=(g+d)/2,y=debout?(h+e+b)/2:h/(1-e/H),av=[],ar=[];
-  for(let i=0;i<=n;i++){const k=i/n,s=Math.pow(2*S,k<.5?4*k*k*k:1-Math.pow(2-2*k,3)/2);av.push([s,s]);ar.push([1/(1/s+.45/S),s])}
+  const S=1.03*(debout?L:H)/e,x=(g+d)/2,y=debout?(h+e+b)/2:h/(1-e/H);
+  // Taille du mur au fil du trajet, du départ à la part z.
+  const trajet=z=>Array.from({length:41},(_,i)=>{const k=i/40*z;return Math.pow(2*S,k<.5?4*k*k*k:1-Math.pow(2-2*k,3)/2)}),av=trajet(1),ar=av.map(s=>1/(1/s+.45/S));
   const [cm,mm]=['--cm','--mm'].map(v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim().split(' ').map(Number)),ton=k=>`rgb(${mm.map((v,i)=>Math.round(v+(cm[i]-v)*k)).join(',')})`;
-  const vers=(o,l,t,f)=>{o.style.transformOrigin=`${x-l}px ${y-t}px`;o.animate({transform:f.map(v=>`scale(${v})`)},{duration:ms,fill:'forwards'})};
+  const vers=(o,l,t,f,z=1)=>{o.style.transformOrigin=`${x-l}px ${y-t}px`;o.animate({transform:f.map(v=>`scale(${v})`)},{duration:ms*z,fill:'forwards'})};
   const mur=(r,c)=>{const o=document.createElement('i');o.className='mur';Object.assign(o.style,{left:r[0]+'px',top:r[1]+'px',width:r[2]-r[0]+'px',height:r[3]-r[1]+'px',background:c});X.prepend(o);return o};
   const efface=(o,d,t)=>o.animate({opacity:0},{duration:d,delay:t,fill:'both',easing:'ease-in-out'});
+  // Le T crème et le dessin s'effacent dès les premiers instants.
+  const c=X.querySelector('.c'),q=c.getBoundingClientRect(),z=.33;
+  [[g,h,d,h+e],[pg,h+e,pd,b]].forEach(r=>{const o=mur(r,'var(--creme)');vers(o,r[0],r[1],trajet(z),z);efface(o,320,120)});
+  T.remove();vers(c,q.left,q.top,trajet(z),z);efface(c,420,0);efface($('cpt'),420,0);
   // Gauche, haut, droite, bas de chaque panneau, puis sa teinte dans l'épaisseur.
   const R=[[-4,-4,L+4,h,.05],[-4,h-1,g,h+e+1,.14],[d,h-1,L+4,h+e+1,.24],[-4,h+e,pg,H+4,.14],[pd,h+e,L+4,H+4,.24],[pg-1,b,pd+1,H+4,.3]];
   R.forEach(r=>vers(mur(r,ton(0)),r[0],r[1],av));
-  R.forEach((r,i)=>vers(mur(r,ton(r[4])),r[0],r[1],ar.map(([a,s])=>debout&&(i===3||i===4)?[a,s]:[a,a])));
+  R.forEach((r,i)=>vers(mur(r,ton(r[4])),r[0],r[1],ar.map((a,k)=>debout&&(i===3||i===4)?[a,av[k]]:a)));
   efface(mur([g,h,d,b],ton(0)),120,0);X.classList.add('va');
-  const c=X.querySelector('.c'),q=c.getBoundingClientRect();vers(c,q.left,q.top,av);setTimeout(()=>c.remove(),460);
-  efface(T,320,120);[...X.querySelectorAll('.g,.m'),X.querySelector('.nom'),$('cpt')].forEach(o=>efface(o,420,0));
   [sc,$('mot')].forEach(o=>{const z=o.getBoundingClientRect();o.style.transformOrigin=`${x-z.left}px ${y-z.top}px`;o.animate({transform:['scale(.88)','none']},{duration:1800,easing:'cubic-bezier(.25,.1,.15,1)'})});
   [document.querySelector('header'),document.querySelector('.nav')].forEach(o=>o.animate({opacity:[0,1]},{duration:700,delay:1000,fill:'backwards',easing:'ease-out'}));
   setTimeout(suite,ms);
