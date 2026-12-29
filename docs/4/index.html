@@ -706,13 +706,15 @@ let ay=0;addEventListener('scroll',()=>{const y=scrollY;enHaut();if(Math.abs(y-a
 
 /* ---- le film : du terrain nu au salon ---- */
 // Deux images voisines, leur profondeur et le trajet de la caméra donnent toutes les vues intermédiaires.
+// Précision haute dès que la puce le permet : en 16 bits, les images se décalent d'un pixel sur téléphone.
+const PREC='#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n';
 function projection(toile,D){
   const gl=toile.getContext('webgl',{alpha:false,antialias:false});if(!gl)return null;
   const P=gl.createProgram();
-  [[gl.VERTEX_SHADER,'attribute vec2 p;attribute float s;uniform mat3 M;uniform vec3 T;uniform vec2 a,b;uniform float m;varying vec2 u;void main(){u=p;float i=s*m;vec3 q=M*vec3((p.x*2.-1.)*a.x,(1.-p.y*2.)*a.y,-1.)+T*i;gl_Position=vec4(q.xy*b,-q.z-.4*i,-q.z);}'],
-   [gl.FRAGMENT_SHADER,'precision mediump float;varying vec2 u;uniform sampler2D t;uniform float k,e;void main(){vec2 d=min(u,1.-u)*e;float a=k*(e>0.?smoothstep(0.,1.,min(d.x,d.y)):1.);gl_FragColor=vec4(texture2D(t,u).rgb*a,a);}']].forEach(([t,c])=>{const s=gl.createShader(t);gl.shaderSource(s,c);gl.compileShader(s);gl.attachShader(P,s)});
+  [[gl.VERTEX_SHADER,'attribute vec2 p,s;uniform mat3 M;uniform vec3 T;uniform vec2 a,b;uniform float m,c;varying vec2 u;varying float o;void main(){u=p;o=1.-s.y*c;float i=s.x*m;vec3 q=M*vec3((p.x*2.-1.)*a.x,(1.-p.y*2.)*a.y,-1.)+T*i;gl_Position=vec4(q.xy*b,-q.z-.4*i,-q.z);}'],
+   [gl.FRAGMENT_SHADER,PREC+'varying vec2 u;varying float o;uniform sampler2D t;uniform float k,e;void main(){if(o<.02)discard;vec2 d=min(u,1.-u)*e;float a=k*o*(e>0.?smoothstep(0.,1.,min(d.x,d.y)):1.);gl_FragColor=vec4(texture2D(t,u).rgb*a,a);}']].forEach(([t,c])=>{const s=gl.createShader(t);gl.shaderSource(s,c);gl.compileShader(s);gl.attachShader(P,s)});
   gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))return null;gl.useProgram(P);
-  const [uM,uT,ua,ub,um,uk,ue]=['M','T','a','b','m','k','e'].map(n=>gl.getUniformLocation(P,n)),ap=gl.getAttribLocation(P,'p'),as=gl.getAttribLocation(P,'s');
+  const [uM,uT,ua,ub,um,uk,ue,uc]=['M','T','a','b','m','k','e','c'].map(n=>gl.getUniformLocation(P,n)),ap=gl.getAttribLocation(P,'p'),as=gl.getAttribLocation(P,'s');
   const nx=D.gx+1,ny=D.gy+1,pos=new Float32Array(nx*ny*2),ind=new Uint16Array(D.gx*D.gy*6);
   for(let j=0,n=0;j<ny;j++)for(let i=0;i<nx;i++){pos[n++]=i/D.gx;pos[n++]=j/D.gy}
   for(let j=0,n=0;j<D.gy;j++)for(let i=0;i<D.gx;i++,n+=6){const a=j*nx+i;ind.set([a,a+1,a+nx,a+1,a+nx+1,a+nx],n)}
@@ -722,18 +724,18 @@ function projection(toile,D){
   const rad=Math.PI/180,dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],demi=f=>D.l>D.h?[18/f,18/f*D.h/D.l]:[18/f*D.l/D.h,18/f];
   const base=c=>{const a=c[3]*rad,h=c[4]*rad,d=[Math.cos(a)*Math.cos(h),Math.sin(a)*Math.cos(h),Math.sin(h)],x=[Math.sin(a),-Math.cos(a),0];return[x,[x[1]*d[2],-x[0]*d[2],x[0]*d[1]-x[1]*d[0]],d.map(v=>-v)]};
   const T=new Map();
-  // Une image vue depuis la caméra ct. k : sa part ; e : fondu de ses bords.
-  function couche(i,ct,Bt,b,k,e){
+  // Une image vue depuis la caméra ct. k : sa part ; e : fondu de ses bords ; r : effacement au bord des objets.
+  function couche(i,ct,Bt,b,k,e,r=0){
     const c=D.cam[i],B=base(c),t=T.get(i),d=[c[0]-ct[0],c[1]-ct[1],c[2]-ct[2]];
-    gl.clear(gl.DEPTH_BUFFER_BIT);gl.bindTexture(gl.TEXTURE_2D,t.tex);gl.bindBuffer(gl.ARRAY_BUFFER,t.buf);gl.vertexAttribPointer(as,1,gl.UNSIGNED_BYTE,true,0,0);
-    gl.uniformMatrix3fv(uM,false,[0,1,2].flatMap(n=>Bt.map(v=>dot(v,B[n]))));gl.uniform3fv(uT,Bt.map(v=>dot(v,d)));gl.uniform2fv(ua,demi(c[5]));gl.uniform2fv(ub,b);gl.uniform1f(um,D.max[i]);gl.uniform1f(uk,k);gl.uniform1f(ue,e);
+    gl.clear(gl.DEPTH_BUFFER_BIT);gl.bindTexture(gl.TEXTURE_2D,t.tex);gl.bindBuffer(gl.ARRAY_BUFFER,t.buf);gl.vertexAttribPointer(as,2,gl.UNSIGNED_BYTE,true,0,0);
+    gl.uniformMatrix3fv(uM,false,[0,1,2].flatMap(n=>Bt.map(v=>dot(v,B[n]))));gl.uniform3fv(uT,Bt.map(v=>dot(v,d)));gl.uniform2fv(ua,demi(c[5]));gl.uniform2fv(ub,b);gl.uniform1f(um,D.max[i]);gl.uniform1f(uk,k);gl.uniform1f(ue,e);gl.uniform1f(uc,r);
     gl.drawElements(gl.TRIANGLES,ind.length,gl.UNSIGNED_SHORT,0);
   }
   return{gl,
     a:i=>T.has(i),liste:()=>[...T.keys()],
     charge(i,im){const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);if(im.close)im.close();
       [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(([n,v])=>gl.texParameteri(gl.TEXTURE_2D,n,v));
-      T.set(i,{tex,buf:tampon(gl.ARRAY_BUFFER,D.prof[i])})},
+      T.set(i,{tex,buf:tampon(gl.ARRAY_BUFFER,bords(D.prof[i],nx,ny))})},
     retire(i){const t=T.get(i);if(t){gl.deleteTexture(t.tex);gl.deleteBuffer(t.buf);T.delete(i)}},
     // Vue entre les images i et j, à la part k de la seconde.
     dessine(i,j,k){
@@ -741,7 +743,7 @@ function projection(toile,D){
       gl.viewport(0,0,l,h);gl.clear(gl.COLOR_BUFFER_BIT);
       if(k<=0||k>=1)return couche(k>=1?j:i,ct,Bt,b,1,0);
       const n=k<.5?i:j,c=D.cam[n],f=demi(c[5]);
-      couche(n,c,base(c),[D.l*e/(l*f[0]),D.h*e/(h*f[1])],1,0);couche(j,ct,Bt,b,1,0);couche(i,ct,Bt,b,1,18);couche(j,ct,Bt,b,k,18);
+      couche(n,c,base(c),[D.l*e/(l*f[0]),D.h*e/(h*f[1])],1,0);couche(j,ct,Bt,b,1,0);couche(i,ct,Bt,b,1,18,borne(k*6));couche(j,ct,Bt,b,k,18,borne((1-k)*6));
     }
   };
 }
@@ -752,6 +754,12 @@ const avif=new Promise(ok=>{const i=new Image;i.onload=()=>ok(i.width>0);i.onerr
 async function profondeurs(url,l,h,col,moy){
   const i=new Image;i.src=url;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);
   return moy.map((v,k)=>{const p=x.getImageData(k%col*l,Math.floor(k/col)*h,l,h).data,s=new Uint8Array(l*h);let m=0;for(let n=0;n<s.length;n++)m+=s[n]=p[n*4];return Math.abs(m/s.length-v)<2?s:s.fill(0)});
+}
+// Pour chaque sommet : l'inverse de sa distance, et s'il touche le bord d'un objet. tour : l'image fait le tour complet.
+function bords(s,nx,ny,tour){
+  const o=new Uint8Array(s.length*2);
+  for(let y=0,i=0;y<ny;y++)for(let x=0;x<nx;x++,i++){let a=255,b=1;for(let v=-1;v<2;v++)for(let w=-1;w<2;w++){const c=tour?(x+w+nx-1)%(nx-1):Math.max(0,Math.min(nx-1,x+w)),e=s[Math.max(0,Math.min(ny-1,y+v))*nx+c];if(e<a)a=e;if(e>b)b=e}o[2*i]=s[i];o[2*i+1]=255*borne(((b-a)/b-.16)/.2)}
+  return o;
 }
 let finFilm=()=>null;
 // Sans WebGL : l'image la plus proche, à plat.
@@ -847,7 +855,7 @@ function aplat(toile,D){
     if(gl)return true;if(!V.showModal)return false;gl=W.getContext('webgl',{alpha:false,antialias:false});if(!gl)return false;
     const p=gl.createProgram();
     [[gl.VERTEX_SHADER,'attribute vec2 p,s;uniform mat3 M;uniform vec3 T;uniform vec2 b;uniform float m,c;varying vec3 r;varying float o;void main(){o=1.-s.y*c;float a=(.5-p.x)*6.2831853,e=(.5-p.y)*3.1415927;r=vec3(cos(e)*cos(a),cos(e)*sin(a),sin(e));vec3 q=M*r+T*s.x*m;gl_Position=vec4(q.xy*b,-q.z-.4*s.x*m,-q.z);}'],
-     [gl.FRAGMENT_SHADER,'precision highp float;varying vec3 r;varying float o;uniform sampler2D t;uniform float k;void main(){vec3 v=normalize(r);float a=k*o;gl_FragColor=vec4(texture2D(t,vec2(.5-atan(v.y,v.x)/6.2831853,acos(clamp(v.z,-1.,1.))/3.1415927)).rgb*a,a);}']].forEach(([t,c])=>{const s=gl.createShader(t);gl.shaderSource(s,c);gl.compileShader(s);gl.attachShader(p,s)});
+     [gl.FRAGMENT_SHADER,PREC+'varying vec3 r;varying float o;uniform sampler2D t;uniform float k;void main(){vec3 v=normalize(r);float a=k*o;gl_FragColor=vec4(texture2D(t,vec2(.5-atan(v.y,v.x)/6.2831853,acos(clamp(v.z,-1.,1.))/3.1415927)).rgb*a,a);}']].forEach(([t,c])=>{const s=gl.createShader(t);gl.shaderSource(s,c);gl.compileShader(s);gl.attachShader(p,s)});
     gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)){gl=null;return false}gl.useProgram(p);
     u={p:gl.getAttribLocation(p,'p'),s:gl.getAttribLocation(p,'s')};['M','T','b','m','k','c'].forEach(n=>u[n]=gl.getUniformLocation(p,n));
     gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);return true;
@@ -857,8 +865,7 @@ function aplat(toile,D){
   const donnees=()=>pret||(pret=(async()=>{
     if(!prepare())throw 0;const [j,a]=await Promise.all([fetch('visite/visite.json').then(r=>r.json()),avif]),L=Object.keys(j.lieux),z=await profondeurs('visite/prof.webp',j.gx+1,j.gy+1,1,L.map(n=>j.lieux[n].moy));
     const nx=j.gx+1,ny=j.gy+1;
-    // Chaque sommet : l'inverse de sa distance, et s'il est au bord d'un objet (il s'efface pendant la marche).
-    L.forEach((n,k)=>{const s=z[k],o=new Uint8Array(s.length*2);for(let y=0,i=0;y<ny;y++)for(let x=0;x<nx;x++,i++){let a=255,b=1;for(let v=-1;v<2;v++)for(let w=-1;w<2;w++){const e=s[Math.max(0,Math.min(ny-1,y+v))*nx+(x+w+j.gx)%j.gx];if(e<a)a=e;if(e>b)b=e}o[2*i]=s[i];o[2*i+1]=255*borne(((b-a)/b-.16)/.2)}j.lieux[n].prof=o});
+    L.forEach((n,k)=>j.lieux[n].prof=z[k]);
     const q=new Float32Array(nx*ny*2),ind=new Uint16Array(j.gx*j.gy*6);for(let y=0,n=0;y<ny;y++)for(let x=0;x<nx;x++){q[n++]=x/j.gx;q[n++]=y/j.gy}for(let y=0,n=0;y<j.gy;y++)for(let x=0;x<j.gx;x++,n+=6){const a=y*nx+x;ind.set([a,a+1,a+nx,a+1,a+nx+1,a+nx],n)}
     tampon(gl.ARRAY_BUFFER,q);gl.enableVertexAttribArray(u.p);gl.vertexAttribPointer(u.p,2,gl.FLOAT,false,0,0);tampon(gl.ELEMENT_ARRAY_BUFFER,ind);gl.enableVertexAttribArray(u.s);j.n=ind.length;
     ext=a?'.avif':'.webp';taille=a&&gl.getParameter(gl.MAX_TEXTURE_SIZE)>=5120&&!matchMedia('(pointer:coarse)').matches?'':'-m';D=j;
@@ -868,7 +875,7 @@ function aplat(toile,D){
     await donnees();if(T.has(n))return true;const b=await fichier(n);if(!b)return false;const i=await bitmap(b);if(T.has(n))return true;
     const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);if(i.close)i.close();
     [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(([a,v])=>gl.texParameteri(gl.TEXTURE_2D,a,v));
-    T.set(n,{tex,buf:tampon(gl.ARRAY_BUFFER,D.lieux[n].prof)});[...T.keys()].forEach(k=>{if(T.size>3&&k!==n&&k!==ici&&k!==but){const t=T.get(k);gl.deleteTexture(t.tex);gl.deleteBuffer(t.buf);T.delete(k)}});return true;
+    T.set(n,{tex,buf:tampon(gl.ARRAY_BUFFER,bords(D.lieux[n].prof,D.gx+1,D.gy+1,true))});[...T.keys()].forEach(k=>{if(T.size>3&&k!==n&&k!==ici&&k!==but){const t=T.get(k);gl.deleteTexture(t.tex);gl.deleteBuffer(t.buf);T.delete(k)}});return true;
   }
 
   // Focale en pixels : la même que la dernière image du film.
