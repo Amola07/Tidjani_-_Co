@@ -844,10 +844,10 @@ function aplat(toile,D){
     salon:["Le salon",[232,-9],[['sejour',6.4,3.6,.6]]],
     repas:["La salle à manger",[165,-8],[['sejour',6.5,3.9,.6],['cuisine',7.4,5.0,.6]]],
     cuisine:["La cuisine",[84,-6],[['repas',5.2,6.2,.6],['sejour',6.8,3.7,.6],['entree',8.7,3.0,.6]]],
-    chambre:["La chambre",[50,-9],[['terrasse',5.9,1.7,3.85],['entree',7.2,5.8,3.85,1]]],
-    terrasse:["La terrasse",[212,-7],[['chambre',5.9,2.5,3.85]]]
+    chambre:["La chambre",[50,-9],[['terrasse',5.72,1.7,3.85],['entree',7.2,5.8,3.85,1]]],
+    terrasse:["La terrasse",[212,-7],[['chambre',5.72,2.4,3.85]]]
   };
-  let gl=null,u={},pos=null,D=null,ext='',taille='',ici='',cap=0,haut=0,z=1,vc=0,vh=0,marche=null,but='',tourne=0,sale=true,tp=0,l=0,h=0;
+  let gl=null,u={},pos=null,D=null,ext='',taille='',ici='',cap=0,haut=0,z=1,vc=0,vh=0,marche=null,vues=null,but='',tourne=0,sale=true,tp=0,l=0,h=0;
   const T=new Map(),B=new Map(),doigts=new Map(),noms=Object.keys(P);
   LI.innerHTML=noms.map(n=>`<button data-l="${n}">${P[n][0]}</button>`).join('');
 
@@ -870,12 +870,23 @@ function aplat(toile,D){
     tampon(gl.ARRAY_BUFFER,q);gl.enableVertexAttribArray(u.p);gl.vertexAttribPointer(u.p,2,gl.FLOAT,false,0,0);tampon(gl.ELEMENT_ARRAY_BUFFER,ind);gl.enableVertexAttribArray(u.s);j.n=ind.length;
     ext=a?'.avif':'.webp';taille=a&&gl.getParameter(gl.MAX_TEXTURE_SIZE)>=5120&&!matchMedia('(pointer:coarse)').matches?'':'-m';D=j;
   })().catch(e=>{pret=null;throw e}));
-  const fichier=n=>{if(!B.get(n))B.set(n,recoit(`visite/${n}${taille}${ext}`).then(b=>{if(!b)B.delete(n);return b}));return B.get(n)};
+  const fichier=n=>{if(!B.get(n))B.set(n,recoit(`visite/${n}${P[n]?taille:''}${ext}`).then(b=>{if(!b)B.delete(n);return b}));return B.get(n)};
   async function charge(n){
     await donnees();if(T.has(n))return true;const b=await fichier(n);if(!b)return false;const i=await bitmap(b);if(T.has(n))return true;
     const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);if(i.close)i.close();
     [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(([a,v])=>gl.texParameteri(gl.TEXTURE_2D,a,v));
-    T.set(n,{tex,buf:tampon(gl.ARRAY_BUFFER,bords(D.lieux[n].prof,D.gx+1,D.gy+1,true))});[...T.keys()].forEach(k=>{if(T.size>3&&k!==n&&k!==ici&&k!==but){const t=T.get(k);gl.deleteTexture(t.tex);gl.deleteBuffer(t.buf);T.delete(k)}});return true;
+    T.set(n,{tex,buf:tampon(gl.ARRAY_BUFFER,bords(D.lieux[n].prof,D.gx+1,D.gy+1,true))});return true;
+  }
+  const jette=k=>{const t=T.get(k);gl.deleteTexture(t.tex);gl.deleteBuffer(t.buf);T.delete(k)};
+
+  // Entre deux lieux : les vues prises en marchant, chacune avec la part du chemin parcourue.
+  const chemin=(a,b)=>D.pas[a+'-'+b]||(D.pas[b+'-'+a]||[]).map(([n,e])=>[n,1-e]).reverse();
+  // À la part e du chemin : la place, sur une courbe qui passe par chaque vue, et les deux vues qui l'encadrent.
+  function place(S,e){
+    let i=0;while(i<S.length-2&&e>=S[i+1][1])i++;const L=S.map(s=>D.lieux[s[0]].lieu),h=S[i+1][1]-S[i][1],x=borne((e-S[i][1])/h),y=x*x,q=y*x;
+    const m=(k,c)=>{const g=Math.max(0,k-1),d=Math.min(S.length-1,k+1);return(L[d][c]-L[g][c])/(S[d][1]-S[g][1])*h};
+    pos=[0,1,2].map(c=>(2*q-3*y+1)*L[i][c]+(q-2*y+x)*m(i,c)+(3*y-2*q)*L[i+1][c]+(q-y)*m(i+1,c));
+    let w=borne((x-.2)/.6);w*=w*(3-2*w);vues=[[S[i][0],1,0],[S[i+1][0],w,borne((1-x)/.14)]];
   }
 
   // Focale en pixels : la même que la dernière image du film.
@@ -884,27 +895,30 @@ function aplat(toile,D){
   function dessine(){
     const A=axes(),f=focale(),C=pos;gl.viewport(0,0,W.width,W.height);gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniformMatrix3fv(u.M,false,[0,1,2].flatMap(n=>A.map(v=>v[n])));gl.uniform2f(u.b,2*f/l,2*f/h);
-    (marche&&marche.w!=null?[[marche.de,1],[marche.a,marche.w]]:[[ici,1]]).forEach(([n,k],i)=>{const t=T.get(n),o=D.lieux[n];if(!t||!k)return;const d=o.lieu.map((v,a)=>v-C[a]);
-      gl.clear(gl.DEPTH_BUFFER_BIT);gl.bindTexture(gl.TEXTURE_2D,t.tex);gl.bindBuffer(gl.ARRAY_BUFFER,t.buf);gl.vertexAttribPointer(u.s,2,gl.UNSIGNED_BYTE,true,0,0);gl.uniform1f(u.c,i?borne(marche.r/.14):0);gl.uniform3fv(u.T,A.map(v=>dot(v,d)));gl.uniform1f(u.m,o.max);gl.uniform1f(u.k,k);gl.drawElements(gl.TRIANGLES,D.n,gl.UNSIGNED_SHORT,0)});
+    (marche?vues:[[ici,1,0]]).forEach(([n,k,r])=>{const t=T.get(n),o=D.lieux[n];if(!t||!k)return;const d=o.lieu.map((v,a)=>v-C[a]);
+      gl.clear(gl.DEPTH_BUFFER_BIT);gl.bindTexture(gl.TEXTURE_2D,t.tex);gl.bindBuffer(gl.ARRAY_BUFFER,t.buf);gl.vertexAttribPointer(u.s,2,gl.UNSIGNED_BYTE,true,0,0);gl.uniform1f(u.c,r);gl.uniform3fv(u.T,A.map(v=>dot(v,d)));gl.uniform1f(u.m,o.max);gl.uniform1f(u.k,k);gl.drawElements(gl.TRIANGLES,D.n,gl.UNSIGNED_SHORT,0)});
     // Passages : un cercle posé au sol, plus petit avec la distance.
     [...pas.children].forEach((b,k)=>{const q=P[ici][2][k],d=[q[1]-C[0],q[2]-C[1],q[3]-C[2]],x=dot(A[0],d),y=dot(A[1],d),w=-dot(A[2],d),X=l/2+f*x/w,Y=h/2-f*y/w,on=w>.3&&X>20&&X<l-20&&Y>70&&Y<h-96;b.style.visibility=on?'':'hidden';
       if(on){const e=Math.hypot(...d);b.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px) scale(${Math.max(.8,Math.min(1.15,3.6/e)).toFixed(3)})`;b.firstChild.style.transform=`scaleY(${Math.max(.26,Math.min(1,-d[2]/e)).toFixed(3)})`}});
   }
   function arrive(n){
-    ici=n;but='';pos=D.lieux[n].lieu.slice();pas.innerHTML=P[n][2].map(q=>`<button data-l="${q[0]}" data-m="${q[4]||0}"><i></i>${P[q[0]][0]}</button>`).join('');pas.classList.remove('off');
+    [...T.keys()].forEach(k=>k!==n&&k!==ici&&jette(k));ici=n;but='';pos=D.lieux[n].lieu.slice();pas.innerHTML=P[n][2].map(q=>`<button data-l="${q[0]}" data-m="${q[4]||0}"><i></i>${P[q[0]][0]}</button>`).join('');pas.classList.remove('off');
     [...LI.children].forEach(b=>{const o=b.dataset.l===n;b.setAttribute('aria-current',o);if(o)LI.scrollTo({left:b.offsetLeft-(LI.clientWidth-b.offsetWidth)/2,behavior:calme?'auto':'smooth'})});W.setAttribute('aria-label',`${P[n][0]}, vue à 360 degrés`);sale=true;
-    P[n][2].reduce((s,q)=>s.then(()=>V.open&&ici===n?fichier(q[0]):0),Promise.resolve());
+    P[n][2].flatMap(q=>[q[0],...chemin(n,q[0]).map(c=>c[0])]).reduce((s,f)=>s.then(()=>V.open&&ici===n?fichier(f):0),Promise.resolve());
   }
   async function va(n,b){
     if(marche||but||n===ici)return;but=n;if(b)b.classList.add('charge');
-    const ok=await charge(n).catch(()=>false);if(b)b.classList.remove('charge');if(!ok||!V.open){but='';return}
-    const au_sol=b&&b.parentNode===pas,q=P[ici][2].find(q=>q[0]===n),a=D.lieux[ici].lieu,c=D.lieux[n].lieu,R=P[n][1],tour=mod(R[0]-cap+180,360)-180;pas.classList.add('off');vc=vh=0;
-    if(calme||!q||q[4]||(!au_sol&&Math.abs(tour)>110)){W.classList.add('noir');setTimeout(()=>{cap=R[0];haut=R[1];z=R[2]||1;arrive(n);W.classList.remove('noir')},calme?60:300);return}
-    marche={de:ici,a:n,w:0,t:0,ms:850+190*Math.hypot(c[0]-a[0],c[1]-a[1]),pa:a,pb:c,c0:cap,c1:cap+(au_sol?0:tour),h0:haut,h1:au_sol?haut*.35:R[1],z0:z};
+    const au_sol=b&&b.parentNode===pas,q=P[ici][2].find(q=>q[0]===n),R=P[n][1],tour=mod(R[0]-cap+180,360)-180,saute=calme||!q||q[4]||(!au_sol&&Math.abs(tour)>110),voie=saute?[]:chemin(ici,n);
+    const vues=voie.map(([k])=>charge(k).catch(()=>{})),ok=await charge(n).catch(()=>false);if(ok)await Promise.race([Promise.all(vues),new Promise(r=>setTimeout(r,700))]);
+    if(b)b.classList.remove('charge');if(!ok||!V.open){but='';return}
+    pas.classList.add('off');vc=vh=0;
+    if(saute){W.classList.add('noir');setTimeout(()=>{cap=R[0];haut=R[1];z=R[2]||1;arrive(n);W.classList.remove('noir')},calme?60:300);return}
+    const S=[[ici,0],...voie.filter(([k])=>T.has(k)),[n,1]],L=S.map(([k])=>D.lieux[k].lieu),long=L.reduce((s,p,i)=>i?s+Math.hypot(p[0]-L[i-1][0],p[1]-L[i-1][1]):0,0);
+    marche={S,a:n,t:0,ms:850+190*long,c0:cap,c1:cap+(au_sol?0:tour),h0:haut,h1:au_sol?haut*.35:R[1],z0:z};
   }
   function tic(t){
     if(!V.open)return;requestAnimationFrame(tic);const dt=Math.min(marche?120:40,t-tp||16);tp=t;
-    if(marche){const m=marche;m.t+=dt;const x=borne(m.t/m.ms),e=x<.5?4*x*x*x:1-Math.pow(2-2*x,3)/2;pos=m.pa.map((v,i)=>v+(m.pb[i]-v)*e);m.r=1-e;m.w=borne((e-.25)/.5);m.w*=m.w*(3-2*m.w);cap=m.c0+(m.c1-m.c0)*e;haut=m.h0+(m.h1-m.h0)*e;z=m.z0+(1-m.z0)*e;if(x===1){marche=null;arrive(m.a)}sale=true}
+    if(marche){const m=marche;m.t+=dt;const x=borne(m.t/m.ms),e=x<.5?4*x*x*x:1-Math.pow(2-2*x,3)/2;place(m.S,e);cap=m.c0+(m.c1-m.c0)*e;haut=m.h0+(m.h1-m.h0)*e;z=m.z0+(1-m.z0)*e;if(x===1){marche=null;arrive(m.a)}sale=true}
     else if(!doigts.size){
       if(tourne&&t>tourne){cap+=dt*.0042*Math.min(1,(t-tourne)/1200);sale=true}
       if(Math.abs(vc)+Math.abs(vh)>.002){cap+=vc*dt;haut+=vh*dt;const e=Math.exp(-dt/320);vc*=e;vh*=e;sale=true}
