@@ -944,7 +944,7 @@ function aplat(toile,D){
   }
   const clot=()=>{V.close();document.body.classList.remove('fixe');marche=null;but='';doigts.clear();T.forEach(t=>{gl.deleteTexture(t.tex);gl.deleteBuffer(t.buf)});T.clear();relance()},ferme=()=>{if(!V.open)return;clot();if(history.state&&history.state.f)history.back()};
   $('vx').onclick=ferme;V.addEventListener('cancel',e=>{e.preventDefault();ferme()});addEventListener('popstate',()=>{if(V.open)clot()});
-  $('vi').onclick=async()=>{const b=$('vi'),t=b.textContent;if(b.disabled)return;b.disabled=true;const s=setTimeout(()=>b.textContent='Chargement',250);await ouvre('sejour',finFilm()).catch(()=>{});clearTimeout(s);b.textContent=t;b.disabled=false};
+  $('vi').onclick=async()=>{const b=$('vi'),t=b.textContent;if(b.dataset.o)return;b.dataset.o=1;const s=setTimeout(()=>b.textContent='Chargement',250);await ouvre('sejour',finFilm()).catch(()=>{});clearTimeout(s);b.textContent=t;delete b.dataset.o};
   // Depuis le menu : on arrive par le jardin. Sans WebGL, le lien mène au film.
   document.querySelectorAll('[data-visite]').forEach(a=>a.onclick=async e=>{e.preventDefault();const s=a.querySelector('small'),t=s.textContent;s.textContent='Chargement';const ok=await charge('jardin').catch(()=>false);s.textContent=t;menu(false);if(ok)ouvre('jardin').catch(()=>{});else location.hash='film'});
   addEventListener('fin-film',()=>donnees().then(()=>fichier('sejour')).catch(()=>{}));
