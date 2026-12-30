@@ -22,6 +22,7 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 img{display:block;max-width:100%}
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.btn[hidden]{display:none!important}.btn[hidden]+.btn{grid-column:1/-1}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;font-weight:600;font-size:15px;border-radius:2px;transition:background .3s,color .3s,transform .3s var(--ease)}
 .btn:active{transform:scale(.98)}
 .devis{background:var(--or);color:var(--so)}
@@ -200,8 +201,10 @@ dialog::backdrop{background:var(--creme,#F3EDE0)}
 .pin>:not(.cadre){position:absolute}
 .gt{left:0;right:0;top:15svh;text-align:center;font-size:clamp(54px,15.6vw,190px);will-change:transform,opacity}
 .leg{left:var(--pad);right:var(--pad);bottom:calc(70px + var(--bas));text-align:center;text-shadow:0 1px 16px rgb(var(--mm)/.6)}
-.leg div{position:absolute;left:0;right:0;bottom:0;opacity:0;transform:translateY(20px);transition:opacity .4s,transform .7s var(--ease)}
-.leg div.on{opacity:1;transform:none}
+.leg div{position:absolute;left:0;right:0;bottom:0;isolation:isolate;opacity:0;transform:translateY(20px);transition:opacity .2s,transform .7s var(--ease)}
+.leg div.on{opacity:1;transform:none;transition:opacity .45s .18s,transform .8s .1s var(--ease)}
+/* ombre douce derrière le titre, pour le lire aussi devant un mur blanc */
+.leg h2::before{content:"";position:absolute;inset:-54px -8% -40px;z-index:-1;background:radial-gradient(closest-side,rgb(var(--mm)/.62),rgb(var(--mm)/.34) 55%,rgb(var(--mm)/0))}
 .leg h2{font-size:clamp(34px,9.6vw,62px)}.leg p{margin-top:8px}
 .avc{left:var(--pad);right:var(--pad);bottom:calc(34px + var(--bas));height:20px;max-width:460px;margin:auto;transition:opacity .4s;background:linear-gradient(currentColor,currentColor) 0 50%/100% 1px no-repeat}
 .avc i{position:absolute;top:5px;width:1.5px;height:10px;background:currentColor}
@@ -735,7 +738,7 @@ function projection(toile,D){
     a:i=>T.has(i),liste:()=>[...T.keys()],
     charge(i,im){const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);if(im.close)im.close();
       [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(([n,v])=>gl.texParameteri(gl.TEXTURE_2D,n,v));
-      T.set(i,{tex,buf:tampon(gl.ARRAY_BUFFER,O[i]||(O[i]=bords(D.prof[i],nx,ny)))})},
+      T.set(i,{tex,buf:tampon(gl.ARRAY_BUFFER,O[i]||(O[i]=bords(D.prof(i),nx,ny)))})},
     retire(i){const t=T.get(i);if(t){gl.deleteTexture(t.tex);gl.deleteBuffer(t.buf);T.delete(i)}},
     // Vue entre les images i et j, à la part k de la seconde.
     dessine(i,j,k){
@@ -753,12 +756,13 @@ const avif=new Promise(ok=>{const i=new Image;i.onload=()=>ok(i.width>0);i.onerr
 // Profondeurs : une vignette par image, rangées en grille. Un navigateur qui brouille les toiles rend une moyenne fausse : on s'en passe.
 async function profondeurs(url,l,h,col,moy){
   const i=new Image;i.src=url;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);
-  return moy.map((v,k)=>{const p=x.getImageData(k%col*l,Math.floor(k/col)*h,l,h).data,s=new Uint8Array(l*h);let m=0;for(let n=0;n<s.length;n++)m+=s[n]=p[n*4];return Math.abs(m/s.length-v)<2?s:s.fill(0)});
+  return k=>{const p=x.getImageData(k%col*l,Math.floor(k/col)*h,l,h).data,s=new Uint8Array(l*h);let m=0;for(let n=0;n<s.length;n++)m+=s[n]=p[n*4];return Math.abs(m/s.length-moy[k])<2?s:s.fill(0)};
 }
 // Pour chaque sommet : l'inverse de sa distance, et s'il touche le bord d'un objet. tour : l'image fait le tour complet.
 function bords(s,nx,ny,tour){
-  const o=new Uint8Array(s.length*2);
-  for(let y=0,i=0;y<ny;y++)for(let x=0;x<nx;x++,i++){let a=255,b=1;for(let v=-1;v<2;v++)for(let w=-1;w<2;w++){const c=tour?(x+w+nx-1)%(nx-1):Math.max(0,Math.min(nx-1,x+w)),e=s[Math.max(0,Math.min(ny-1,y+v))*nx+c];if(e<a)a=e;if(e>b)b=e}o[2*i]=s[i];o[2*i+1]=255*borne(((b-a)/b-.16)/.2)}
+  const n=s.length,a=new Uint8Array(n),b=new Uint8Array(n),o=new Uint8Array(n*2);
+  for(let y=0,i=0;y<ny;y++)for(let x=0;x<nx;x++,i++){const u=s[i],g=s[x?i-1:tour?i+nx-2:i],d=s[x<nx-1?i+1:tour?i-nx+2:i],p=g<d?g:d,q=g<d?d:g;a[i]=u<p?u:p;b[i]=u>q?u:q}
+  for(let i=0;i<n;i++){const h=i<nx?i:i-nx,e=i<n-nx?i+nx:i;let p=a[i],q=b[i]||1;if(a[h]<p)p=a[h];if(a[e]<p)p=a[e];if(b[h]>q)q=b[h];if(b[e]>q)q=b[e];const r=((q-p)/q-.16)/.2;o[2*i]=s[i];o[2*i+1]=r<=0?0:r<1?255*r:255}
   return o;
 }
 let finFilm=()=>null;
@@ -867,7 +871,7 @@ function aplat(toile,D){
   const donnees=()=>pret||(pret=(async()=>{
     if(!prepare())throw 0;const [j,a]=await Promise.all([fetch('visite/visite.json').then(r=>r.json()),avif]),L=Object.keys(j.lieux),z=await profondeurs('visite/prof.webp',j.gx+1,j.gy+1,1,L.map(n=>j.lieux[n].moy));
     const nx=j.gx+1,ny=j.gy+1;
-    L.forEach((n,k)=>j.lieux[n].prof=z[k]);
+    L.forEach((n,k)=>j.lieux[n].prof=()=>z(k));
     const q=new Float32Array(nx*ny*2),ind=new Uint16Array(j.gx*j.gy*6);for(let y=0,n=0;y<ny;y++)for(let x=0;x<nx;x++){q[n++]=x/j.gx;q[n++]=y/j.gy}for(let y=0,n=0;y<j.gy;y++)for(let x=0;x<j.gx;x++,n+=6){const a=y*nx+x;ind.set([a,a+1,a+nx,a+1,a+nx+1,a+nx],n)}
     tampon(gl.ARRAY_BUFFER,q);gl.enableVertexAttribArray(u.p);gl.vertexAttribPointer(u.p,2,gl.FLOAT,false,0,0);tampon(gl.ELEMENT_ARRAY_BUFFER,ind);gl.enableVertexAttribArray(u.s);j.n=ind.length;
     ext=a?'.avif':'.webp';taille=a&&gl.getParameter(gl.MAX_TEXTURE_SIZE)>=5120&&!matchMedia('(pointer:coarse)').matches?'':'-m';D=j;
@@ -877,7 +881,7 @@ function aplat(toile,D){
     await donnees();if(T.has(n))return true;const b=await fichier(n);if(!b)return false;const i=await bitmap(b);if(T.has(n))return true;
     const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);if(i.close)i.close();
     [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(([a,v])=>gl.texParameteri(gl.TEXTURE_2D,a,v));
-    T.set(n,{tex,buf:tampon(gl.ARRAY_BUFFER,bords(D.lieux[n].prof,D.gx+1,D.gy+1,true))});return true;
+    T.set(n,{tex,buf:tampon(gl.ARRAY_BUFFER,bords(D.lieux[n].prof(),D.gx+1,D.gy+1,true))});return true;
   }
   const jette=k=>{const t=T.get(k);gl.deleteTexture(t.tex);gl.deleteBuffer(t.buf);T.delete(k)};
 
