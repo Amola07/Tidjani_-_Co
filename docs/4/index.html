@@ -714,10 +714,10 @@ const PREC='#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\npr
 function projection(toile,D){
   const gl=toile.getContext('webgl',{alpha:false,antialias:false});if(!gl)return null;
   const P=gl.createProgram();
-  [[gl.VERTEX_SHADER,'attribute vec2 p,s;uniform mat3 M;uniform vec3 T;uniform vec2 a,b;uniform float m,c;varying vec2 u;varying float o;void main(){u=p;o=1.-s.y*c;float i=s.x*m;vec3 q=M*vec3((p.x*2.-1.)*a.x,(1.-p.y*2.)*a.y,-1.)+T*i;gl_Position=vec4(q.xy*b,-q.z-.4*i,-q.z);}'],
-   [gl.FRAGMENT_SHADER,PREC+'varying vec2 u;varying float o;uniform sampler2D t;uniform float k,e;void main(){vec2 d=min(u,1.-u)*e;float a=k*o*(e>0.?smoothstep(0.,1.,min(d.x,d.y)):1.);if(a<.01)discard;gl_FragColor=vec4(texture2D(t,u).rgb*a,a);}']].forEach(([t,c])=>{const s=gl.createShader(t);gl.shaderSource(s,c);gl.compileShader(s);gl.attachShader(P,s)});
+  [[gl.VERTEX_SHADER,'attribute vec2 p,s;uniform mat3 M;uniform vec3 T;uniform vec2 a,b;uniform float m,c,f,e;varying vec2 u;varying float o,l;void main(){u=p;o=s.x>0.?(1.-s.y*c)*(s.y<.998?1.:f):(1.-c)*f;l=s.x>0.?e:min(e,18.);float i=s.x*m;vec3 q=M*vec3((p.x*2.-1.)*a.x,(1.-p.y*2.)*a.y,-1.)+T*i;gl_Position=vec4(q.xy*b,-q.z-.4*i,-q.z);}'],
+   [gl.FRAGMENT_SHADER,PREC+'varying vec2 u;varying float o,l;uniform sampler2D t;uniform float k;void main(){vec2 d=min(u,1.-u)*l;float a=k*o*(l>0.?smoothstep(0.,1.,min(d.x,d.y)):1.);if(a<.01)discard;gl_FragColor=vec4(texture2D(t,u).rgb*a,a);}']].forEach(([t,c])=>{const s=gl.createShader(t);gl.shaderSource(s,c);gl.compileShader(s);gl.attachShader(P,s)});
   gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))return null;gl.useProgram(P);
-  const [uM,uT,ua,ub,um,uk,ue,uc]=['M','T','a','b','m','k','e','c'].map(n=>gl.getUniformLocation(P,n)),ap=gl.getAttribLocation(P,'p'),as=gl.getAttribLocation(P,'s');
+  const [uM,uT,ua,ub,um,uk,ue,uc,uf]=['M','T','a','b','m','k','e','c','f'].map(n=>gl.getUniformLocation(P,n)),ap=gl.getAttribLocation(P,'p'),as=gl.getAttribLocation(P,'s');
   // Une rangée de plus tout autour prolonge les bords de l'image, là où aucune des deux ne couvre l'écran.
   const nx=D.gx+3,ny=D.gy+3,pos=new Float32Array(nx*ny*2),ind=new Uint16Array((nx-1)*(ny-1)*6),part=(i,g)=>i?i>g+1?1.3:(i-1)/g:-.3;
   for(let j=0,n=0;j<ny;j++)for(let i=0;i<nx;i++){pos[n++]=part(i,D.gx);pos[n++]=part(j,D.gy)}
@@ -729,11 +729,11 @@ function projection(toile,D){
   const base=c=>{const a=c[3]*rad,h=c[4]*rad,d=[Math.cos(a)*Math.cos(h),Math.sin(a)*Math.cos(h),Math.sin(h)],x=[Math.sin(a),-Math.cos(a),0];return[x,[x[1]*d[2],-x[0]*d[2],x[0]*d[1]-x[1]*d[0]],d.map(v=>-v)]};
   const elargi=s=>{const o=new Uint8Array(nx*ny),q=(i,g)=>Math.max(0,Math.min(g,i-1));for(let j=0,n=0;j<ny;j++)for(let i=0;i<nx;i++)o[n++]=s[q(j,D.gy)*(D.gx+1)+q(i,D.gx)];return o};
   const T=new Map(),O=[];
-  // Une image vue depuis la caméra ct. k : sa part ; e : fondu de ses bords ; r : effacement au bord des objets.
-  function couche(i,ct,Bt,b,k,e,r=0){
+  // Une image vue depuis la caméra ct. k : sa part ; e : fondu de ses bords ; r : effacement au bord des objets ; f : part de son ciel.
+  function couche(i,ct,Bt,b,k,e,r=0,f=1){
     const c=D.cam[i],B=base(c),t=T.get(i),d=[c[0]-ct[0],c[1]-ct[1],c[2]-ct[2]];
     gl.clear(gl.DEPTH_BUFFER_BIT);gl.bindTexture(gl.TEXTURE_2D,t.tex);gl.bindBuffer(gl.ARRAY_BUFFER,t.buf);gl.vertexAttribPointer(as,2,gl.UNSIGNED_BYTE,true,0,0);
-    gl.uniformMatrix3fv(uM,false,[0,1,2].flatMap(n=>Bt.map(v=>dot(v,B[n]))));gl.uniform3fv(uT,Bt.map(v=>dot(v,d)));gl.uniform2fv(ua,demi(c[5]));gl.uniform2fv(ub,b);gl.uniform1f(um,D.max[i]);gl.uniform1f(uk,k);gl.uniform1f(ue,e);gl.uniform1f(uc,r);
+    gl.uniformMatrix3fv(uM,false,[0,1,2].flatMap(n=>Bt.map(v=>dot(v,B[n]))));gl.uniform3fv(uT,Bt.map(v=>dot(v,d)));gl.uniform2fv(ua,demi(c[5]));gl.uniform2fv(ub,b);gl.uniform1f(um,D.max[i]);gl.uniform1f(uk,k);gl.uniform1f(ue,e);gl.uniform1f(uc,r);gl.uniform1f(uf,f);
     gl.drawElements(gl.TRIANGLES,ind.length,gl.UNSIGNED_SHORT,0);
   }
   return{gl,
@@ -747,8 +747,8 @@ function projection(toile,D){
       const l=toile.width,h=toile.height,Z=D.cam[j],ct=D.cam[i].map((v,n)=>v+(Z[n]-v)*k),Bt=base(ct),e=Math.max(l/D.l,h/D.h),q=demi(ct[5]),b=[D.l*e/(l*q[0]),D.h*e/(h*q[1])];
       gl.viewport(0,0,l,h);gl.clear(gl.COLOR_BUFFER_BIT);
       if(k<=0||k>=1)return couche(k>=1?j:i,ct,Bt,b,1,0);
-      // Dessous, chaque image étirée sans trou ; dessus, les mêmes sans leurs bords d'objets.
-      couche(i,ct,Bt,b,1,0);couche(j,ct,Bt,b,1,99);couche(i,ct,Bt,b,1,18,borne(k*6));couche(j,ct,Bt,b,borne((k-.2)/.6),18,borne((1-k)*6));
+      // Dessous, chaque image étirée sans trou ; dessus, les mêmes sans leurs bords d'objets ni leur ciel. Les nuages changent d'une image à l'autre : un seul mélange de ciels, sinon un halo entoure les objets.
+      const w=borne((k-.2)/.6);couche(i,ct,Bt,b,1,0);couche(j,ct,Bt,b,1,99,0,w);couche(i,ct,Bt,b,1,18,borne(k*6));couche(j,ct,Bt,b,w,18,borne((1-k)*6));
     }
   };
 }
@@ -760,11 +760,11 @@ async function profondeurs(url,l,h,col,moy){
   const i=new Image;i.src=url;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);
   return k=>{const p=x.getImageData(k%col*l,Math.floor(k/col)*h,l,h).data,s=new Uint8Array(l*h);let m=0;for(let n=0;n<s.length;n++)m+=s[n]=p[n*4];return Math.abs(m/s.length-moy[k])<2?s:s.fill(0)};
 }
-// Pour chaque sommet : l'inverse de sa distance, et s'il touche le bord d'un objet. tour : l'image fait le tour complet.
+// Pour chaque sommet : l'inverse de sa distance, et s'il touche le bord d'un objet (255 : devant le ciel). tour : l'image fait le tour complet.
 function bords(s,nx,ny,tour){
   const n=s.length,a=new Uint8Array(n),b=new Uint8Array(n),o=new Uint8Array(n*2);
   for(let y=0,i=0;y<ny;y++)for(let x=0;x<nx;x++,i++){const u=s[i],g=s[x?i-1:tour?i+nx-2:i],d=s[x<nx-1?i+1:tour?i-nx+2:i],p=g<d?g:d,q=g<d?d:g;a[i]=u<p?u:p;b[i]=u>q?u:q}
-  for(let i=0;i<n;i++){const h=i<nx?i:i-nx,e=i<n-nx?i+nx:i;let p=a[i],q=b[i]||1;if(a[h]<p)p=a[h];if(a[e]<p)p=a[e];if(b[h]>q)q=b[h];if(b[e]>q)q=b[e];const r=((q-p)/q-.16)/.2;o[2*i]=s[i];o[2*i+1]=r<=0?0:r<1?255*r:255}
+  for(let i=0;i<n;i++){const h=i<nx?i:i-nx,e=i<n-nx?i+nx:i;let p=a[i],q=b[i];if(a[h]<p)p=a[h];if(a[e]<p)p=a[e];if(b[h]>q)q=b[h];if(b[e]>q)q=b[e];const r=q?((q-p)/q-.16)/.2:0;o[2*i]=s[i];o[2*i+1]=r<=0?0:p?r<1?254*r:254:255}
   return o;
 }
 // peine : l'appareil ne suit pas la cadence de l'écran.
@@ -851,7 +851,7 @@ function aplat(toile,D){
 // Panoramas dont chaque direction porte sa distance : on marche d'un lieu à l'autre.
 (()=>{
   const V=$('visite'),W=$('rond'),pas=$('pas'),aide=$('aide'),LI=$('pieces'),rad=Math.PI/180,mod=(a,b)=>(a%b+b)%b;
-  // Nom, premier regard (cap, hauteur, zoom), passages : lieu, point au sol, 1 s'il faut changer d'étage.
+  // Nom, premier regard (cap, hauteur, zoom), passages : lieu, point au sol, 1 s'il faut changer d'étage, 2 si l'on n'y marche que par le cercle.
   const P={
     jardin:["Le jardin",[99,11,.84],[['entree',8.45,.9,.6]]],
     entree:["L'entrée",[128,-5],[['jardin',8.45,-1.3,.15],['sejour',5.72,4.07,.6],['cuisine',7.23,5.79,.6],['chambre',10.85,3.3,.95,1]]],
@@ -859,8 +859,8 @@ function aplat(toile,D){
     salon:["Le salon",[232,-9],[['sejour',6.8,3.6,.6]]],
     repas:["La salle à manger",[165,-8],[['sejour',6.8,3.6,.6],['cuisine',7.75,4.75,.6]]],
     cuisine:["La cuisine",[84,-6],[['repas',4.75,6.35,.6],['sejour',5.65,2.21,.6],['entree',9.09,2.07,.6]]],
-    chambre:["La chambre",[50,-9],[['terrasse',5.72,1.7,3.85],['entree',7.2,5.8,3.85,1]]],
-    terrasse:["La terrasse",[212,-7],[['chambre',5.72,2.4,3.85]]]
+    chambre:["La chambre",[50,-9],[['terrasse',5.72,1.7,3.85,2],['entree',7.2,5.8,3.85,1]]],
+    terrasse:["La terrasse",[212,-7],[['chambre',5.72,2.4,3.85,2]]]
   };
   let gl=null,u={},pos=null,D=null,ext='',taille='',ici='',cap=0,haut=0,z=1,vc=0,vh=0,marche=null,vues=null,but='',tourne=0,sale=true,tp=0,l=0,h=0;
   const T=new Map(),B=new Map(),doigts=new Map(),noms=Object.keys(P);
@@ -922,19 +922,19 @@ function aplat(toile,D){
       if(on){const e=Math.hypot(...d);b.style.transform=`translate(${X.toFixed(1)}px,${Y.toFixed(1)}px) scale(${Math.max(.8,Math.min(1.15,3.6/e)).toFixed(3)})`;b.firstChild.style.transform=`scaleY(${Math.max(.26,Math.min(1,-d[2]/e)).toFixed(3)})`}});
   }
   function arrive(n){
-    [...T.keys()].forEach(k=>k!==n&&k!==ici&&jette(k));ici=n;but='';pos=D.lieux[n].lieu.slice();pas.innerHTML=P[n][2].map(q=>`<button data-l="${q[0]}" data-m="${q[4]||0}"><i></i>${P[q[0]][0]}</button>`).join('');pas.classList.remove('off');
+    [...T.keys()].forEach(k=>k!==n&&k!==ici&&jette(k));ici=n;but='';pos=D.lieux[n].lieu.slice();pas.innerHTML=P[n][2].map(q=>`<button data-l="${q[0]}"><i></i>${P[q[0]][0]}</button>`).join('');pas.classList.remove('off');
     [...LI.children].forEach(b=>{const o=b.dataset.l===n;b.setAttribute('aria-current',o);if(o)LI.scrollTo({left:b.offsetLeft-(LI.clientWidth-b.offsetWidth)/2,behavior:calme?'auto':'smooth'})});W.setAttribute('aria-label',`${P[n][0]}, vue à 360 degrés`);sale=true;
     if(!eco)P[n][2].flatMap(q=>[q[0],...chemin(n,q[0]).map(c=>c[0])]).reduce((s,f)=>s.then(()=>V.open&&ici===n?fichier(f):0),Promise.resolve());
   }
   async function va(n,b){
     if(marche||but||n===ici)return;but=n;if(b)b.classList.add('charge');
-    const au_sol=b&&b.parentNode===pas,q=P[ici][2].find(q=>q[0]===n),R=P[n][1],tour=mod(R[0]-cap+180,360)-180,saute=calme||!q||q[4]||(!au_sol&&Math.abs(tour)>110),voie=saute?[]:chemin(ici,n);
+    const au_sol=b&&b.parentNode===pas,q=P[ici][2].find(q=>q[0]===n),R=P[n][1],vers=a=>mod(a-cap+180,360)-180,tour=vers(au_sol?Math.atan2(q[2]-pos[1],q[1]-pos[0])/rad:R[0]),saute=calme||!q||q[4]===1||(!au_sol&&(q[4]||Math.abs(tour)>110)),voie=saute?[]:chemin(ici,n);
     const vues=voie.map(([k])=>charge(k).catch(()=>{})),ok=await charge(n).catch(()=>false);if(ok)await Promise.race([Promise.all(vues),new Promise(r=>setTimeout(r,700))]);
     if(b)b.classList.remove('charge');if(but!==n)return;if(!ok||!V.open){but='';return}
     pas.classList.add('off');vc=vh=0;
     if(saute){W.classList.add('noir');setTimeout(()=>{cap=R[0];haut=R[1];z=R[2]||1;arrive(n);W.classList.remove('noir')},calme?60:300);return}
     const S=[[ici,0],...voie.filter(([k])=>T.has(k)),[n,1]],L=S.map(([k])=>D.lieux[k].lieu),long=L.reduce((s,p,i)=>i?s+Math.hypot(p[0]-L[i-1][0],p[1]-L[i-1][1]):0,0);
-    marche={S,a:n,t:0,n:0,ms:850+190*long,c0:cap,c1:cap+(au_sol?0:tour),h0:haut,h1:au_sol?haut*.35:R[1],z0:z};if(peine)cadre();
+    marche={S,a:n,t:0,n:0,ms:850+190*long,c0:cap,c1:cap+tour,h0:haut,h1:au_sol?haut*.35:R[1],z0:z};if(peine)cadre();
   }
   function tic(t){
     if(!V.open)return;requestAnimationFrame(tic);const dt=Math.min(marche?120:40,t-tp||16);tp=t;
