@@ -746,7 +746,7 @@ function projection(toile,D){
       gl.viewport(0,0,l,h);gl.clear(gl.COLOR_BUFFER_BIT);
       if(k<=0||k>=1)return couche(k>=1?j:i,ct,Bt,b,1,0);
       const n=k<.5?i:j,c=D.cam[n],f=demi(c[5]);
-      couche(n,c,base(c),[D.l*e/(l*f[0]),D.h*e/(h*f[1])],1,0);couche(j,ct,Bt,b,1,0);couche(i,ct,Bt,b,1,18,borne(k*6));couche(j,ct,Bt,b,k,18,borne((1-k)*6));
+      couche(n,c,base(c),[D.l*e/(l*f[0]),D.h*e/(h*f[1])],1,0);couche(j,ct,Bt,b,1,0);couche(i,ct,Bt,b,1,18,borne(k*6));couche(j,ct,Bt,b,borne((k-.2)/.6),18,borne((1-k)*6));
     }
   };
 }
@@ -791,8 +791,14 @@ function aplat(toile,D){
       taille(j);J=projection(toile,j)||aplat(toile,j);if(!J)return;D=j;$('vi').hidden=!J.gl||!$('visite').showModal;finFilm=()=>D&&D.cam[D.cam.length-1];tire();relance();
     }catch{if(d===dos)dos=''}
   }
-  // Finesse de la toile : jamais plus que celle des images.
-  function taille(j=D){if(!j)return;const l=toile.clientWidth,h=toile.clientHeight,r=Math.min(devicePixelRatio||1,1.15/Math.max(l/j.l,h/j.h)),x=Math.round(l*r),y=Math.round(h*r);if(x!==toile.width||y!==toile.height){toile.width=x;toile.height=y;sale=true}}
+  // Finesse de la toile : jamais plus que celle des images, et moins en mouvement sur un appareil qui peine.
+  let aise=1,vues=0,lentes=0,duree=0,avant=0;
+  function allure(d){
+    duree+=d;if(d>24)lentes++;if(++vues<24)return;const m=duree/vues,k=lentes/vues;vues=lentes=duree=0;
+    // Si moins de points n'y change rien, retour à la pleine finesse.
+    if(avant>0&&m>avant*.88){aise=1;avant=-1}else if(avant>=0&&k>.6&&aise>.5){aise*=.72;avant=m}
+  }
+  function taille(j=D){if(!j)return;const l=toile.clientWidth,h=toile.clientHeight,r=Math.min(devicePixelRatio||1,1.15/Math.max(l/j.l,h/j.h))*(vit?aise:1),x=Math.round(l*r),y=Math.round(h*r);if(x!==toile.width||y!==toile.height){toile.width=x;toile.height=y;sale=true}}
   const rang=t=>{let a=0,b=D.im.length-1;while(b-a>1){const m=a+b>>1;D.im[m]<=t?a=m:b=m}return D.im[b]<=t?b:a};
   // Réception : le film entier à grands pas, puis, dès que le visiteur y arrive, de plus en plus serré, au plus près de ce qui est à l'écran.
   function tire(){
@@ -817,7 +823,7 @@ function aplat(toile,D){
   addEventListener('scroll',()=>bouge=performance.now(),{passive:true});addEventListener('visite',()=>{if(J)J.liste().forEach(J.retire);sale=true;relance()});
   toile.addEventListener('webglcontextlost',e=>{e.preventDefault();J=null;dos=''});toile.addEventListener('webglcontextrestored',()=>{relance()});
   new ResizeObserver(()=>{if(dos)ouvre();taille();relance()}).observe(toile);
-  suivre.push(dt=>{
+  suivre.push((dt,brut)=>{
     const r=f.getBoundingClientRect(),H=f.firstElementChild.offsetHeight;if(r.top<H*2.5&&r.bottom>-H)ouvre();
     const p=-r.top/(r.height-H),dedans=r.top<=H&&r.bottom>=-10;if(dedans&&!pres){pres=true;if(D&&J)tire()}
     // Entrée et sortie : l'image se détache de la page, coins arrondis.
@@ -830,7 +836,7 @@ function aplat(toile,D){
     else if(calme||Math.abs(but-t)<.02){t=but;vit=0}
     else{const d=Math.max(-dt*.085,Math.min(dt*.085,(but-t)*(1-Math.exp(-dt/150))));t+=d;vit=Math.abs(d)/dt;sens=Math.sign(d)||sens;encore=true}
     film=t/FIN;if(performance.now()-bouge<=140)encore=true;
-    if(D&&J&&r.top<H*1.5&&r.bottom>-H*.5)dessine();
+    if(D&&J&&r.top<H*1.5&&r.bottom>-H*.5){if(vit&&brut<400)allure(brut);taille();dessine()}
     if(!dedans)return;
     const w=borne(t/11);gt.style.opacity=1-w;gt.style.visibility=w<1?'':'hidden';gt.style.transform=calme?'':`translateY(${-w*9}vh)`;
     avc.firstChild.style.left=film*100+'%';
@@ -965,9 +971,9 @@ suivre.push(()=>{const r=$('ph').getBoundingClientRect(),n=$('ph').children,k=(i
 suivre.push(()=>{const m=$('route'),r=m.getBoundingClientRect();if(r.top>innerHeight+200||r.bottom<-200)return;const k=borne((innerHeight-r.top-retard)/(innerHeight*.62)),e=1-Math.pow(1-k,3);m.firstChild.style.transform=calme?'':`translateX(${(1-e)*105}%)`});
 let att=0,tp=0;
 function suis(t){
-  const dt=Math.min(40,t-tp||16);tp=t;att=0;encore=false;
+  const brut=t-tp,dt=Math.min(40,brut||16);tp=t;att=0;encore=false;
   const d=scrollY-ys;if(calme||Math.abs(d)<.5||Math.abs(d)>innerHeight*2.5)ys=scrollY;else{ys+=d*(1-Math.exp(-dt/110));encore=true}
-  retard=scrollY-ys;suivre.forEach(f=>f(dt));if(encore)relance();
+  retard=scrollY-ys;suivre.forEach(f=>f(dt,brut));if(encore)relance();
 }
 function relance(){if(!att)att=requestAnimationFrame(suis)}
 ['scroll','resize'].forEach(t=>addEventListener(t,relance,{passive:true}));relance();majPJ();
