@@ -154,10 +154,10 @@ header .ap{justify-self:end;font-weight:500;font-size:14px}
 #pan{position:relative;padding:14px 0 calc(16px + env(safe-area-inset-bottom))}
 #pan .ongs{display:flex;justify-content:center;gap:26px}#pan .ongs button{min-height:44px;font-size:15px;opacity:.6;background:linear-gradient(currentColor,currentColor) 50% 82%/0 1.5px no-repeat;transition:background-size .35s var(--ease),opacity .3s}#pan .ongs [aria-selected=true]{opacity:1;font-weight:600;background-size:100% 1.5px}
 #pan .grp{height:98px;padding-top:8px}#pan .grp h3{display:none}#pan .grp:not(.on){display:none}#pan .grp.on{animation:monte .4s var(--ease)}
-#pan .fin2{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:8px var(--pad) 0;max-width:520px;margin:auto}#pan .fin2 .btn{padding-inline:12px;text-align:center}#pan .fin2 .vide{padding:0 20px;box-shadow:inset 0 0 0 1px currentColor}
+#pan .fin2{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:8px var(--pad) 0;max-width:520px;margin:auto}#pan .fin2 .btn{padding-inline:12px;text-align:center}#pan .fin2 .vide{min-width:110px;padding:0 16px;box-shadow:inset 0 0 0 1px currentColor}
 @media (min-width:700px){.plat img{width:min(103.1%,calc(var(--hv)*1.6667))}}@media (min-width:700px) and (min-height:561px){#scn .plat img{width:min(103.1%,166.7cqh)}}
 @media (max-height:560px) and (orientation:landscape){#scn .plat img{width:min(103.1%,166.7cqh)}#atl[open]{grid-template:auto 1fr/1fr 370px}#atl .haut{grid-column:1/-1;padding-top:4px}#scn{grid-row:2;grid-column:1}#pan{grid-row:2;grid-column:2;align-self:center;padding:0 0 8px}}
-@media (max-width:359px){#pan .fin2 .btn,.env .btn{font-size:15px;padding-inline:10px}}
+@media (max-width:359px){#pan .fin2 .btn,.env .btn{font-size:15px;padding-inline:10px}#pan .fin2 .vide{min-width:92px}}
 @media (max-height:620px) and (max-width:859px){#pan .ecs i,#pan .ecs svg{width:38px;height:38px}#pan .grp{height:86px}#pan .ongs button{min-height:38px}}
 
 @media (min-width:860px) and (min-height:561px){
@@ -249,7 +249,7 @@ dialog::backdrop{background:var(--creme,#F3EDE0)}
 #tiroir li{list-style:none;display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid rgb(var(--cm)/.2)}
 #tiroir li img{width:76px;height:62px;object-fit:contain}
 #tiroir li b{display:block;font:400 21px/1.2 Marcellus,serif}#tiroir li small{font-size:15px;opacity:.78}
-#tiroir .rv0{text-align:left}#tiroir li>button:last-child,#tiroir .h button{min-height:44px;font-size:14px;font-weight:500}
+#tiroir .rv0{text-align:left}#tiroir li>div button,#tiroir .h button{min-height:44px;font-size:14px;font-weight:500}#tiroir li>div button{display:block;margin-left:auto}
 #tiroir .btn{width:100%;margin-top:22px}#tiroir .v{padding:22px 0;opacity:.8}
 
 /* le film : du terrain nu au salon */
@@ -580,7 +580,10 @@ function arrive(i){
   i.classList.add('att');prete(i).then(()=>{i.classList.remove('att');i.classList.add('arrive');i.addEventListener('animationend',()=>i.classList.remove('arrive'),{once:true})});
 }
 const img=o=>o.t?o.t[o.c][2]:o.i, par=id=>O.find(o=>o.id===id);
-const wa=t=>`https://wa.me/${TEL}?text=${encodeURIComponent(t)}`;
+const wa=(t,a=TEL)=>`https://wa.me/${a}?text=${encodeURIComponent(t)}`;
+const dehors=u=>{const a=document.createElement('a');a.target='_blank';a.rel='noopener';a.href=u;a.click()};
+const versVilla=h=>(/github\.io$/.test(location.hostname)?location.origin+location.pathname:SITE)+'#'+h;
+const partage=x=>dehors(wa(`Voici la villa que j'ai composée : ${x.d}.\n${versVilla(x.h)}`,''));
 document.querySelectorAll('[data-tel]').forEach(a=>{a.href='tel:+'+TEL;if('n' in a.dataset)a.textContent=TEL_LU});
 
 /* ---- accueil ---- */
@@ -706,9 +709,9 @@ function majPJ(bat){
   document.querySelectorAll('.pj').forEach(b=>{b.querySelector('b').textContent=PJ.length;b.classList.toggle('zero',!PJ.length);b.setAttribute('aria-label',`Mon projet, ${PJ.length} élément${PJ.length>1?'s':''}`);if(bat){b.classList.add('bat');setTimeout(()=>b.classList.remove('bat'),350)}});
   $('tl').innerHTML=PJ.length?'':'<p class="v">Votre projet est vide.</p>';
   PJ.forEach((x,i)=>{const l=document.createElement('li'),im=new Image();im.src=x.im||`img/${x.i||'villa-creme'}-s.webp`;im.alt='';const t=document.createElement(x.h?'button':'span'),b=document.createElement('b'),m=document.createElement('small');if(x.h){t.className='rv0';t.onclick=()=>{T.close();if(!atelier.ouvert)atelier.ouvre(x.h);else villa.lis(x.h)}}b.textContent=x.n;m.textContent=x.d;t.append(b,m);
-    const q=document.createElement('button');q.textContent='Retirer';q.setAttribute('aria-label','Retirer '+x.n);q.onclick=()=>{PJ.splice(i,1);majPJ()};l.append(im,t,q);$('tl').append(l)});
+    const q=document.createElement('button');q.textContent='Retirer';q.setAttribute('aria-label','Retirer '+x.n);q.onclick=()=>{PJ.splice(i,1);majPJ()};const d=document.createElement('div');if(x.h){const a=document.createElement('button');a.textContent='Partager';a.setAttribute('aria-label','Partager '+x.n+' sur WhatsApp');a.onclick=()=>partage(x);d.append(a)}d.append(q);l.append(im,t,d);$('tl').append(l)});
   $('tw').style.display=PJ.length?'':'none';
-  if(devisListe)devisListe();
+  if(devisListe)devisListe();dispatchEvent(new Event('projet'));
 }
 document.querySelectorAll('[data-pj]').forEach(b=>b.onclick=()=>T.showModal());
 $('tx').onclick=()=>T.close();T.onclick=e=>{if(e.target===T)T.close()};
@@ -1180,6 +1183,8 @@ const atelier=(()=>{
   let touchee=false,rdv=0;
   const pret=()=>!!self.WebGL2RenderingContext&&!document.body.classList.contains('sans3d'),touche=()=>{touchee=true;geste.classList.add('off')};
   const nuit=()=>document.querySelectorAll('.nv').forEach(x=>x.classList.toggle('nuit',E.s));
+  // Garder, puis partager : le même bouton.
+  let rappel=0;const bouton=()=>{clearTimeout(rappel);$('garde').textContent=PJ.some(x=>x.h===villa.code())?'Partager':'Garder'};addEventListener('projet',bouton);
   const adresse=()=>{if(C.open)try{history.replaceState(history.state,'','#'+villa.code())}catch{}};
   // vite : tout change d'un coup, le fond aussi.
   villa.suit(vite=>{
@@ -1187,7 +1192,7 @@ const atelier=(()=>{
     document.querySelectorAll('.ecs [data-g]').forEach(b=>{const k=+b.dataset.k,g=b.dataset.g;b.setAttribute('aria-pressed',g==='o'?E.o.has(k):E[g]===k)});
     G.forEach(([g,,L])=>$('g-'+g).querySelector('h3 span').textContent=g==='o'?[...E.o].sort().map(k=>O[k][1]).join(', '):L[E[g]][1]);
     document.querySelectorAll('[data-jn]').forEach(b=>b.innerHTML=trait(E.s?'M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19':'M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z')+`<span>${E.s?'De jour':'Le soir'}</span>`);
-    $('garde').textContent='Garder';adresse();
+    bouton();adresse();
   });
   document.addEventListener('click',e=>{const b=e.target.closest('.ecs [data-g],[data-jn],[data-co]');if(!b)return;if('co' in b.dataset)return ouvre();touche();if('jn' in b.dataset)villa.choisit.s(nuit);else villa.choisit[b.dataset.g](+b.dataset.k)});
 
@@ -1219,7 +1224,7 @@ const atelier=(()=>{
   toile.addEventListener('webglcontextlost',e=>{e.preventDefault();villa.perd();toile.classList.remove('on');$('aff').classList.remove('off')});toile.addEventListener('webglcontextrestored',()=>villa.donnees().catch(repli));
 
   const garde=()=>{const h=villa.code();if(PJ.some(x=>x.h===h))return false;PJ.push({n:'Villa composée',d:villa.recit(),h,im:villa.vignette()});majPJ(1);return true};
-  $('garde').onclick=()=>{garde();$('garde').textContent='Gardée'};
+  $('garde').onclick=()=>{const b=$('garde');if(b.textContent==='Partager')return partage(PJ.find(x=>x.h===villa.code()));if(garde()){b.textContent='Gardée';rappel=setTimeout(bouton,1800)}};
   $('entre').onclick=e=>{if(!glisse||!e.detail)entrer($('entre'),'entree')};
 
   // Loin de l'écran, elle rend sa mémoire.
@@ -1396,12 +1401,11 @@ const QU={
   qs.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t){type=b.dataset.t;peint();qs.querySelector(`[data-t=${type}]`).focus({preventScroll:true});return}
     const f=b.closest('fieldset'),t=f.dataset.q,x=b.textContent,a=R[t]||[],on=a.includes(x);R[t]='m' in f.dataset?on?a.filter(y=>y!==x):[...a,x]:on?[]:[x];f.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',R[t].includes(y.textContent)))};
   // Ce qui a été gardé part avec la demande.
-  const lien=h=>(/github\.io$/.test(location.hostname)?location.origin+location.pathname:SITE)+'#'+h;
   devisListe=()=>{$('dl').innerHTML='';PJ.forEach((x,i)=>{const l=document.createElement('li'),im=new Image,t=document.createElement('span'),b=document.createElement('button');im.src=x.im||`img/${x.i||'villa-creme'}-s.webp`;im.alt='';t.innerHTML='<b></b><small></small>';t.firstChild.textContent=x.n;t.lastChild.textContent=x.d;b.type='button';b.textContent='Retirer';b.setAttribute('aria-label','Retirer '+x.n);b.onclick=()=>{PJ.splice(i,1);majPJ()};l.append(im,t,b);$('dl').append(l)})};
   function message(){
     const L=['Bonjour TIDJANI & Co, je souhaite un devis.','',`Projet : ${QU[type][0].toLowerCase()}`];QU[type][1].forEach(([t])=>{if(R[t]&&R[t].length)L.push(`${t} : ${R[t].join(', ').toLowerCase().replace('rendus 3d','rendus 3D')}`)});
     const v=$('cl').value.trim(),d=$('cd').value.trim();if(v)L.push(`Lieu : ${v}`);if(d)L.push(`Précisions : ${d}`);
-    if(PJ.length){L.push('');PJ.forEach(x=>{L.push(`• ${x.n} : ${x.d}`);if(x.h)L.push(lien(x.h))})}
+    if(PJ.length){L.push('');PJ.forEach(x=>{L.push(`• ${x.n} : ${x.d}`);if(x.h)L.push(versVilla(x.h))})}
     return L.concat('',`Nom : ${$('cn').value.trim()}`).join('\n');
   }
   ouvreDevis=(t,rep)=>{
@@ -1409,7 +1413,7 @@ const QU={
   };
   $('dx').onclick=retire;V.addEventListener('cancel',e=>{e.preventDefault();retire()});
   document.addEventListener('click',e=>{const a=e.target.closest('[data-dv]');if(!a)return;e.preventDefault();if(M.classList.contains('on'))menu(false);if(a.id==='ad')atelier.garde();if(T.open)T.close();ouvreDevis(a.dataset.dv||type,a.rep)});
-  fo.onsubmit=e=>{e.preventDefault();const a=document.createElement('a');a.target='_blank';a.rel='noopener';a.href=wa(message());a.click();$('de').textContent="La demande s'ouvre dans WhatsApp."};
+  fo.onsubmit=e=>{e.preventDefault();dehors(wa(message()));$('de').textContent="La demande s'ouvre dans WhatsApp."};
   $('ad').rep={Bâtiment:'Villa'};peint();
 })();
 
