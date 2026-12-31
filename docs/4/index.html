@@ -964,7 +964,7 @@ function tournette(toile,D){
         if(mode==1){vec4 O=texture(o,u);float t=x*1.25-.1;X=mix(O,X,smoothstep(-.05,.05,t-h));}
         if(mode==2){vec4 O=texture(o,u);float l=dot(ns>.5?X.rgb:O.rgb,vec3(.3,.6,.1)),t=ns>.5?x:1.-x,g=smoothstep(.42,.62,l),n=mix(smoothstep(0.,.72,t),smoothstep(.55,1.,t),g);X=ns>.5?mix(O,X,n):mix(X,O,n);}
         if(mode==3)X=mix(texture(o,u),X,x);
-        vec3 q=G*vec3(u*2.-1.,1.);if(q.z>0.&&om.x>0.){vec2 v=q.xy/q.z;float s=om.x*bo(v.x,B.x+.1,B.z-.1,.34)*bo(v.y,B.y+.1,B.w-.1,.34)+om.y*bo(v.x,B.x+1.3,B.z+2.1,2.3)*bo(v.y,B.y+1.1,B.w+1.9,2.3);X+=vec4(om.z*.07,om.z*.08,om.z*.12,1.)*min(s,.9)*(1.-X.a);}
+        vec3 q=G*vec3(u*2.-1.,1.);if(q.z>0.&&om.x>0.){vec2 v=q.xy/q.z;float s=om.x*bo(v.x,B.x+.1,B.z-.1,.34)*bo(v.y,B.y+.1,B.w-.1,.34)+om.y*bo(v.x,B.x+1.3,B.z+2.1,2.3)*bo(v.y,B.y+1.1,B.w+1.9,2.3);s*=smoothstep(0.,.1,u.y);X+=vec4(om.z*.07,om.z*.08,om.z*.12,1.)*min(s,.9)*(1.-X.a);}
         c=X;}`,'a b e f o k x ns mode G B om');
   }catch(e){console.warn(e);return null}
   const nx=D.gx+1,ny=D.gy+1,pos=new Float32Array(nx*ny*2),ind=new Uint16Array(D.gx*D.gy*6);
