@@ -485,7 +485,7 @@ dialog::backdrop{background:var(--creme,#F3EDE0)}
   </div>
 </dialog>
 <dialog id="atl" class="nv" aria-labelledby="an">
-  <div class="haut"><button id="ax">← Retour</button><h2 id="an" tabindex="-1" autofocus>Votre villa</h2><button class="pj" data-pj>Projet <b>0</b></button></div>
+  <div class="haut"><button id="ax">← Retour</button><h2 id="an" tabindex="-1">Votre villa</h2><button class="pj" data-pj>Projet <b>0</b></button></div>
   <div id="scn"><div id="outs"><button class="jn" data-jn></button><button class="jn" id="ronde"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M18 2.5v4h-4"/></svg><span>Faire le tour</span></button></div></div>
   <div id="pan"><div class="ongs" role="tablist"></div><div id="grps"></div><div class="fin2"><button class="btn vide" id="garde">Garder</button><a class="btn devis" href="#contact" id="ad" data-dv="construire">Demander un devis</a></div></div>
 </dialog>
@@ -1213,7 +1213,7 @@ const atelier=(()=>{
   // h : villa décrite par son adresse ; f : façade choisie ailleurs dans la page.
   function ouvre(h,f){
     if(C.open)return;if(!pret())return ouvreFiche(par('villa'));if(h){villa.lis(h);$('aff').fetchPriority='high'}if(F.some(x=>x[0]===f)&&F[E.f][0]!==f)villa.lis(villa.code().replace(/^villa-[a-z]+/,'villa-'+f));vient($('aff'));villa.donnees().catch(repli);
-    const r=plat.getBoundingClientRect(),vue=r.bottom>60&&r.top<innerHeight-60;lieu.style.height=lieu.offsetHeight+'px';scn.prepend(plat);document.body.classList.add('fixe');dispatchEvent(new Event('plein'));C.showModal();empile(clot,'#'+villa.code());villa.ouvert=true;villa.voit(true);
+    const r=plat.getBoundingClientRect(),vue=r.bottom>60&&r.top<innerHeight-60;lieu.style.height=lieu.offsetHeight+'px';scn.prepend(plat);document.body.classList.add('fixe');dispatchEvent(new Event('plein'));C.showModal();$('an').focus();empile(clot,'#'+villa.code());villa.ouvert=true;villa.voit(true);
     if(vue&&!calme){const q=plat.getBoundingClientRect();plat.animate([{transform:`translate(${r.left+r.width/2-q.left-q.width/2}px,${r.top+r.height/2-q.top-q.height/2}px) scale(${Math.min(1.2,r.height/q.height)})`},{transform:'none'}],{duration:750,easing:'cubic-bezier(.2,.75,.2,1)'})}
   }
   function clot(){C.close();document.body.classList.remove('fixe');lieu.append(plat);lieu.style.height='';villa.ouvert=false;const r=lieu.getBoundingClientRect();villa.voit(r.bottom>0&&r.top<innerHeight,r.top<innerHeight*2&&r.bottom>-innerHeight)}
