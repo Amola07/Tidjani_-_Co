@@ -102,28 +102,85 @@ header .ap{justify-self:end;font-weight:500;font-size:14px}
 .gm .p{margin-top:16px;max-width:34em;color:var(--doux);font-size:17px}
 .gm .im{position:relative;display:block;width:100%}
 .gm .im>img{width:100%;height:auto}
-.vig{display:flex;gap:18px;margin-top:26px;flex-wrap:wrap}
-.vig button{width:96px;text-align:center;font-size:14px;line-height:1.3;color:var(--doux)}
-.vig img{height:76px;width:100%;object-fit:contain;object-position:50% 100%;margin-bottom:9px;transition:transform .5s var(--ease)}
-.vig button:hover img{transform:translateY(-5px)}
+.duo{padding:44px var(--pad) 20px}.duo .p{max-width:34em;color:var(--doux);font-size:17px}
 .toit{position:absolute!important;inset:0;will-change:transform}
 #louer{overflow-x:clip}
 .lst{margin-top:24px;border-top:1px solid var(--trait)}
 .lst button{display:grid;grid-template-columns:84px 1fr auto;gap:18px;align-items:center;width:100%;text-align:left;padding:14px 0;border-bottom:1px solid var(--trait)}
-.lst img{height:74px;width:84px;object-fit:contain}
+.lst img{height:74px;width:84px;object-fit:contain;transition:transform .5s var(--ease)}.lst button:hover img{transform:scale(1.07)}
 .lst b{display:block;font:400 23px/1.15 Marcellus,serif}
 .lst small{font-size:15px;color:var(--doux)}
 .lst span:last-child{font-size:15px;font-weight:600}
 
+/* bâtir : la villa qui tourne */
+.bt{position:relative;padding:110px 0 30px;text-align:center;isolation:isolate;transition:color 1.3s}
+.nv::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(75% 60% at 50% 46%,var(--n1),var(--marine));opacity:0;transition:opacity 1.3s}.nuit::before{opacity:1}
+.nuit{color:var(--creme);--trait:rgb(var(--cm)/.24);--fonce:var(--creme);--clair:var(--marine)}
+.bt h2{font-size:clamp(56px,17vw,120px)}
+.bt>.p{margin:14px auto 0;max-width:33em;padding:0 var(--pad);color:var(--doux);font-size:17px;transition:color 1.3s}.bt.nuit>.p,.bt.nuit .lst small{color:rgb(var(--cm)/.82)}
+.lieu{height:var(--hv);--hv:min(112vw,66svh)}
+.plat{position:relative;height:100%;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.plat canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;cursor:grab;outline-offset:-6px;-webkit-tap-highlight-color:transparent}.plat canvas.on{opacity:1}.plat.tire canvas{cursor:grabbing}
+.plat img{position:absolute;left:50%;top:50%;width:min(140.8%,calc(var(--hv)*2.051));height:auto;max-width:none;transform:translate(-50%,-50%);transition:opacity .4s .3s;pointer-events:none}.plat img.off{opacity:0}
+.entre{position:absolute;left:-44px;top:-26px;width:88px;height:52px;display:grid;place-items:center;visibility:hidden;opacity:0;transition:opacity .35s,visibility 0s .35s}.entre.on{visibility:visible;opacity:1;transition:opacity .35s}
+.entre span{padding:7px 13px;border-radius:8px;background:var(--creme);color:var(--marine);font-size:14px;font-weight:600;line-height:1.25;box-shadow:0 3px 14px rgb(0 0 0/.4)}
+.ecs{display:flex;justify-content:center;gap:2px}
+.ecs button{width:min(70px,18.6vw);padding:5px 0;display:grid;justify-items:center;align-content:start;gap:8px;font-size:13px;line-height:1.2;-webkit-tap-highlight-color:transparent}
+.ecs i{width:46px;height:46px;border-radius:50%;background:0 0/cover;box-shadow:0 0 0 1px var(--trait);transition:box-shadow .3s,background-color .3s,color .3s}
+.ecs [aria-pressed=true] i{box-shadow:0 0 0 3px var(--clair,var(--creme)),0 0 0 4.5px var(--fonce,var(--marine))}
+.ecs [aria-pressed=true]{font-weight:600}
+.ecs svg{width:46px;height:46px;padding:10px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.ecs.o [aria-pressed=true] i{background:var(--fonce,var(--marine));color:var(--clair,var(--creme));box-shadow:none}
+.jn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;font-size:14px;font-weight:500;box-shadow:inset 0 0 0 1px var(--trait)}
+#outs .jn{background:var(--clair,var(--creme));transition:background .8s,color .8s}
+.jn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.bt .suite{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px;padding:0 var(--pad)}.bt .suite .btn{box-shadow:inset 0 0 0 1px currentColor}
+.bt .lst,.cv .lst{width:calc(100% - 2*var(--pad));max-width:560px;margin:48px auto 0}
+
+/* composer sa villa, en plein écran */
+#atl{overflow:hidden;overscroll-behavior:none;transition:color 1.3s}#atl[open]{display:grid;grid-template-rows:auto 1fr auto;animation:voir .35s}
+#atl::before{background:radial-gradient(80% 55% at 50% 36%,var(--n1),var(--marine))}
+#atl .haut{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(8px + env(safe-area-inset-top)) var(--pad) 0;font-size:14px;font-weight:500}#atl .haut>*{min-height:44px;display:flex;align-items:center}#atl .haut>:first-child{justify-self:start}#atl .haut .pj{justify-self:end}
+#atl .haut h2{font-size:20px}.nuit .pj b{background:var(--creme);color:var(--marine)}.nuit .pj.zero b{background:none;color:inherit;box-shadow:inset 0 0 0 1px rgb(var(--cm)/.45)}
+.sans3d #batir .ecs,.sans3d #batir .jn,.sans3d .t3{display:none}
+#scn{position:relative;min-height:0;container-type:size}#scn .plat{position:absolute;inset:0;touch-action:none}#scn .plat img{width:min(140.8%,205.1cqh)}
+#outs{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:2px;display:flex;justify-content:space-between;pointer-events:none}#outs button{pointer-events:auto}
+#geste{position:absolute;z-index:1;left:0;right:0;bottom:56px;width:max-content;max-width:94%;margin:0 auto;padding:4px 14px;border-radius:16px;background:var(--clair,var(--creme));text-align:center;font-size:14px;pointer-events:none;transition:opacity .5s,background .8s}#geste.off{opacity:0}
+#pan{position:relative;padding:14px 0 calc(16px + env(safe-area-inset-bottom))}
+#pan .ongs{display:flex;justify-content:center;gap:26px}#pan .ongs button{min-height:44px;font-size:15px;opacity:.6;background:linear-gradient(currentColor,currentColor) 50% 82%/0 1.5px no-repeat;transition:background-size .35s var(--ease),opacity .3s}#pan .ongs [aria-selected=true]{opacity:1;font-weight:600;background-size:100% 1.5px}
+#pan .grp{height:98px;padding-top:8px}#pan .grp h3{display:none}#pan .grp:not(.on){display:none}#pan .grp.on{animation:monte .4s var(--ease)}
+#pan .fin2{display:grid;grid-template-columns:auto 1fr;gap:10px;padding:8px var(--pad) 0;max-width:520px;margin:auto}#pan .fin2 .btn{padding-inline:12px;text-align:center}#pan .fin2 .vide{padding:0 20px;box-shadow:inset 0 0 0 1px currentColor}
+@media (min-width:700px){.plat img{width:min(103.1%,calc(var(--hv)*1.6667))}}@media (min-width:700px) and (min-height:561px){#scn .plat img{width:min(103.1%,166.7cqh)}}
+@media (max-height:560px) and (orientation:landscape){#scn .plat img{width:min(103.1%,166.7cqh)}#atl[open]{grid-template:auto 1fr/1fr 370px}#atl .haut{grid-column:1/-1;padding-top:4px}#scn{grid-row:2;grid-column:1}#pan{grid-row:2;grid-column:2;align-self:center;padding:0 0 8px}}
+@media (max-width:359px){#pan .fin2 .btn,.env .btn{font-size:15px;padding-inline:10px}}
+@media (max-height:620px) and (max-width:859px){#pan .ecs i,#pan .ecs svg{width:38px;height:38px}#pan .grp{height:86px}#pan .ongs button{min-height:38px}}
+
+@media (min-width:860px) and (min-height:561px){
+  #scn{grid-row:1/-1;grid-column:1}#atl[open]{grid-template-columns:1fr}#atl .haut{grid-row:1;grid-column:1;z-index:3;padding-top:14px}#atl .haut h2{font-size:24px}
+  #scn .plat img{left:calc(50% - 205px);width:min(calc((100% - 410px)*1.031),166.7cqh)}
+  #pan{position:absolute;z-index:2;right:var(--pad);top:50%;transform:translateY(-50%);width:370px;padding:0}#pan .ongs{display:none}#pan .grp,#pan .grp:not(.on){display:block;height:auto;padding:0 0 26px;animation:none}#pan .grp h3{display:block;font:500 15px/1.4 Figtree,sans-serif;margin-bottom:8px}#pan .grp h3 span{opacity:.7;font-weight:400}#pan .ecs{justify-content:flex-start;margin-left:-12px}#pan .ecs button{width:74px}#pan .fin2{padding:10px 0 0;margin:0}
+  #outs{right:auto;gap:10px;bottom:34px}#geste{right:410px;bottom:94px}
+}
+
 /* contact */
 #contact{margin-top:120px;background:var(--marine);color:var(--creme);padding:96px var(--pad) calc(40px + env(safe-area-inset-bottom))}
 #contact h2{font-size:clamp(44px,12.5vw,88px)}
-form{display:grid;gap:22px;margin-top:38px}
+.dem p{margin:18px 0 14px;font-size:17px;max-width:30em}
+.dem .op button,#dv .op button{box-shadow:inset 0 0 0 1px rgb(var(--cm)/.4)}#dv .op button[aria-pressed=true]{background:var(--creme);color:var(--marine)}
+
+/* demande de devis */
+#dv{background:var(--marine);color:var(--creme)}#dv[open]{animation:monte .5s var(--ease)}#dv::backdrop{background:var(--marine)}
+#dv .haut{position:sticky;top:0;z-index:2;padding:calc(8px + env(safe-area-inset-top)) var(--pad) 0;font-size:14px;font-weight:500;background:var(--marine)}#dv .haut button{min-height:44px}
+form,form .d{display:grid;gap:20px}form{max-width:1180px;margin:auto;padding:4px var(--pad) 0}
+.env{position:sticky;bottom:0;z-index:1;margin:0 calc(-1*var(--pad));padding:22px var(--pad) calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--marine) 78%,transparent)}.env .btn{width:100%}
+form h2{font-size:clamp(36px,10vw,60px)}form .g p{margin:10px 0 18px;max-width:26em}
+fieldset{border:0;margin-bottom:18px;min-width:0}legend{font-size:15px}#dv .op{margin-top:8px}#dv .op button{padding:0 15px}
+#qs{margin-bottom:-14px}.deux{display:grid;gap:20px}#de{font-size:15px;text-align:center}#de:not(:empty){margin-top:10px}
+#dl{list-style:none}#dl:empty{display:none}#dl li{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;padding:10px 0;border-top:1px solid rgb(var(--cm)/.2)}#dl li:last-child{border-bottom:1px solid rgb(var(--cm)/.2)}
+#dl img{width:76px;height:60px;object-fit:contain}#dl b{display:block;font:400 19px/1.2 Marcellus,serif}#dl small{display:block;font-size:14px;line-height:1.4;opacity:.8}#dl button{min-height:44px;font-size:14px;font-weight:500}
 label{display:block;font-size:15px}
-input,select,textarea{display:block;width:100%;margin-top:4px;padding:12px 0;font:400 18px/1.4 Figtree,sans-serif;color:inherit;background:none;border:0;border-bottom:1px solid rgb(var(--cm)/.45);border-radius:0;appearance:none;-webkit-appearance:none}
-select{background:linear-gradient(45deg,transparent 50%,currentColor 50%) calc(100% - 8px) 55%/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,currentColor 50%) calc(100% - 1px) 55%/7px 7px no-repeat}
-select option{color:var(--marine)}
-input:focus,select:focus,textarea:focus{outline:0;border-bottom:2px solid var(--creme);padding-bottom:11px}
+input,textarea{display:block;width:100%;margin-top:4px;padding:12px 0;font:400 18px/1.4 Figtree,sans-serif;color:inherit;background:none;border:0;border-bottom:1px solid rgb(var(--cm)/.45);border-radius:0;appearance:none;-webkit-appearance:none}
+input:focus,textarea:focus{outline:0;border-bottom:2px solid var(--creme);padding-bottom:11px}
 .inf{margin-top:64px;display:grid;gap:18px}
 .inf dt{font-size:14px;opacity:.72}.inf dd{font-size:18px}
 .prov{margin-top:56px;font-size:14px;opacity:.72}
@@ -157,10 +214,10 @@ dialog::backdrop{background:var(--creme,#F3EDE0)}
 
 /* choix des couleurs */
 #ong{position:fixed;z-index:45;right:0;top:50%;width:44px;height:92px;margin-top:-46px;display:flex;justify-content:flex-end;align-items:center}
-#ong span{display:grid;gap:5px;padding:11px 6px 11px 7px;background:var(--creme);border-radius:12px 0 0 12px;box-shadow:0 2px 14px rgb(0 0 0/.22);transition:padding .3s var(--ease)}
+#ong span{display:grid;gap:5px;padding:11px 4px 11px 5px;background:var(--creme);border-radius:11px 0 0 11px;box-shadow:0 2px 14px rgb(0 0 0/.22);transition:padding .3s var(--ease)}
 #ong:hover span{padding-right:12px}
 #ong{transition:transform .6s var(--ease),visibility 0s}.haut #ong{transform:translateX(110%);visibility:hidden;transition:transform .4s,visibility 0s .4s}
-#ong i{width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 1px rgb(var(--mm)/.25)}
+#ong i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px rgb(var(--mm)/.25)}
 #ong i:nth-child(1){background:var(--creme)}#ong i:nth-child(2){background:var(--marine)}#ong i:nth-child(3){background:var(--or)}
 #pal{position:fixed;z-index:80;left:0;right:0;bottom:0;background:rgb(var(--cm)/.996);color:var(--marine);padding:14px 0 calc(18px + env(safe-area-inset-bottom));box-shadow:0 -6px 34px rgb(0 0 0/.24);transform:translateY(110%);visibility:hidden;transition:transform .55s var(--ease),visibility 0s .55s}
 #pal.on{transform:none;visibility:visible;transition:transform .55s var(--ease)}
@@ -187,7 +244,7 @@ dialog::backdrop{background:var(--creme,#F3EDE0)}
 #tiroir li{list-style:none;display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid rgb(var(--cm)/.2)}
 #tiroir li img{width:76px;height:62px;object-fit:contain}
 #tiroir li b{display:block;font:400 21px/1.2 Marcellus,serif}#tiroir li small{font-size:15px;opacity:.78}
-#tiroir li button,#tiroir .h button{min-height:44px;font-size:14px;font-weight:500}
+#tiroir .rv0{text-align:left}#tiroir li>button:last-child,#tiroir .h button{min-height:44px;font-size:14px;font-weight:500}
 #tiroir .btn{width:100%;margin-top:22px}#tiroir .v{padding:22px 0;opacity:.8}
 
 /* le film : du terrain nu au salon */
@@ -196,6 +253,7 @@ dialog::backdrop{background:var(--creme,#F3EDE0)}
 .pin{--bas:calc(100lvh - 100svh + env(safe-area-inset-bottom));position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;color:var(--creme)}
 .cadre{position:absolute;inset:0;z-index:0;overflow:hidden;background:var(--marine)}
 .cadre canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s}.cadre canvas.on{opacity:1}
+.cadre .leg,.cadre .avc{position:absolute;z-index:1}
 .cadre::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgb(var(--mm)/.86),rgb(var(--mm)/.5) calc(17% + var(--bas)),rgb(var(--mm)/0) calc(42% + var(--bas)))}
 .cadre::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgb(var(--mm)/.7),rgb(var(--mm)/.5) 46%,rgb(var(--mm)/0) 86%);opacity:0;transition:opacity .8s}.bout .cadre::before{opacity:1}
 .pin>:not(.cadre){position:absolute}
@@ -233,20 +291,35 @@ dialog::backdrop{background:var(--creme,#F3EDE0)}
 .phrase i{font-style:normal;opacity:.16;transition:opacity .35s}.phrase i.on{opacity:1}
 .pe{position:relative;aspect-ratio:1238/775}.pe img{position:absolute;inset:0;width:100%;height:100%}
 .gm .teintes{justify-content:flex-start;margin:20px 0 0 -11px}
-.nuitee{background:var(--marine);color:var(--creme);margin-top:110px;overflow:hidden}.nuitee .p,.nuitee .vig button{color:rgb(var(--cm)/.82)}
+.nuitee{background:var(--marine);color:var(--creme);margin-top:110px;overflow:hidden}.nuitee{--trait:rgb(var(--cm)/.24)}.nuitee .p,.nuitee .lst small{color:rgb(var(--cm)/.82)}
 .nuitee .gm{padding-bottom:110px}
 
 /* comparateur */
-.cmp{position:relative;height:min(112vw,86svh);--x:50%;touch-action:pan-y;cursor:ew-resize;overflow:hidden;user-select:none;-webkit-user-select:none;color:var(--creme)}
+.cmp{position:relative;height:88svh;--x:50%;touch-action:pan-y;cursor:ew-resize;overflow:hidden;user-select:none;-webkit-user-select:none;color:var(--creme)}
 .cmp div{position:absolute;inset:0}
-.cmp div img{position:absolute;left:50%;top:50%;width:min(100%,116svh*.92,1080px);transform:translate(-50%,-39%);pointer-events:none}
+.cmp div img,.vue img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .cmp .a{background:var(--creme)}.cmp .b{background:radial-gradient(80% 70% at 50% 55%,var(--n1),var(--marine));clip-path:inset(0 0 0 var(--x))}
 .cmp>span{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--creme);box-shadow:0 0 0 .5px rgb(var(--mm)/.4)}
 .cmp>span::after{content:"↔";position:absolute;left:50%;top:80%;width:52px;height:52px;margin:-26px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:var(--creme);color:var(--marine);box-shadow:0 4px 18px rgb(0 0 0/.3)}
 .cmp input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;left:var(--x);top:80%;margin:0;padding:0}
 .cmp:has(input:focus-visible)>span::after{outline:3px solid var(--marine);outline-offset:3px}
-.cmp h2{position:absolute;top:26px;left:0;right:0;text-align:center;font-size:clamp(56px,17vw,120px);pointer-events:none}
-.cmp .a h2{color:var(--marine)}
+.cmp h2,.vue h2{position:absolute;z-index:1;top:64px;left:0;right:0;text-align:center;font-size:clamp(56px,17vw,120px);pointer-events:none}
+.cmp .a h2{color:var(--marine)}.cmp div{isolation:isolate}
+.vue{position:relative;height:88svh;overflow:hidden;color:var(--creme)}#louer{margin-top:80px}.vue h2{top:auto;bottom:22px}
+.vue::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(var(--mm)/.72),transparent 34%)}.cmp .b::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(var(--mm)/.6),transparent 36%)}
+.cv{padding:110px 0 100px;text-align:center}.cv h2{font-size:clamp(56px,17vw,120px)}.cv>.p{margin:14px auto 0;max-width:33em;padding:0 var(--pad);font-size:17px}.cv .lst{margin-top:30px}.nuitee.quad{overflow:clip}
+#mai{position:relative;height:290svh;margin-top:-6svh}#mai .scene{position:sticky;top:0;height:100svh;overflow:hidden}
+#mai .bloc{--w:min(101vw,66svh);position:absolute;left:calc(50% - var(--w)/2 - var(--w)*.02);top:calc(50% - var(--w)*.506 + 14px);width:var(--w);aspect-ratio:16.6/16.8}
+#mai .bloc::before{content:"";position:absolute;inset:-6% -4%;background:radial-gradient(50% 46% at 50% 54%,var(--n1),transparent)}
+#mai .niv{position:absolute;inset:0;will-change:transform;pointer-events:none}#mai .niv img{position:absolute;height:auto;max-width:none}
+#mai b,#mai .niv>span,#mai .niv button,#mai .aide{opacity:0;transition:opacity .4s}#mai.ouverte b,#mai.ouverte .niv>span,#mai.ouverte .niv button,#mai.ouverte .aide{opacity:1}
+#mai .niv>span,#mai .niv button{position:absolute;transform:translate(-50%,-50%);font-size:13px;line-height:1.25;font-weight:600;text-align:center;white-space:nowrap}#mai small{display:block;font-size:12px;font-weight:400}
+#mai .niv>span,#mai .niv button{padding:6px 11px;border-radius:8px}#mai .niv>span{background:rgb(var(--mm)/.72)}
+#mai .niv button{background:var(--creme);color:var(--marine);box-shadow:0 3px 14px rgb(0 0 0/.4);visibility:hidden}#mai.ouverte .niv button{visibility:visible;pointer-events:auto}#mai .niv button::after{content:"";position:absolute;inset:-6px}
+#mai b{position:absolute;font:400 19px/1.2 Marcellus,serif}#mai .rdc b{left:6%;top:81%}#mai .etage b{right:6%;top:11%}
+#mai .aide{position:absolute;left:0;right:0;bottom:max(20px,3svh);text-align:center;font-size:14px}
+@media (max-height:560px) and (orientation:landscape){#mai .bloc{--w:min(50vw,90svh)}#mai .aide{bottom:8px}}
+@media (max-width:359px),(max-height:560px) and (orientation:landscape){#mai .niv>span,#mai .niv button{font-size:11.5px;padding:4px 7px}#mai small{font-size:11px}}
 
 /* fiche : points à toucher */
 #fv{display:grid;place-items:center;overflow:hidden}
@@ -265,22 +338,24 @@ dialog::backdrop{background:var(--creme,#F3EDE0)}
   #pal{left:auto;right:24px;bottom:24px;width:476px;padding:16px 0 20px}#pal ul{flex-wrap:wrap;--pad:24px}#pal .h{--pad:24px}#pal li{width:134px}
   .leg{bottom:calc(80px + var(--bas))}.fin{bottom:calc(58px + var(--bas))}.duo{grid-template-columns:1fr 1fr;max-width:460px}#ft .duo .btn{min-width:0}
   #tiroir{inset:0 0 0 auto;width:460px;height:100%;max-height:none}
-  .cmp{height:92svh}
+  .cmp,.vue{height:92svh}
+  .duo{display:grid;grid-template-columns:1fr 1.25fr;gap:7vw;align-items:start;max-width:1440px;margin:auto;padding-top:76px}.duo .p{font-size:24px;line-height:1.45;max-width:20em}.duo .lst{margin-top:0}
+  .cv{padding-top:150px}#mai .bloc{--w:min(53vw,92svh)}#mai .niv>span,#mai .niv button{font-size:15px}#mai small{font-size:13px}#mai b{font-size:24px}
   :root{--pad:52px}
   #acc{height:100svh}#mot{top:62px;height:46svh;--mh:40svh}.nav{padding-bottom:44px}
   .phrase{padding:170px var(--pad)}
   .eq{display:grid;grid-template-columns:1fr 1fr;align-items:center}
   .eq .tx{margin:0;background:none;padding:52px}
+  .bt{padding-top:130px}.bt .ecs button{width:86px}.lieu{--hv:min(56vw,76svh)}
   .gm{grid-template-columns:1.25fr 1fr;align-items:center;gap:6vw;padding-top:150px;max-width:1440px;margin:auto}
   .gm:nth-of-type(even) .im{order:2}
   .gm:nth-of-type(even){grid-template-columns:1fr 1.25fr}
   #contact{display:grid;grid-template-columns:1fr 1fr;gap:0 7vw;padding-top:130px}
-  form{margin-top:0}.inf{grid-template-columns:repeat(3,1fr);grid-column:1/-1}.prov{grid-column:1/-1}
-  form .btn{justify-self:start}
+  .deux{grid-template-columns:1fr 1fr}#de{text-align:left}.env{margin:0;padding:22px 0 26px}form{grid-template-columns:5fr 6fr;gap:80px;padding-top:26px;align-items:start}form .g{position:sticky;top:90px}#dl li{grid-template-columns:1fr auto;gap:6px 14px;padding:22px 0}#dl img{grid-column:1/-1;width:100%;height:auto;max-height:min(300px,36svh)}.dem p{margin-top:0}.inf{grid-template-columns:repeat(3,1fr);grid-column:1/-1}.prov{grid-column:1/-1}
   #f .corps{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;min-height:calc(100% - 60px)}
   #fv{height:min(68vh,56vw)}
 }
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}#mai{height:auto}#mai .scene{position:relative}}
 </style>
 <script>/* anciens téléphones : pas d'unités svh et lvh */self.CSS&&CSS.supports('height','1svh')||(document.querySelector('style').textContent=document.querySelector('style').textContent.replace(/[sl]vh/g,'vh'))</script>
 </head>
@@ -311,13 +386,14 @@ dialog::backdrop{background:var(--creme,#F3EDE0)}
   <button class="x" id="fm">Fermer</button>
   <nav>
     <a href="#film" data-visite>Visiter <small>Une villa à 360°</small></a>
+    <a href="#batir" data-comp>Composer <small>Votre villa en 3D</small></a>
     <a href="#batir">Bâtir <small>Villas et immeubles</small></a>
     <a href="#concevoir">Concevoir <small>Plans et permis</small></a>
     <a href="#habiter">Habiter <small>Design intérieur</small></a>
     <a href="#louer">Louer <small>Engins et matériel</small></a>
     <a href="#contact">Contact <small>À Cotonou</small></a>
   </nav>
-  <p style="margin-bottom:16px">Appeler <a data-tel data-n></a></p><a class="btn devis" href="#contact">Demander un devis</a>
+  <p style="margin-bottom:16px">Appeler <a data-tel data-n></a></p><a class="btn devis" href="#contact" data-dv="">Demander un devis</a>
 </div>
 
 <button id="ong" aria-label="Changer les couleurs du site" aria-expanded="false" aria-controls="pal"><span><i></i><i></i><i></i></span></button>
@@ -345,42 +421,45 @@ dialog::backdrop{background:var(--creme,#F3EDE0)}
 
 <section id="film" aria-label="D'un terrain nu à la remise des clés">
 <div class="pin">
-  <div class="cadre"><canvas id="toile" role="img" aria-label="Une villa se construit, du terrain nu aux finitions, puis la porte s'ouvre sur la cuisine et le salon"></canvas></div>
+  <div class="cadre"><canvas id="toile" role="img" aria-label="Une villa se construit, du terrain nu aux finitions, puis la porte s'ouvre sur la cuisine et le salon"></canvas><div class="leg" id="leg"></div><div class="avc" id="avc" aria-hidden="true"><u></u></div></div>
   <h2 class="gt" id="gt">Votre terrain</h2>
-  <div class="leg" id="leg"></div><div class="avc" id="avc" aria-hidden="true"><u></u></div>
-  <div class="fin" id="fin"><h2>Imaginez la vôtre.</h2><div class="duo"><button class="btn creme" id="vi" hidden>Visiter la villa</button><a class="btn devis" href="#contact">Demander un devis</a></div></div>
+  <div class="fin" id="fin"><h2>Imaginez la vôtre.</h2><div class="duo"><button class="btn creme" id="vi" hidden>Visiter la villa</button><button class="btn creme" data-co>Composer la mienne</button></div></div>
 </div>
 </section>
 
-<section class="gm" id="batir">
-  <button class="im rv" data-o="villa" aria-label="Voir la villa"><span class="pe" id="pe" style="display:block"></span></button>
-  <div class="rv"><h2>Bâtir</h2><p class="p">Terrassement, fondations, gros œuvre et finitions. Touchez une couleur pour repeindre la façade.</p><div class="teintes" id="tb"></div><div class="vig" data-v="villa,immeuble"></div></div>
+<section class="bt nv" id="batir">
+  <h2 class="rv">Bâtir</h2><p class="p rv">Terrassement, fondations, gros œuvre et finitions. <span class="t3">Faites tourner la villa et changez sa façade.</span></p>
+  <div class="lieu" id="lieu"><div class="plat" id="plat"><img id="aff" data-src="tour/vue.webp" width="960" height="600" alt="Villa à étage, terrasse couverte, jardin et piscine"><canvas id="tour" tabindex="0" role="slider" aria-label="Faire tourner la villa" aria-valuemin="0" aria-valuemax="359" aria-valuenow="300"></canvas><button class="entre" id="entre"><span>Entrer</span></button></div></div>
+  <div class="ecs" data-ec="f"></div>
+  <div class="suite"><button class="jn" data-jn></button><button class="btn" data-co>Composer la mienne</button></div>
+  <div class="lst" data-v="immeuble"></div>
 </section>
 
-<div class="nuitee quad"><section class="gm" id="concevoir">
-  <button class="im" id="maq" data-o="plans" aria-label="Voir les plans et maquettes"><img src="img/maison.webp" width="1000" height="717" alt="Maquette d'architecte dont le toit se soulève" loading="lazy"><img class="toit" src="img/toit.webp" alt="" loading="lazy"></button>
-  <div class="rv"><h2>Concevoir</h2><p class="p">Vous voyez votre maison avant le premier coup de pioche. Plans, dossier de permis de construire et rendus en 3D.</p><div class="vig" data-v="plans"></div></div>
+<div class="nuitee quad"><section class="cv" id="concevoir">
+  <h2 class="rv">Concevoir</h2><p class="p rv">Vous voyez votre maison avant le premier coup de pioche. Plans, dossier de permis de construire et rendus en 3D.</p>
+  <div id="mai"><div class="scene"><div class="bloc">
+    <div class="niv rdc"><img src="img/maison-rdc.webp" alt="Rez-de-chaussée de la villa, vu de haut" loading="lazy" style="left:8.2%;top:27.404%;width:89.067%"><b>Rez-de-chaussée</b><button data-p="salon" style="left:32.1%;top:64.5%">Salon<small>30 m²</small></button><button data-p="repas" style="left:42.0%;top:45.0%">Salle à manger<small>18 m²</small></button><button data-p="cuisine" style="left:66.9%;top:56.7%">Cuisine<small>19 m²</small></button><button data-p="entree" style="left:62.9%;top:75.8%">Entrée<small>10 m²</small></button></div>
+    <div class="niv murs"><img src="img/maison-murs.webp" alt="" loading="lazy" style="left:8.4%;top:20.685%;width:89.067%"></div>
+    <div class="niv etage"><img src="img/maison-etage.webp" alt="Étage de la villa, vu de haut" loading="lazy" style="left:3.067%;top:14.493%;width:94.6%"><b>Étage</b><button data-p="chambre" style="left:44.2%;top:48.3%">Chambre<small>25 m²</small></button><span style="left:45.9%;top:31.7%">Salle de bain<small>7 m²</small></span><span style="left:69.0%;top:40.9%">Chambre<small>9 m²</small></span><span style="left:68.3%;top:57.7%">Bureau<small>14 m²</small></span><button data-p="terrasse" style="left:34.8%;top:62.0%">Terrasse<small>41 m²</small></button></div>
+    <div class="niv toit"><img src="img/maison-toit.webp" alt="" loading="lazy" style="left:1.2%;top:3.821%;width:97.6%"></div>
+  </div><p class="aide">Touchez une pièce pour y entrer</p></div></div>
+  <div class="lst" data-v="plans"></div>
 </section></div>
 
 <section id="habiter">
-  <div class="cmp" id="cmp"><div class="a"><h2>Habiter</h2><img src="img/salon-clair.webp" alt="Salon clair" loading="lazy"></div><div class="b"><h2 aria-hidden="true">Habiter</h2><img src="img/salon-nuit.webp" alt="Le même salon en bleu nuit" loading="lazy"></div><span></span><input type="range" min="0" max="100" value="50" aria-label="Comparer les deux ambiances"></div>
-  <div class="gm" style="padding-top:44px;display:block"><p class="p" style="margin-top:0">Aménagement, mobilier sur mesure, éclairage et décoration. La même pièce, deux caractères.</p><div class="vig" data-v="salon,cuisine"></div></div>
+  <div class="cmp" id="cmp"><div class="a"><h2>Habiter</h2><picture><source media="(min-aspect-ratio:1/1)" srcset="img/habiter-jour-l.webp"><img src="img/habiter-jour-p.webp" alt="Salon ouvert sur le jardin, de jour" loading="lazy"></picture></div><div class="b"><h2 aria-hidden="true">Habiter</h2><picture><source media="(min-aspect-ratio:1/1)" srcset="img/habiter-soir-l.webp"><img src="img/habiter-soir-p.webp" alt="Le même salon, le soir" loading="lazy"></picture></div><span></span><input type="range" min="0" max="100" value="50" aria-label="Comparer les deux ambiances"></div>
+  <div class="duo"><p class="p">Aménagement, mobilier sur mesure, éclairage et décoration. La même pièce, du matin au soir.</p><div class="lst" data-v="salon,cuisine"></div></div>
 </section>
 
-<section class="gm" id="louer">
-  <button class="im" id="route" data-o="camion" aria-label="Voir le camion-benne"><img src="img/camion.webp" width="1219" height="964" alt="Camion-benne chargé de terre rouge" loading="lazy"></button>
-  <div class="rv"><h2>Louer</h2><p class="p">Le matériel de nos chantiers, disponible pour les vôtres, avec ou sans opérateur.</p><div class="lst" id="lst"></div></div>
+<section id="louer">
+  <div class="vue" id="route"><picture><source media="(min-aspect-ratio:1/1)" srcset="img/louer-l.webp"><img src="img/louer-p.webp" alt="Chantier au soleil couchant, camion-benne et échafaudage" loading="lazy"></picture><h2>Louer</h2></div>
+  <div class="duo"><p class="p">Le matériel de nos chantiers, disponible pour les vôtres, avec ou sans opérateur.</p><div class="lst" data-v="grue,camion,echafaudage"></div></div>
 </section>
 </main>
 
 <section id="contact">
   <h2>Parlons de votre projet.</h2>
-  <form id="fo">
-    <label>Votre nom<input id="cn" name="nom" autocomplete="name" required></label>
-    <label>Votre projet<select id="cp"><option>Construire une villa</option><option>Construire un immeuble</option><option>Faire dessiner des plans</option><option>Aménager un intérieur</option><option>Rénover</option><option>Louer du matériel</option></select></label>
-    <label>Quelques détails<textarea id="cd" rows="2" placeholder=""></textarea></label>
-    <button class="btn devis" type="submit">Demander un devis sur WhatsApp</button>
-  </form>
+  <div class="dem"><p>Quelques questions, puis la demande part sur WhatsApp.</p><div class="op" id="types"></div></div>
   <dl class="inf">
     <div><dt>Téléphone</dt><dd><a data-tel data-n></a></dd></div>
     <div><dt>Adresse</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Cotonou%2C%20B%C3%A9nin">Cotonou, Bénin</a></dd></div>
@@ -397,14 +476,27 @@ dialog::backdrop{background:var(--creme,#F3EDE0)}
   <div class="haut"><button id="ff">← Retour</button><button class="pj" data-pj>Projet <b>0</b></button></div>
   <div class="corps">
     <div><div id="fv"><div id="fz"></div></div><div id="fl" aria-live="polite"></div></div>
-    <div id="ft"><h2 id="fn"></h2><p id="fd"></p><div id="fc"></div><div class="duo"><button class="btn vide" id="fa">Ajouter au projet</button><a class="btn devis" id="fw">Demander un devis</a></div></div>
+    <div id="ft"><h2 id="fn"></h2><p id="fd"></p><div id="fc"></div><div class="duo"><button class="btn vide" id="fa">Ajouter au projet</button><a class="btn devis" id="fw" href="#contact">Demander un devis</a></div></div>
   </div>
 </dialog>
-<dialog id="tiroir" aria-labelledby="tt"><div class="h"><h2 id="tt">Mon projet</h2><button id="tx">Fermer</button></div><ul id="tl"></ul><a class="btn devis" id="tw">Demander un devis</a></dialog>
+<dialog id="atl" class="nv" aria-labelledby="an">
+  <div class="haut"><button id="ax">← Retour</button><h2 id="an">Votre villa</h2><button class="pj" data-pj>Projet <b>0</b></button></div>
+  <div id="scn"><div id="outs"><button class="jn" data-jn></button><button class="jn" id="ronde"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M18 2.5v4h-4"/></svg><span>Faire le tour</span></button></div></div>
+  <div id="pan"><div class="ongs" role="tablist"></div><div id="grps"></div><div class="fin2"><button class="btn vide" id="garde">Garder</button><a class="btn devis" href="#contact" id="ad" data-dv="construire">Demander un devis</a></div></div>
+</dialog>
+<dialog id="dv" aria-labelledby="dt">
+  <div class="haut"><button id="dx">← Retour</button></div>
+  <form id="fo"><div class="g"><h2 id="dt">Votre demande</h2><p>Quelques questions, puis la demande part sur WhatsApp.</p><ul id="dl"></ul></div><div class="d"><div id="qs"></div>
+    <div class="deux"><label>Quartier, ville<input id="cl" name="lieu" autocomplete="address-level2"></label><label>Votre nom<input id="cn" name="nom" autocomplete="name" required></label></div>
+    <label>Précisions<textarea id="cd" rows="2"></textarea></label>
+    <div class="env"><button class="btn devis" type="submit">Demander un devis sur WhatsApp</button><p id="de" role="status"></p></div></div>
+  </form>
+</dialog>
+<dialog id="tiroir" aria-labelledby="tt"><div class="h"><h2 id="tt">Mon projet</h2><button id="tx">Fermer</button></div><ul id="tl"></ul><a class="btn devis" id="tw" href="#contact" data-dv="">Demander un devis</a></dialog>
 
 <script>
 // Coordonnées du client : à remplacer ici, une seule fois.
-const TEL='22900000000', TEL_LU='+229 00 00 00 00';
+const TEL='22900000000', TEL_LU='+229 00 00 00 00', SITE='https://amola07.github.io/Tidjani_-_Co/4/';
 
 // Palettes : fond (60 %), foncé (30 %), vive (10 %), texte sur la vive, texte doux, dégradé de nuit.
 const PAL=[
@@ -441,16 +533,16 @@ function teinte(id){
 })();
 
 const O=[
- {id:'villa',k:.72,g:'Bâtir',n:'Villa',r:'Du terrassement aux finitions',d:'Une maison familiale construite de bout en bout. Choisissez la façade, le reste se dessine avec vous.',tl:'Façade',
+ {id:'villa',k:.72,dv:['construire',{Bâtiment:'Villa'}],g:'Bâtir',n:'Villa',r:'Du terrassement aux finitions',d:'Une maison familiale construite de bout en bout. Choisissez la façade, le reste se dessine avec vous.',tl:'Façade',
   t:[['Crème','#EBDDBE','villa-creme'],['Terre cuite','#C4602F','villa-terre'],['Pierre grise','#5B5E63','villa-pierre']],o:['Projet',['Construction neuve','Extension','Rénovation']]},
- {id:'immeuble',k:.52,g:'Bâtir',n:'Immeuble',r:'Structure béton sur plusieurs niveaux',d:'Logements, bureaux ou commerces, avec notre propre grue et nos propres équipes.',i:'immeuble',o:['Usage',['Logements','Bureaux','Commerces']]},
- {id:'plans',k:.66,g:'Concevoir',n:'Plans et maquette',m:'Maquette',r:'Plans, permis et rendus en 3D',d:"Nos architectes dessinent le projet avec vous. Vous visitez chaque pièce avant le début du chantier.",i:'maquette',o:['Besoin',['Plans','Permis de construire','Rendus 3D']]},
- {id:'salon',k:.88,g:'Habiter',n:'Salon',r:'Mobilier, lumière et matières',d:"La même pièce peut changer d'âme. Touchez une ambiance pour repeindre le salon.",tl:'Ambiance',
+ {id:'immeuble',k:.52,dv:['construire',{Bâtiment:'Immeuble'}],g:'Bâtir',n:'Immeuble',r:'Structure béton sur plusieurs niveaux',d:'Logements, bureaux ou commerces, avec notre propre grue et nos propres équipes.',i:'immeuble',o:['Usage',['Logements','Bureaux','Commerces']]},
+ {id:'plans',k:.66,dv:['plans',{}],g:'Concevoir',n:'Plans et maquette',m:'Maquette',r:'Plans, permis et rendus en 3D',d:"Nos architectes dessinent le projet avec vous. Vous visitez chaque pièce avant le début du chantier.",i:'maquette',o:['Besoin',['Plans','Permis de construire','Rendus 3D']]},
+ {id:'salon',k:.88,dv:['amenager',{Pièces:['Salon']}],g:'Habiter',n:'Salon',r:'Mobilier, lumière et matières',d:"La même pièce peut changer d'âme. Touchez une ambiance pour repeindre le salon.",tl:'Ambiance',
   t:[['Claire','#E6D3AE','salon-clair'],['Bleu nuit','#1D3354','salon-nuit']],o:['Prestation',['Aménagement','Mobilier sur mesure','Décoration']]},
- {id:'cuisine',k:.88,g:'Habiter',n:'Cuisine',r:'Dessinée et posée sur mesure',d:'Meubles, plan de travail, éclairage et pose, aux dimensions exactes de votre pièce.',i:'cuisine',o:['Projet',['Cuisine neuve','Rénovation']]},
- {id:'grue',k:.42,g:'Louer',n:'Grue',r:'Levage sur chantier',d:'Pour lever les charges de votre chantier. Tarif selon la durée et le lieu.',i:'grue',o:['Location',['Avec opérateur','Sans opérateur']]},
- {id:'camion',k:.74,g:'Louer',n:'Camion-benne',m:'Camion',r:'Sable, gravier, déblais',d:'Pour transporter les matériaux et évacuer les déblais. Tarif selon la durée et le lieu.',i:'camion',o:['Location',['Avec chauffeur','Sans chauffeur']]},
- {id:'echafaudage',k:.42,g:'Louer',n:'Échafaudage',r:'Façades et travaux en hauteur',d:'Pour travailler en hauteur en sécurité. Tarif selon la surface et la durée.',i:'echafaudage',o:['Location',['Avec montage','Sans montage']]}
+ {id:'cuisine',k:.88,dv:['amenager',{Pièces:['Cuisine']}],g:'Habiter',n:'Cuisine',r:'Dessinée et posée sur mesure',d:'Meubles, plan de travail, éclairage et pose, aux dimensions exactes de votre pièce.',i:'cuisine',o:['Projet',['Cuisine neuve','Rénovation']]},
+ {id:'grue',k:.42,dv:['louer',{Matériel:['Grue']}],g:'Louer',n:'Grue',r:'Levage sur chantier',d:'Pour lever les charges de votre chantier. Tarif selon la durée et le lieu.',i:'grue',o:['Location',['Avec opérateur','Sans opérateur']]},
+ {id:'camion',k:.74,dv:['louer',{Matériel:['Camion-benne']}],g:'Louer',n:'Camion-benne',m:'Camion',r:'Sable, gravier, déblais',d:'Pour transporter les matériaux et évacuer les déblais. Tarif selon la durée et le lieu.',i:'camion',o:['Location',['Avec chauffeur','Sans chauffeur']]},
+ {id:'echafaudage',k:.42,dv:['louer',{Matériel:['Échafaudage']}],g:'Louer',n:'Échafaudage',r:'Façades et travaux en hauteur',d:'Pour travailler en hauteur en sécurité. Tarif selon la surface et la durée.',i:'echafaudage',o:['Location',['Avec montage','Sans montage']]}
 ];
 // Points à toucher sur chaque fiche : x %, y %, titre, texte.
 const PT={
@@ -466,6 +558,13 @@ const PT={
 const DIM={villa:[1238,775],immeuble:[1240,1114],plans:[1228,880],salon:[1185,872],cuisine:[1221,968],grue:[1047,1334],camion:[1219,964],echafaudage:[1018,1181]};
 const $=i=>document.getElementById(i), N=O.length, calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 O.forEach(o=>o.c=0);
+// Fenêtres ouvertes l'une sur l'autre : le bouton retour du téléphone ferme celle du dessus.
+const pile=[];let ignore=0,ouvreDevis,devisListe;
+const empile=(clot,h)=>{pile.push(clot);try{history.pushState({f:pile.length},'',h)}catch{}};
+const retire=()=>{const f=pile.pop();if(!f)return;f();if(history.state&&history.state.f){ignore++;history.back()}};
+addEventListener('popstate',()=>{if(ignore){ignore--;return}const f=pile.pop();if(f)f()});
+// Ouvre la visite dans une pièce ; le bouton touché dit qu'elle arrive.
+const entrer=async(b,n,vue)=>{if(b.dataset.o||!self.visiteDans)return;b.dataset.o=1;const x=b.querySelector('small')||b.lastChild,t=x.textContent,s=setTimeout(()=>x.textContent='Chargement',250);await visiteDans(n,vue).catch(()=>{});clearTimeout(s);x.textContent=t;delete b.dataset.o};
 const suivre=[],borne=x=>Math.max(0,Math.min(1,x));
 // Le mouvement suit le défilement avec un léger retard, pour ne jamais sauter.
 let retard=0,ys=scrollY,film=0,encore=false;
@@ -477,7 +576,6 @@ function arrive(i){
 }
 const img=o=>o.t?o.t[o.c][2]:o.i, par=id=>O.find(o=>o.id===id);
 const wa=t=>`https://wa.me/${TEL}?text=${encodeURIComponent(t)}`;
-const msg=(o,op)=>`Bonjour TIDJANI & Co, je souhaite un devis. ${o.g} : ${o.n}${o.t?`, ${o.tl.toLowerCase()} ${o.t[o.c][0].toLowerCase()}`:''}${op?`, ${op.toLowerCase()}`:''}.`;
 document.querySelectorAll('[data-tel]').forEach(a=>{a.href='tel:+'+TEL;if('n' in a.dataset)a.textContent=TEL_LU});
 
 /* ---- accueil ---- */
@@ -602,17 +700,18 @@ function majPJ(bat){
   try{localStorage.setItem('tidjani-projet',JSON.stringify(PJ))}catch{}
   document.querySelectorAll('.pj').forEach(b=>{b.querySelector('b').textContent=PJ.length;b.classList.toggle('zero',!PJ.length);b.setAttribute('aria-label',`Mon projet, ${PJ.length} élément${PJ.length>1?'s':''}`);if(bat){b.classList.add('bat');setTimeout(()=>b.classList.remove('bat'),350)}});
   $('tl').innerHTML=PJ.length?'':'<p class="v">Votre projet est vide.</p>';
-  PJ.forEach((x,i)=>{const l=document.createElement('li'),im=new Image();im.src=`img/${x.i}-s.webp`;im.alt='';const t=document.createElement('span'),b=document.createElement('b'),m=document.createElement('small');b.textContent=x.n;m.textContent=x.d;t.append(b,m);
+  PJ.forEach((x,i)=>{const l=document.createElement('li'),im=new Image();im.src=x.im||`img/${x.i||'villa-creme'}-s.webp`;im.alt='';const t=document.createElement(x.h?'button':'span'),b=document.createElement('b'),m=document.createElement('small');if(x.h){t.className='rv0';t.onclick=()=>{T.close();if(!atelier.ouvert)atelier.ouvre(x.h);else villa.lis(x.h)}}b.textContent=x.n;m.textContent=x.d;t.append(b,m);
     const q=document.createElement('button');q.textContent='Retirer';q.setAttribute('aria-label','Retirer '+x.n);q.onclick=()=>{PJ.splice(i,1);majPJ()};l.append(im,t,q);$('tl').append(l)});
   $('tw').style.display=PJ.length?'':'none';
-  $('tw').href=wa(`Bonjour TIDJANI & Co, je souhaite un devis pour :\n${PJ.map(x=>`• ${x.n} (${x.d})`).join('\n')}`);
+  if(devisListe)devisListe();
 }
 document.querySelectorAll('[data-pj]').forEach(b=>b.onclick=()=>T.showModal());
 $('tx').onclick=()=>T.close();T.onclick=e=>{if(e.target===T)T.close()};
 
 /* ---- fiche ---- */
 const F=$('f'),Z=$('fz');
-function ouvre(o,de){
+const ouvre=(o,de)=>o.id==='villa'&&atelier.pret()?atelier.ouvre(0,o.t[o.c][2].slice(6)):ouvreFiche(o,de);
+function ouvreFiche(o,de){
   let op=0;
   $('fn').textContent=o.n;$('fd').textContent=o.d;
   Z.className='';Z.style.transform='';
@@ -635,7 +734,7 @@ function ouvre(o,de){
     Z.style.transform=`translate(${(50-p[0])*q}%,${(50-p[1])*q}%) scale(${q})`;lg(p[2],p[3]);
   };
   const desc=()=>(o.t?`${o.tl.toLowerCase()} ${o.t[o.c][0].toLowerCase()}, `:'')+o.o[1][op].toLowerCase();
-  const maj=()=>{$('fw').href=wa(msg(o,o.o[1][op]));$('fa').textContent='Ajouter au projet'};
+  const maj=()=>{const [t,q]=o.dv,w=$('fw');w.dataset.dv=t;w.rep={...q,...(t==='louer'?{Opérateur:op?'Sans':'Avec'}:{})};$('fa').textContent='Ajouter au projet'};
   $('fc').innerHTML=(o.t?`<div class="ch"><h3>${o.tl} <span id="tn">${o.t[o.c][0]}</span></h3><div class="teintes"></div></div>`:'')+
     `<div class="ch"><h3>${o.o[0]}</h3><div class="op">${o.o[1].map((x,k)=>`<button aria-pressed="${!k}">${x}</button>`).join('')}</div></div>`;
   if(o.t){
@@ -655,45 +754,37 @@ function ouvre(o,de){
     Object.assign(c.style,{position:'fixed',left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',zIndex:9,pointerEvents:'none'});F.append(c);
     c.animate([{},{transform:`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) scale(.05)`,opacity:.7}],{duration:750,easing:'cubic-bezier(.6,-.1,.3,1)'}).onfinish=()=>{c.remove();majPJ(1)};
   };
-  maj();document.body.classList.add('fixe');F.showModal();F.scrollTop=0;history.pushState({f:1},'');
+  maj();document.body.classList.add('fixe');F.showModal();F.scrollTop=0;empile(clot);
   const [dw,dh]=DIM[o.id],v=$('fv'),e=Math.min(v.clientWidth/dw,v.clientHeight/dh);Z.style.width=dw*e+'px';Z.style.height=dh*e+'px';
   if(de&&!calme){const b=Z.getBoundingClientRect(),q=Math.min(de.width/b.width,de.height/b.height);v.style.overflow='visible';
     Z.animate([{transform:`translate(${de.left+de.width/2-b.left-b.width/2}px,${de.bottom-b.height*q/2-b.top-b.height/2}px) scale(${q})`},{transform:'none'}],{duration:800,easing:'cubic-bezier(.2,.75,.2,1)'}).onfinish=()=>v.style.overflow=''}
 }
 const clot=()=>{F.close();document.body.classList.remove('fixe')};
-const ferme=()=>{if(!F.open)return;clot();if(history.state&&history.state.f)history.back()};
-$('ff').onclick=ferme;F.addEventListener('close',()=>attend(3700));F.addEventListener('cancel',e=>{e.preventDefault();ferme()});
-addEventListener('popstate',()=>{if(F.open)clot()});
+$('ff').onclick=retire;F.addEventListener('close',()=>attend(3700));F.addEventListener('cancel',e=>{e.preventDefault();retire()});
 document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>ouvre(par(b.dataset.o),b.getBoundingClientRect()));
-document.querySelectorAll('[data-v]').forEach(z=>z.dataset.v.split(',').forEach(id=>{const o=par(id),b=document.createElement('button');b.innerHTML=`<img src="img/${img(o)}-s.webp" alt="" loading="lazy">${o.n}`;b.onclick=()=>ouvre(o,b.firstChild.getBoundingClientRect());z.append(b)}));
-O.filter(o=>o.g==='Louer').forEach(o=>{const b=document.createElement('button');b.innerHTML=`<img src="img/${o.i}-s.webp" alt="" loading="lazy"><span><b>${o.n}</b><small>${o.r}</small></span><span>Voir</span>`;b.onclick=()=>ouvre(o,b.firstChild.getBoundingClientRect());$('lst').append(b)});
+document.querySelectorAll('[data-v]').forEach(z=>z.dataset.v.split(',').forEach(id=>{const o=par(id),b=document.createElement('button');b.innerHTML=`<img src="img/${img(o)}-s.webp" alt="" loading="lazy"><span><b>${o.n}</b><small>${o.r}</small></span><span>Voir</span>`;b.onclick=()=>ouvre(o,b.firstChild.getBoundingClientRect());z.append(b)}));
 
 /* ---- menu ---- */
 const M=$('menu'),menu=v=>{M.classList.toggle('on',v);$('om').setAttribute('aria-expanded',v);document.body.classList.toggle('fixe',v);(v?$('fm'):$('om')).focus({preventScroll:true})};
 $('om').onclick=()=>menu(true);$('fm').onclick=()=>menu(false);
-M.querySelectorAll('a:not([data-visite])').forEach(a=>a.onclick=()=>menu(false));
+M.querySelectorAll('nav a:not([data-visite])').forEach(a=>a.onclick=e=>{menu(false);if('comp' in a.dataset&&atelier.pret()){e.preventDefault();atelier.ouvre()}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&M.classList.contains('on'))menu(false)});
 
-/* ---- le toit de la maquette se soulève au défilement ---- */
-const mq=$('maq'),toit=mq.querySelector('.toit');
-function leve(){
-  const r=mq.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;const haut=r.top+retard;
-  const k=Math.max(0,Math.min(1,(innerHeight*.86-haut)/(innerHeight*.55))),e=k*k*(3-2*k);
-  toit.style.transform=`translateY(${(1-e)*11.2}%)`;
-}
-suivre.push(leve);
+/* ---- la maison s'ouvre : le toit s'en va, puis l'étage se soulève ---- */
+(()=>{
+  const m=$('mai'),[rdc,murs,etage,toit]=m.querySelectorAll('.niv'),pas=(t,a,b)=>{const k=borne((t-a)/(b-a));return k*k*(3-2*k)},met=(e,x,y,o)=>{e.style.transform=`translate3d(${x.toFixed(2)}%,${y.toFixed(2)}%,0)`;if(o!==undefined)e.style.opacity=o.toFixed(3)};let vu=-1;
+  // L'un au-dessus de l'autre sur un écran debout, côte à côte sur un écran large. Parts de l'image : bas de la maison, étage.
+  function pose(t){
+    if(t===vu)return;vu=t;const l=m.clientWidth>859||m.clientWidth>innerHeight*1.35,A=l?[-42,0]:[0,19],B=l?[40,-12]:[0,-31],r=pas(t,.08,.40),k=pas(t,.36,.80),h=Math.sin(Math.PI*k)*(l?7:0);
+    met(toit,0,-26*r,1-pas(t,.20,.40));met(rdc,A[0]*k,A[1]*k);met(etage,B[0]*k,B[1]*k-h);met(murs,B[0]*k,B[1]*k-h,1-pas(t,.36,.52));toit.style.visibility=t>.41?'hidden':'';murs.style.visibility=t>.53?'hidden':'';m.classList.toggle('ouverte',t>.80);
+  }
+  const suit=()=>{const r=m.getBoundingClientRect(),h=innerHeight;if(r.bottom<-50||r.top>h*1.5)return;pose(calme?1:borne((h*.08-r.top-retard)/(r.height-h*1.08)))};
+  suivre.push(suit);addEventListener('resize',()=>{vu=-1;suit()});suit();
+  m.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)entrer(b,b.dataset.p)});
+})();
 
 const enHaut=()=>document.body.classList.toggle('haut',scrollY<innerHeight*.5);enHaut();
 let ay=0;addEventListener('scroll',()=>{const y=scrollY;enHaut();if(Math.abs(y-ay)<6)return;document.querySelector('header').classList.toggle('cache',y>ay&&y>innerHeight*.5);ay=y},{passive:true});
-
-/* ---- façade à repeindre ---- */
-(()=>{
-  const o=par('villa'),z=$('pe');z.innerHTML=o.t.map((t,k)=>`<img src="img/${t[2]}.webp" alt="${k?'':'Villa, façade au choix'}" loading="lazy" style="opacity:${k?0:1}">`).join('');
-  let vu=0;
-  bati=()=>{if(o.c===vu)return;vu=o.c;const l=[...z.children],n=l[vu];prete(n).then(()=>l[vu]===n&&recouvre(l,n,1000));
-    [...$('tb').children].forEach((x,j)=>x.setAttribute('aria-pressed',j===vu))};
-  teintes($('tb'),o);
-})();
 
 /* ---- comparateur ---- */
 (()=>{
@@ -756,10 +847,8 @@ const bitmap=async b=>{if(self.createImageBitmap)try{return await createImageBit
 const recoit=u=>fetch(u).then(r=>r.ok?r.blob():null).catch(()=>null);
 const avif=new Promise(ok=>{const i=new Image;i.onload=()=>ok(i.width>0);i.onerror=()=>ok(false);i.src='data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAJAAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAgAAAAIAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAALG1kYXQSAAoIGAA2iAhoNCAyFhxHh4Xd0000wsAAAJA1jjK44/FhQIA='});
 // Profondeurs : une vignette par image, rangées en grille. Un navigateur qui brouille les toiles rend une moyenne fausse : on s'en passe.
-async function profondeurs(url,l,h,col,moy){
-  const i=new Image;i.src=url;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);
-  return k=>{const p=x.getImageData(k%col*l,Math.floor(k/col)*h,l,h).data,s=new Uint8Array(l*h);let m=0;for(let n=0;n<s.length;n++)m+=s[n]=p[n*4];return Math.abs(m/s.length-moy[k])<2?s:s.fill(0)};
-}
+async function pixels(url){const i=new Image;i.src=url;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0);return(a,b,l,h)=>{const p=x.getImageData(a,b,l,h).data,s=new Uint8Array(l*h);for(let n=0;n<s.length;n++)s[n]=p[n*4];return s}}
+async function profondeurs(url,l,h,col,moy){const p=await pixels(url);return k=>{const s=p(k%col*l,Math.floor(k/col)*h,l,h);let m=0;for(const v of s)m+=v;return Math.abs(m/s.length-moy[k])<2?s:s.fill(0)}}
 // Pour chaque sommet : l'inverse de sa distance, et s'il touche le bord d'un objet (255 : devant le ciel). tour : l'image fait le tour complet.
 function bords(s,nx,ny,tour){
   const n=s.length,a=new Uint8Array(n),b=new Uint8Array(n),o=new Uint8Array(n*2);
@@ -823,15 +912,15 @@ function aplat(toile,D){
     let i=k,j=t>D.im[k]?k+1:k;while(i>=0&&!J.a(i))i--;while(j<n&&!J.a(j))j++;if(i<0)i=j;if(j>=n)j=i;if(i>=n||i<0)return;
     let x=j>i?borne((t-D.im[i])/(D.im[j]-D.im[i])):0;if(calme)x=Math.round(x);const q=i+'/'+j+'/'+x.toFixed(4);if(q===vu&&!sale)return;vu=q;sale=false;J.dessine(i,j,x);toile.classList.add('on');
   }
-  addEventListener('scroll',()=>bouge=performance.now(),{passive:true});addEventListener('visite',()=>{if(J)J.liste().forEach(J.retire);sale=true;relance()});
+  addEventListener('scroll',()=>bouge=performance.now(),{passive:true});const vide=()=>{if(!J||!J.liste().length)return;J.liste().forEach(J.retire);sale=true};addEventListener('visite',()=>{vide();relance()});addEventListener('plein',vide);
   toile.addEventListener('webglcontextlost',e=>{e.preventDefault();J=null;dos=''});toile.addEventListener('webglcontextrestored',()=>{relance()});
   new ResizeObserver(()=>{if(dos)ouvre();taille();relance()}).observe(toile);
   suivre.push((dt,brut)=>{
-    const r=f.getBoundingClientRect(),H=f.firstElementChild.offsetHeight;if(r.top<H*2.5&&r.bottom>-H)ouvre();
+    const r=f.getBoundingClientRect(),H=f.firstElementChild.offsetHeight;if(r.top<H*2.5&&r.bottom>-H)ouvre();else vide();
     const p=-r.top/(r.height-H),dedans=r.top<=H&&r.bottom>=-10;if(dedans&&!pres){pres=true;if(D&&J)tire()}
     // Entrée et sortie : l'image se détache de la page, coins arrondis.
     const g=calme?0:Math.max(borne((r.top-retard)/(H*.7)),borne((p-.972)/.028)),m=g*g*(3-2*g);cadre.style.clipPath=m?`inset(${m*7}% ${m*6}% round ${m*22}px)`:'';
-    fin.style.translate=m?`0 ${-m*Math.max(0,H*.07-22)}px`:'';fin.style.scale=m?1-m*.1:'';
+    [fin,leg,avc].forEach(x=>{x.style.translate=m?`0 ${-m*Math.max(0,H*.07-22)}px`:'';x.style.scale=m?1-m*.1:''});
     const v=borne((p-.02)/.915)*FIN;let but=v;
     if(calme){let i=0;E.forEach((e,a)=>{if(v>=e[0])i=a});but=FIXE[i]}
     // À l'arrêt, le film finit sa course sur une vraie image.
@@ -846,6 +935,296 @@ function aplat(toile,D){
     avc.firstChild.style.left=film*100+'%';
     let i=0;E.forEach((e,a)=>{if(t>=e[0])i=a});if(i!==et){et=i;[...leg.children].forEach((x,a)=>x.classList.toggle('on',a===i));const z=i===E.length-1;fin.classList.toggle('on',z);fin.parentNode.classList.toggle('bout',z);if(z&&!eco)dispatchEvent(new Event('fin-film'));avc.style.opacity=i&&!z?1:0}
   });
+})();
+
+// La villa qui tourne : une vue tous les 7,5 degrés. Couleurs et options sont posées à l'affichage ; deux vues voisines et leurs distances donnent toutes celles d'entre elles.
+function tournette(toile,D){
+  const gl=toile.getContext('webgl2',{alpha:true,antialias:false});if(!gl)return null;
+  const prog=(v,f,noms)=>{const P=gl.createProgram();[[gl.VERTEX_SHADER,'#version 300 es\n'+v],[gl.FRAGMENT_SHADER,'#version 300 es\nprecision highp float;precision highp int;\n'+f]].forEach(([t,c])=>{const s=gl.createShader(t);gl.shaderSource(s,c);gl.compileShader(s);gl.attachShader(P,s)});
+    gl.bindAttribLocation(P,0,'p');gl.bindAttribLocation(P,1,'s');gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))throw gl.getProgramInfoLog(P);const u={};noms.split(' ').forEach(n=>u[n]=gl.getUniformLocation(P,n));return{P,u}};
+  let pose,vue,fin;const plat='in vec2 p;out vec2 u;void main(){u=p;gl_Position=vec4(p*2.-1.,0.,1.);}';
+  try{
+    // Assemble une vue : la villa repeinte, la pierre à sa place, puis les options, de la plus loin à la plus près.
+    pose=prog(plat,`uniform sampler2D j,m,s;uniform vec3 F[10],W[10];uniform vec4 S,R[4];uniform vec2 S0,Q[4];uniform float f,w;uniform int n;out vec4 c;
+      vec3 poly(vec3 C[10],vec3 x){return clamp(C[0]+C[1]*x.r+C[2]*x.g+C[3]*x.b+C[4]*x.r*x.r+C[5]*x.g*x.g+C[6]*x.b*x.b+C[7]*x.r*x.g+C[8]*x.g*x.b+C[9]*x.b*x.r,0.,1.);}
+      vec3 teint(vec3 x,vec3 k){return mix(mix(x,poly(F,x),k.g*f),poly(W,x),k.b*w);}
+      void main(){ivec2 p=ivec2(gl_FragCoord.xy);vec3 k=texelFetch(m,p,0).rgb,x=texelFetch(j,p,0).rgb,y=teint(x,k);vec2 q=gl_FragCoord.xy-S0;
+        if(S.z>0.&&q.x>0.&&q.y>0.&&q.x<S.z&&q.y<S.w){vec2 b=min(q,S.zw-q);vec3 z=texelFetch(s,ivec2(q),0).rgb;y=mix(y,mix(z,poly(W,z),k.b*w),clamp(min(b.x,b.y)/6.,0.,1.));}
+        c=vec4(y,1.)*k.r;
+        for(int i=0;i<n;i++){q=gl_FragCoord.xy-Q[i];if(q.x>0.&&q.y>0.&&q.x<R[i].z&&q.y<R[i].w){p=ivec2(q+R[i].xy);k=texelFetch(m,p,0).rgb;c=vec4(teint(texelFetch(j,p,0).rgb,k),1.)*k.r+c*(1.-k.r);}}}`,'j m s F W S S0 R Q f w n');
+    // Une vue et ses distances, regardée d'un autre angle. b, d : cadrage. Sortie : couleurs, puis bord d'objet étiré et hauteur au dessus du sol.
+    vue=prog(`in vec2 p,s;uniform mat3 M;uniform vec3 T,V,N;uniform vec2 a,b,d,m;uniform float H;out vec2 u;out float o,z;
+      void main(){u=p;o=s.y;float i=m.x+s.x*m.y;vec3 r=vec3((p.x*2.-1.)*a.x,(1.-p.y*2.)*a.y,-1.),q=M*r+T*i;z=(dot(r,N)/i+H)/9.;gl_Position=vec4(q.xy*b-q.z*d,-q.z*.98-15.*i,-q.z);}`,
+      'in vec2 u;in float o,z;uniform sampler2D t;layout(location=0)out vec4 c;layout(location=1)out vec4 g;void main(){c=texture(t,u);g=vec4(1.-smoothstep(0.,.6,o),clamp(z,0.,1.),0.,1.);}','M T V N a b d m H t');
+    // Mélange des deux vues, passage de l'ancien au nouveau, ombre au sol.
+    fin=prog(plat,`in vec2 u;uniform sampler2D a,b,e,f,o;uniform float k,x,ns;uniform int mode;uniform mat3 G;uniform vec4 B;uniform vec3 om;out vec4 c;
+      float ta(float v){return tanh(clamp(v,-9.,9.));}float bo(float v,float p,float q,float s){return .5*(ta((v-p)/s)-ta((v-q)/s));}
+      void main(){vec4 X=texture(a,u),E=texture(e,u);float h=E.g;
+        if(k>0.){vec4 Y=texture(b,u),I=texture(f,u);float i=(1.-k)*(E.r+.02),j=k*(I.r+.02);j/=i+j;X=mix(X,Y,j);h=mix(h,I.g,j);}
+        if(mode==1){vec4 O=texture(o,u);float t=x*1.25-.1;X=mix(O,X,smoothstep(-.05,.05,t-h));}
+        if(mode==2){vec4 O=texture(o,u);float l=dot(ns>.5?X.rgb:O.rgb,vec3(.3,.6,.1)),t=ns>.5?x:1.-x,g=smoothstep(.42,.62,l),n=mix(smoothstep(0.,.72,t),smoothstep(.55,1.,t),g);X=ns>.5?mix(O,X,n):mix(X,O,n);}
+        if(mode==3)X=mix(texture(o,u),X,x);
+        vec3 q=G*vec3(u*2.-1.,1.);if(q.z>0.&&om.x>0.){vec2 v=q.xy/q.z;float s=om.x*bo(v.x,B.x+.1,B.z-.1,.34)*bo(v.y,B.y+.1,B.w-.1,.34)+om.y*bo(v.x,B.x+1.3,B.z+2.1,2.3)*bo(v.y,B.y+1.1,B.w+1.9,2.3);X+=vec4(om.z*.07,om.z*.08,om.z*.12,1.)*min(s,.9)*(1.-X.a);}
+        c=X;}`,'a b e f o k x ns mode G B om');
+  }catch(e){console.warn(e);return null}
+  const nx=D.gx+1,ny=D.gy+1,pos=new Float32Array(nx*ny*2),ind=new Uint16Array(D.gx*D.gy*6);
+  for(let j=0,n=0;j<ny;j++)for(let i=0;i<nx;i++){pos[n++]=i/D.gx;pos[n++]=j/D.gy}
+  for(let j=0,n=0;j<D.gy;j++)for(let i=0;i<D.gx;i++,n+=6){const a=j*nx+i;ind.set([a,a+1,a+nx,a+1,a+nx+1,a+nx],n)}
+  const tampon=(c,d)=>{const b=gl.createBuffer();gl.bindBuffer(c,b);gl.bufferData(c,d,gl.STATIC_DRAW);return b};
+  const bp=tampon(gl.ARRAY_BUFFER,pos),bi=tampon(gl.ELEMENT_ARRAY_BUFFER,ind),plein=tampon(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]));
+  const texture=(im,l,h)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);im?gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im):gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,l,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);if(im&&im.close)im.close();
+    [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(([n,v])=>gl.texParameteri(gl.TEXTURE_2D,n,v));return t};
+  const cadre=(l,h,n=2)=>{const f=gl.createFramebuffer(),t=Array.from({length:n},(_,k)=>{const x=texture(null,l,h);gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0+k,gl.TEXTURE_2D,x,0);return x}),o={t,f,l,h};
+    gl.drawBuffers(t.map((_,k)=>gl.COLOR_ATTACHMENT0+k));if(n>1){o.r=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,o.r);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,l,h);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,o.r)}return o};
+  const casse=o=>{if(!o)return;o.t.forEach(t=>gl.deleteTexture(t));gl.deleteFramebuffer(o.f);if(o.r)gl.deleteRenderbuffer(o.r)};
+  const rad=Math.PI/180,dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],demi=[18/D.foc,18/D.foc*D.h/D.l],pas=360/D.n;
+  const cam=az=>{const a=az*rad,e=D.elev*rad,n=[Math.cos(a)*Math.cos(e),Math.sin(a)*Math.cos(e),Math.sin(e)],x=[-Math.sin(a),Math.cos(a),0];return{o:n.map((v,i)=>v*D.dist+D.vise[i]),B:[x,[-Math.cos(a)*Math.sin(e),-Math.sin(a)*Math.sin(e),Math.cos(e)],n]}};
+  let F=null,fbo=null;const zero=new Float32Array(30);
+  const unite=(n,t,u)=>{gl.activeTexture(gl.TEXTURE0+n);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(u,n)};
+  const quad=()=>{gl.disable(gl.DEPTH_TEST);gl.disableVertexAttribArray(1);gl.enableVertexAttribArray(0);gl.bindBuffer(gl.ARRAY_BUFFER,plein);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+  // t : { tex, buf } ; i : rang de la vue ; V : caméra voulue.
+  function couche(t,i,V,b,d){
+    const C=cam(i*pas),e=C.o.map((v,n)=>v-V.o[n]),u=vue.u;gl.clear(gl.DEPTH_BUFFER_BIT|gl.COLOR_BUFFER_BIT);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t.tex);gl.bindBuffer(gl.ARRAY_BUFFER,t.buf);gl.vertexAttribPointer(1,2,gl.UNSIGNED_BYTE,true,0,0);
+    gl.uniformMatrix3fv(u.M,false,[0,1,2].flatMap(n=>V.B.map(v=>dot(v,C.B[n]))));gl.uniform3fv(u.T,V.B.map(v=>dot(v,e)));gl.uniform3fv(u.N,C.B.map(v=>v[2]));gl.uniform1f(u.H,C.o[2]);gl.uniform2fv(u.a,demi);gl.uniform2fv(u.b,b);gl.uniform2fv(u.d,d);gl.uniform2f(u.m,D.lo[i],D.hi[i]-D.lo[i]);
+    gl.drawElements(gl.TRIANGLES,ind.length,gl.UNSIGNED_SHORT,0);
+  }
+  const G=(V,b,d)=>{
+    // De l'écran au plan du sol, pour l'ombre du socle.
+    const h=V.o[2]-D.sol,B=V.B,c=[0,1,2].map(k=>B[0][k]/b[0]),e=[0,1,2].map(k=>B[1][k]/b[1]),g=[0,1,2].map(k=>-B[2][k]-B[0][k]*d[0]/b[0]-B[1][k]*d[1]/b[1]);
+    return[c,e,g].flatMap(r=>[V.o[0]*-r[2]+h*r[0],V.o[1]*-r[2]+h*r[1],-r[2]]);
+  };
+  return{gl,cam,texture,
+    jette(t){if(t){if(t.tex)gl.deleteTexture(t.tex);if(t.buf)gl.deleteBuffer(t.buf);if(t.src)Object.values(t.src).forEach(x=>gl.deleteTexture(x))}},
+    // Vue assemblée : a = rectangles de l'angle, x = images reçues (j, m, s), c = couleurs choisies, O = options visibles, de la plus loin à la plus près.
+    pose(l,h,a,x,c,O){
+      const t=texture(null,l,h),u=pose.u;fbo=fbo||gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);gl.viewport(0,0,l,h);gl.useProgram(pose.P);
+      unite(0,x.j,u.j);unite(1,x.m,u.m);unite(2,x.s||x.j,u.s);gl.uniform3fv(u.F,c.F||zero);gl.uniform3fv(u.W,c.W||zero);gl.uniform1f(u.f,c.F?1:0);gl.uniform1f(u.w,c.W?1:0);
+      const s=x.s?a.s:[0,0,0,0];gl.uniform4f(u.S,0,0,s[0],s[1]);gl.uniform2f(u.S0,s[2],s[3]);const L=O.map(o=>a.o[o]).filter(Boolean);gl.uniform1i(u.n,L.length);
+      if(L.length){const R=new Float32Array(16),Q=new Float32Array(8);L.forEach((r,k)=>{R.set(r.slice(0,4),k*4);Q.set(r.slice(4),k*2)});gl.uniform4fv(u.R,R);gl.uniform2fv(u.Q,Q)}
+      quad();return t;
+    },
+    reliefs:(s,i)=>tampon(gl.ARRAY_BUFFER,sommets(s,nx,ny,D.lo[i],D.hi[i])),
+    // az : angle voulu. A, B : vues voisines { i, tex, buf }, k : part de la seconde. avant : les mêmes, dans leur ancien état. e : échelle, d : décalage.
+    dessine(az,A,B,k,{e,d=[0,0],ombre=[0,0,0],avant=null,mode=0,x=0,ns=0}){
+      const l=toile.width,h=toile.height,V=cam(az),b=[D.l*e/(l*demi[0]),D.h*e/(h*demi[1])];gl.depthFunc(gl.LEQUAL);gl.clearColor(0,0,0,0);
+      if(!F||F.l!==l||F.h!==h){if(F){casse(F.a);casse(F.b);casse(F.o)}F={l,h,a:cadre(l,h),b:null,o:null}}
+      if(B&&k>0&&!F.b)F.b=cadre(l,h);
+      const deux=(A,B)=>{gl.viewport(0,0,l,h);gl.enable(gl.DEPTH_TEST);gl.useProgram(vue.P);gl.bindBuffer(gl.ARRAY_BUFFER,bp);gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,bi);
+        gl.bindFramebuffer(gl.FRAMEBUFFER,F.a.f);couche(A,A.i,V,b,d);if(B&&k>0){gl.bindFramebuffer(gl.FRAMEBUFFER,F.b.f);couche(B,B.i,V,b,d)}};
+      const u=fin.u,mele=(m,om)=>{gl.useProgram(fin.P);unite(0,F.a.t[0],u.a);unite(2,F.a.t[1],u.e);const z=B&&k>0?F.b:F.a;unite(1,z.t[0],u.b);unite(3,z.t[1],u.f);unite(4,m?F.o.t[0]:F.a.t[0],u.o);gl.uniform1f(u.k,B?k:0);gl.uniform1i(u.mode,m);gl.uniform1f(u.x,x);gl.uniform1f(u.ns,ns);gl.uniform3fv(u.om,om);gl.uniformMatrix3fv(u.G,false,G(V,b,d));gl.uniform4fv(u.B,D.socle);quad()};
+      if(avant&&mode){if(!F.o)F.o=cadre(l,h,1);deux(avant[0],avant[1]);gl.bindFramebuffer(gl.FRAMEBUFFER,F.o.f);mele(0,[0,0,0])}
+      deux(A,B);gl.bindFramebuffer(gl.FRAMEBUFFER,null);mele(avant&&mode?mode:0,ombre);
+    },
+    // Point de la maquette vers l'écran, en pixels de la toile.
+    projette(p,az,e,d=[0,0]){const V=cam(az),q=p.map((v,i)=>v-V.o[i]),z=-dot(V.B[2],q),l=toile.width,h=toile.height;return[l/2*(1+dot(V.B[0],q)/z*D.l*e/(l*demi[0])+d[0]),h/2*(1-dot(V.B[1],q)/z*D.h*e/(h*demi[1])-d[1]),z]}
+  };
+}
+// Pour chaque sommet : l'inverse de sa distance, et s'il touche le bord d'un objet.
+function sommets(s,nx,ny,lo,hi){
+  const n=s.length,c=(hi-lo)/255,o=new Uint8Array(n*2),a=new Uint8Array(n),b=new Uint8Array(n);
+  for(let y=0,i=0;y<ny;y++)for(let x=0;x<nx;x++,i++){let p=s[i],q=p,v;if(x){v=s[i-1];if(v<p)p=v;if(v>q)q=v}if(x<nx-1){v=s[i+1];if(v<p)p=v;if(v>q)q=v}a[i]=p;b[i]=q}
+  for(let i=0;i<n;i++){let p=a[i],q=b[i];if(i>=nx){if(a[i-nx]<p)p=a[i-nx];if(b[i-nx]>q)q=b[i-nx]}if(i<n-nx){if(a[i+nx]<p)p=a[i+nx];if(b[i+nx]>q)q=b[i+nx]}const r=((q-p)*c/(lo+q*c)-.015)/.035;o[2*i]=s[i];o[2*i+1]=r<=0?0:r<1?255*r:255}
+  return o;
+}
+/* ---- la villa à composer ---- */
+const villa=(()=>{
+  const plat=$('plat'),toile=$('tour'),affiche=$('aff'),ici=$('entre'),mod=(a,n)=>((a%n)+n)%n,ecart=(a,b)=>mod(b-a+180,360)-180;
+  // Nom de fichier et d'adresse, nom affiché. Options : place sur la maquette, angle d'où on les voit bien, marge autour.
+  const F=[['creme','Crème'],['blanc','Blanc'],['sable','Sable'],['terre','Terre cuite'],['pierre','Pierre grise']],B=[['teck','Teck'],['chene','Chêne clair'],['noyer','Noyer'],['noir','Noir']],
+    O=[['piscine','Piscine',[1,-4.5],240,85],['solaire','Panneaux solaires',[3.5,4.5],255,110],['reservoir',"Réservoir d'eau",[13.9,10.2],30,45],['abri','Abri voiture',[13.7,-4.6],315,50]];
+  const E={f:0,b:0,o:new Set([0]),s:false};
+  let D=null,J=null,pret=null,ext='',saut=1,grand=true,plat2=false,v=1,az=300,vit=0,but=null,apres=null,ronde=null,doigt=null,zoom=1,dy=0,tr=null,montre=null;
+  let sale=true,vu=false,pres=false,ouvert=false,anim=0,tp=0,ech=1,rap=1,cote=0,aise=1,vues=0,duree=0;
+  const recus=new Map(),voie=new Set(),rates=new Map(),decode=new Set(),I=new Map(),P=new Map(),R=new Map();
+  const parts=()=>['m',E.s?'s':'j',...(F[E.f][0]==='pierre'?[E.s?'q':'p']:[])],nom=(i,g,c)=>`tour/${g?'g':''}${String(i).padStart(2,'0')}-${c}${ext}`;
+
+  // Les distances arrivent en trois lots, du plus espacé au plus serré.
+  const Z=[],rang=i=>i%2?2:i%4?1:0,la=i=>D.a[i]&&Z[rang(i)];
+  const donnees=()=>pret||(pret=(async()=>{
+    const [j,a]=await Promise.all([fetch('tour/tour.json').then(r=>r.json()),avif]),lot=async q=>{Z[q]=await Promise.all(['p','o'].map(n=>pixels(`tour/${n}${q}.webp`)))};await lot(j.q[0]);
+    j.lo=j.a.map(x=>x&&x.lo);j.hi=j.a.map(x=>x&&x.hi);J=tournette(toile,j);if(!J)throw 0;ext=a?'.avif':'.webp';saut=a||j.tout?1:2;grand=!!(a||j.tout);j.pas=360/j.n;j.base=i=>Z[rang(i)][0](j.a[i].r%j.col*(j.gx+1),Math.floor(j.a[i].r/j.col)*(j.gy+1),j.gx+1,j.gy+1);j.plus=(i,...z)=>Z[rang(i)][1](...z);
+    // Un navigateur qui brouille les toiles rend de fausses distances : on tourne alors d'une image à l'autre, sans vue recalculée.
+    const k=j.a.findIndex(x=>x),t=j.base(k);let m=0;for(const x of t)m+=x;plat2=Math.abs(m/t.length-j.a[k].moy)>2;D=j;taille();recolte();relance();
+    // Les autres distances suivent, sans faire attendre.
+    if(!eco)(async()=>{for(const q of j.q.slice(1)){if(q*saut>3)break;await lot(q);if(D!==j)return;sale=true;recolte();relance()}})().catch(()=>{});
+  })().catch(e=>{pret=null;J=null;throw e}));
+
+  // Réception : l'angle regardé, puis un tour à grands pas, puis de plus en plus serré.
+  const prends=f=>{if(recus.has(f)||voie.has(f)||rates.get(f)>3)return;voie.add(f);recoit(f).then(b=>{voie.delete(f);if(b)recus.set(f,b);else{rates.set(f,(rates.get(f)||0)+1);setTimeout(recolte,1200)}relance();recolte()})};
+  function recolte(){
+    while(D&&voie.size<6){
+      let m=null,s=1e9;
+      for(let i=0;i<D.n;i+=saut){if(!la(i))continue;const d=Math.abs(ecart(i*D.pas,az))/D.pas,n=i%4?i%2?3:2:1;if((!pres||eco)&&d>1)continue;const q=d<1?d:n*100+d;if(q>=s)continue;const f=parts().map(p=>nom(i,0,p)).find(f=>!recus.has(f)&&!voie.has(f)&&!(rates.get(f)>3));if(f){s=q;m=f}}
+      if(!m)return;prends(m);
+    }
+  }
+  const dispo=i=>la(i)&&parts().every(p=>recus.has(nom(i,0,p)));
+
+  // Images d'un angle, sur la carte graphique. Rend rien tant qu'il en manque une.
+  function images(i,g){
+    const L=parts().map(p=>nom(i,g,p));let ok=true;
+    L.forEach(f=>{const t=I.get(f);if(t){t.u=tp;return}ok=false;const b=recus.get(f);if(!b)return prends(f);if(decode.has(f)||decode.size>5)return;decode.add(f);
+      bitmap(b).then(im=>{decode.delete(f);if(J)I.set(f,{t:J.texture(im),u:tp,g});relance()}).catch(()=>{decode.delete(f);recus.delete(f);rates.set(f,(rates.get(f)||0)+1)})});
+    return ok?{m:I.get(L[0]).t,j:I.get(L[1]).t,s:L[2]?I.get(L[2]).t:null}:null;
+  }
+  const loin=i=>{const a=i*D.pas*Math.PI/180;return[...E.o].map(k=>O[k]).sort((p,q)=>(p[2][0]-q[2][0])*Math.cos(a)+(p[2][1]-q[2][1])*Math.sin(a)).map(o=>o[0])};
+  function relief(i){
+    const L=loin(i),k=i+L.join();let r=R.get(k);
+    if(!r){const s=D.base(i),w=D.gx+1;L.forEach(o=>{const z=D.a[i].z[o];if(!z)return;const t=D.plus(i,...z.slice(0,4));for(let b=0,n=0;b<z[3];b++)for(let a=0;a<z[2];a++,n++)if(t[n])s[(z[5]+b)*w+z[4]+a]=t[n]});r={b:J.reliefs(s,i)};R.set(k,r)}
+    r.u=tp;return r;
+  }
+  // Un angle, dans l'état choisi.
+  const cle=(i,g)=>i+(g?'g':''),jette=t=>{if(t)J.jette({tex:t.tex})},teinte=(k,n)=>(D.t[k][n]||[])[E.s?1:0];
+  function tuile(i,g){
+    const k=cle(i,g),p=P.get(k);if(p&&p.v===v){p.u=p.r.u=tp;return p}
+    const x=la(i)&&images(i,g);if(!x)return null;const r=relief(i),t={i,g,v,u:tp,r,buf:r.b,tex:J.pose(g?D.L:D.l,g?D.H:D.h,D.a[i][g?'g':'p'],x,{F:teinte('f',F[E.f][0]),W:teinte('b',B[E.b][0])},loin(i))};
+    if(p&&!(tr&&tr.avant.includes(p)))jette(p);P.set(k,t);return t;
+  }
+  function menage(){
+    const trop=(M,n,f,g)=>{const L=[...M].filter(([,x])=>g===undefined||!!x.g===g).sort((a,b)=>a[1].u-b[1].u);L.slice(0,Math.max(0,L.length-n)).forEach(([k,x])=>{if(x.u>=tp||(tr&&tr.avant.includes(x)))return;f(x);M.delete(k)})};
+    trop(P,12,jette,false);trop(P,2,jette,true);trop(I,12,x=>J.gl.deleteTexture(x.t),false);trop(I,6,x=>J.gl.deleteTexture(x.t),true);trop(R,24,x=>J.gl.deleteBuffer(x.b));
+  }
+
+  // La maison reste entière à tous les angles ; sur téléphone, les coins du jardin sortent de l'image. cote : place prise par les réglages, à droite.
+  function taille(){
+    const l=plat.clientWidth,h=plat.clientHeight;if(!l||!h||!D)return;const t=l<700&&h>l*.85;cote=ouvert&&innerWidth>859&&innerHeight>560?$('pan').offsetWidth+40:0;const e=Math.min((l-cote)/(D.l*(t?.71:.97)),h/(D.h*(t?.78:.96)))*zoom;
+    rap=Math.min(devicePixelRatio||1,2,Math.max(1,D.L/D.l*1.2/e))*(doigt||but!==null||ronde?aise:1);ech=e*rap;const x=Math.round(l*rap),y=Math.round(h*rap);if(x!==toile.width||y!==toile.height){toile.width=x;toile.height=y}sale=true;
+  }
+  function allure(d){duree+=d;if(++vues<30)return;const m=duree/vues;vues=duree=0;if(m>30&&aise>.55){aise*=.75;taille()}}
+
+  const pose=a=>Math.round(a/15)*15;
+  function avance(dt){
+    if(ronde){ronde.t+=dt;const x=borne(ronde.t/ronde.ms),e=x<.5?2*x*x:1-Math.pow(2-2*x,2)/2;az=ronde.de+(ronde.a-ronde.de)*e;if(x===1){az=mod(ronde.a,360);ronde=null;taille()}sale=true}
+    else if(!doigt&&but!==null){
+      for(let r=dt;r>0;r-=8){const s=Math.min(8,r),w=.0085;vit+=(-w*w*(az-but)-2*w*vit)*s;az+=vit*s}sale=true;
+      if(calme||(Math.abs(az-but)<.03&&Math.abs(vit)<.004)){az=mod(but,360);but=null;vit=0;taille();recolte();const f=apres;apres=null;f&&f()}
+    }
+  }
+  function va(a,f){ronde=null;apres=f||null;but=az+ecart(az,a);relance()}
+
+  // Les deux angles prêts qui encadrent celui qu'on veut, et la part du second.
+  function voisins(){
+    const c=mod(az,360)/D.pas,n=D.n,a=Math.floor(c+1e-4);
+    if(c-a<1e-3&&dispo(a%n)){const t=tuile(a%n,0);if(t)return[t,null,0]}
+    const cherche=(d,x)=>{for(let k=0;k<n/2;k++){const i=mod(x+d*k,n);if(dispo(i)){const t=tuile(i,0);if(t)return[t,k]}}},A=cherche(-1,a),Z=cherche(1,a+1);
+    if(!A||!Z)return A||Z?[(A||Z)[0],null,0]:null;if(A[0]===Z[0])return[A[0],null,0];const k=(c-a+A[1])/(A[1]+1+Z[1]);return plat2?[(k<.5?A:Z)[0],null,0]:[A[0],Z[0],k];
+  }
+  function dessine(N,t){
+    const n=t&&t.mode===2?E.s?t.x:1-t.x:E.s?1:0,d=[-cote*rap/toile.width,dy],a=plat2?N[0].i*D.pas:az;
+    J.dessine(a,N[0],N[1],N[2],{e:ech,d,ombre:[.42+.2*n,.34+.3*n,1-.6*n],avant:t&&t.avant,mode:t?t.mode:0,x:t?t.x:0,ns:E.s?1:0});
+    if(!toile.classList.contains('on')){toile.classList.add('on');affiche.classList.add('off')}
+    const o=ouvert&&self.visiteDans&&Math.abs(ecart(az,285))<50;ici.classList.toggle('on',!!o);if(o){const p=J.projette([8.35,1.6,2.75],a,ech,d);ici.style.transform=`translate(${(p[0]/rap).toFixed(1)}px,${(p[1]/rap).toFixed(1)}px)`}
+  }
+  function finit(){const L=tr.avant;tr=null;L.forEach(x=>{if(x&&x.tex&&P.get(cle(x.i,x.g))!==x)jette(x)});sale=true}
+  function image(t){
+    anim=0;if(!D||!vu)return;const brut=t-tp,dt=Math.min(40,brut||16);tp=t;avance(dt);const repos=!doigt&&but===null&&!ronde;
+    if(tr&&Math.abs(ecart(az,tr.az))>2)finit();
+    if(tr){
+      // Le nouvel état attend d'être prêt au même angle, puis remplace l'ancien.
+      const [a,b,k]=tr.avant,A=tuile(a.i,a.g),Z=b&&tuile(b.i,b.g);
+      if(A&&(!b||Z)){if(tr.x===undefined){tr.x=0;tr.debut&&tr.debut()}else tr.x=calme?1:Math.min(1,tr.x+dt/tr.ms);const N=[A,Z,k];dessine(N,tr);montre=N;if(tr.x===1)finit()}
+      else if(sale){sale=false;dessine(tr.avant)}
+      menage();return relance();
+    }
+    const c=mod(az,360)/D.pas,i=Math.round(c)%D.n;let N=null;
+    if(repos&&grand&&Math.abs(c-Math.round(c))<1e-3&&la(i)&&D.a[i].g){
+      const H=tuile(i,1);if(H){N=[H,null,0];const m=montre;if(m&&!m[0].g&&!m[1]&&m[0].i===i&&m[0].v===v&&!calme){tr={mode:3,avant:m,ms:320,az};return relance()}}
+    }
+    N=N||voisins();if(!N)return;
+    if(sale||!montre||montre[0]!==N[0]||montre[1]!==N[1]){sale=false;dessine(N);montre=N}
+    if(!repos){if(brut<200)allure(brut);const s=but!==null?but-az:doigt?doigt.s:-1;[1,2].forEach(k=>{const j=mod(Math.floor(c)+(s>0?1+k:-k),D.n);if(dispo(j))images(j,0)});relance()}else vues=duree=0;
+    menage();
+  }
+  function relance(){if(!anim&&D&&vu)anim=requestAnimationFrame(image)}
+
+  // Un choix : la villa se tourne vers ce qui change, puis change sous les yeux. debut : ce qui accompagne le changement dans la page.
+  let maj=()=>{};
+  function change(f,mode,ms,face,debut){
+    const fait=()=>{if(tr)finit();const m=montre&&D&&vu&&montre;v++;f();if(m)tr={mode,avant:m,ms,az,debut};else debut&&debut();sale=true;recolte();maj();relance()};
+    if(D&&vu&&face&&Math.abs(ecart(az,face[0]))>face[1])va(face[0],fait);else if(but!==null&&!doigt){const g=apres;apres=()=>{g&&g();fait()}}else fait();
+  }
+  const code=()=>['villa',F[E.f][0],B[E.b][0],...[...E.o].sort().map(k=>O[k][0]),...(E.s?['soir']:[])].join('-');
+  return{E,F,B,O,donnees,va,code,relance:()=>{sale=true;relance()},taille:()=>{taille();relance()},
+    recit:()=>`façade ${F[E.f][1].toLowerCase()}, bois ${B[E.b][1].toLowerCase()}${[...E.o].sort().map(k=>', '+O[k][1].toLowerCase()).join('')}`,
+    suit(f){maj=f;f()},choisit:{f:k=>k!==E.f&&change(()=>E.f=k,1,950),b:k=>k!==E.b&&change(()=>E.b=k,1,950,[300,75]),o:k=>change(()=>E.o.has(k)?E.o.delete(k):E.o.add(k),1,800,[O[k][3],O[k][4]]),s:d=>change(()=>E.s=!E.s,2,1500,null,d)},
+    // Une villa décrite par son adresse, par exemple villa-terre-noyer-piscine-soir.
+    lis(h){const m=/^#?(villa-[a-z-]+)$/.exec(h||'');if(!m)return false;const L=m[1].split('-'),q=T=>Math.max(0,T.findIndex(x=>L.includes(x[0])));if(tr)finit();E.f=q(F);E.b=q(B);E.o=new Set(O.map((x,k)=>L.includes(x[0])?k:-1).filter(k=>k>=0));E.s=L.includes('soir');v++;sale=true;recolte();maj(true);relance();return true},
+    voit(x,y=x){vu=x;pres=pres||y;if(y)recolte();if(x){sale=true;relance()}},set ouvert(x){ouvert=x;zoom=1;dy=0;taille();relance()},get ouvert(){return ouvert},
+    tour(){if(calme)return va(pose(az+45));ronde={de:az,a:az+ecart(az,pose(az))-360,t:0,ms:16000};but=null;relance()},arrete(){if(ronde)va(pose(az-4))},get tourne(){return!!ronde},
+    zoome(z){zoom=Math.max(1,Math.min(2.6,z));if(zoom===1)dy=0;taille();relance()},get zoom(){return zoom},
+    prend(x,y,t){ronde=null;but=null;apres=null;doigt={x,y,t,v:0,s:0,d:0}},
+    tire(x,y,t){const d=doigt;if(!d)return;const dx=x-d.x,q=(plat.clientWidth<700?.36:.24)/zoom,p=Math.max(8,t-d.t);az-=dx*q;d.v=d.v*.5-dx*q/p*.5;d.s=-Math.sign(dx)||d.s;if(zoom>1)dy=Math.max(-1,Math.min(1,dy-(y-d.y)/plat.clientHeight*2));d.x=x;d.y=y;d.t=t;d.d+=Math.abs(dx)+Math.abs(y-d.y);sale=true;relance()},
+    lache(t){const d=doigt;if(!d)return 0;doigt=null;vit=t-d.t>90?0:Math.max(-.5,Math.min(.5,d.v));but=pose(az+vit*300);relance();return d.d},
+    get course(){return doigt?doigt.d:0},pas(n){va(pose((but===null?az:but)+15*n))},incline(a){if(Math.abs(ecart(az,a))<.02)return;az=a;but=null;vit=0;sale=true;relance()},get pret(){return!!D},get angle(){return mod(Math.round(az),360)},
+    vignette(l=480,h=360){if(!montre||!D)return'';const x=document.createElement('canvas'),g=x.getContext('2d'),q=toile.width-cote*rap,e=Math.min(l/(D.l*ech*.97),h/(D.h*ech*.94));x.width=l;x.height=h;dessine(montre);g.drawImage(toile,l/2-q*e/2,h/2-toile.height*e/2,toile.width*e,toile.height*e);try{return x.toDataURL('image/webp',.82)}catch{return''}},
+    libere(){if(!D)return;if(tr)finit();P.forEach(jette);I.forEach(x=>J.gl.deleteTexture(x.t));P.clear();I.clear();montre=null;sale=true},
+    perd(){D=null;J=null;pret=null;I.clear();P.clear();R.clear();montre=null;tr=null}
+  };
+})();
+
+/* ---- composer sa villa : les réglages, dans la page et en plein écran ---- */
+const atelier=(()=>{
+  const C=$('atl'),plat=$('plat'),toile=$('tour'),lieu=$('lieu'),scn=$('scn'),geste=document.createElement('p'),{E,F,B,O}=villa,G=[['f','Façade',F],['b','Bois',B],['o','Extérieur',O]],trait=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const IC={piscine:'M2 16.5c1.7 0 1.7-1.3 3.4-1.3s1.7 1.3 3.3 1.3 1.7-1.3 3.3-1.3 1.7 1.3 3.3 1.3 1.7-1.3 3.4-1.3 1.6 1.3 3.3 1.3M2 20.5c1.7 0 1.7-1.3 3.4-1.3s1.7 1.3 3.3 1.3 1.7-1.3 3.3-1.3 1.7 1.3 3.3 1.3 1.7-1.3 3.4-1.3 1.6 1.3 3.3 1.3M8 12.5V5a2 2 0 0 1 4 0M15 12.5V5a2 2 0 0 1 4 0M8 9h7',solaire:'M5.5 6h13l3 11h-19zM12 6v11M8.7 6 7.3 17M15.3 6l1.4 11M4.2 11h15.6M12 17v4M8 21h8',reservoir:'M7 4.5C7 3.1 17 3.1 17 4.5V13H7zM7 7.3h10M7 10.2h10M7.5 13 6 22M16.5 13 18 22M6.9 17.5h10.2M12 13v4.5',abri:'M2.5 6.5 21.5 4v2.5l-19 2.5zM4.5 9v12M19.5 7v14M7.5 19.5v-3l1.7-3.5h5.6l1.7 3.5v3zM7.5 16.5h9M9.3 19.5V21M14.7 19.5V21'};
+  const rond=(g,x,k)=>`<button data-g="${g}" data-k="${k}" aria-pressed="false">${g==='o'?`<i>${trait(IC[x[0]])}</i>`:`<i style="background-image:url(tour/e-${x[0]}.webp)"></i>`}<span>${x[1]}</span></button>`;
+  C.querySelector('.ongs').innerHTML=G.map(([g,n],k)=>`<button role="tab" id="o-${g}" aria-controls="g-${g}" aria-selected="${!k}">${n}</button>`).join('');
+  $('grps').innerHTML=G.map(([g,n,L],k)=>`<div class="grp${k?'':' on'}" id="g-${g}" role="tabpanel" aria-labelledby="o-${g}"><h3>${n} <span></span></h3><div class="ecs ${g}">${L.map((x,k)=>rond(g,x,k)).join('')}</div></div>`).join('');
+  document.querySelector('[data-ec]').innerHTML=F.map((x,k)=>rond('f',x,k)).join('');geste.id='geste';geste.textContent='Faites glisser pour tourner';scn.append(geste);
+  C.querySelectorAll('.ongs button').forEach(b=>b.onclick=()=>{C.querySelectorAll('.ongs button').forEach(x=>x.setAttribute('aria-selected',x===b));C.querySelectorAll('.grp').forEach(x=>x.classList.toggle('on',x.id==='g-'+b.id.slice(2)))});
+
+  let touchee=false,rdv=0;
+  const pret=()=>!!self.WebGL2RenderingContext&&!document.body.classList.contains('sans3d'),touche=()=>{touchee=true;geste.classList.add('off')};
+  const nuit=()=>document.querySelectorAll('.nv').forEach(x=>x.classList.toggle('nuit',E.s));
+  const adresse=()=>{if(C.open)try{history.replaceState(history.state,'','#'+villa.code())}catch{}};
+  // vite : tout change d'un coup, le fond aussi.
+  villa.suit(vite=>{
+    if(vite)nuit();
+    document.querySelectorAll('.ecs [data-g]').forEach(b=>{const k=+b.dataset.k,g=b.dataset.g;b.setAttribute('aria-pressed',g==='o'?E.o.has(k):E[g]===k)});
+    G.forEach(([g,,L])=>$('g-'+g).querySelector('h3 span').textContent=g==='o'?[...E.o].sort().map(k=>O[k][1]).join(', '):L[E[g]][1]);
+    document.querySelectorAll('[data-jn]').forEach(b=>b.innerHTML=trait(E.s?'M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19':'M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z')+`<span>${E.s?'De jour':'Le soir'}</span>`);
+    $('garde').textContent='Garder';adresse();
+  });
+  document.addEventListener('click',e=>{const b=e.target.closest('.ecs [data-g],[data-jn],[data-co]');if(!b)return;if('co' in b.dataset)return ouvre();touche();if('jn' in b.dataset)villa.choisit.s(nuit);else villa.choisit[b.dataset.g](+b.dataset.k)});
+
+  // Au doigt, à la souris, au clavier.
+  const doigts=new Map(),dire=()=>{const a=villa.angle;toile.setAttribute('aria-valuenow',a);toile.setAttribute('aria-valuetext',['Côté droit','Arrière','Côté gauche','Avant'][Math.floor(((a+45)%360)/90)])};
+  let double=0,glisse=false;
+  // Le geste peut partir du bouton « Entrer » : il ne devient un clic que si le doigt n'a pas bougé.
+  plat.addEventListener('pointerdown',e=>{if(e.button||!villa.pret)return;doigts.set(e.pointerId,[e.clientX,e.clientY]);if(doigts.size===1){villa.prend(e.clientX,e.clientY,e.timeStamp);glisse=false}else glisse=true;plat.classList.add('tire');if(e.target===toile)try{toile.setPointerCapture(e.pointerId)}catch{}});
+  plat.addEventListener('pointermove',e=>{const d=doigts.get(e.pointerId);if(!d)return;
+    if(doigts.size===2){const o=[...doigts].find(([i])=>i!==e.pointerId)[1];if(C.open)villa.zoome(villa.zoom*Math.hypot(e.clientX-o[0],e.clientY-o[1])/(Math.hypot(d[0]-o[0],d[1]-o[1])||1))}else villa.tire(e.clientX,e.clientY,e.timeStamp);
+    if(Math.abs(e.clientX-d[0])>3)touche();if(!glisse&&villa.course>7){glisse=true;try{toile.setPointerCapture(e.pointerId)}catch{}}doigts.set(e.pointerId,[e.clientX,e.clientY])});
+  ['pointerup','pointercancel'].forEach(n=>plat.addEventListener(n,e=>{if(!doigts.delete(e.pointerId))return;if(doigts.size){const [x,y]=[...doigts.values()][0];return villa.prend(x,y,e.timeStamp)}plat.classList.remove('tire');const long=villa.lache(e.timeStamp);dire();if(n==='pointercancel'||glisse||long>7||e.target!==toile)return;
+    if(!C.open)return ouvre();if(e.timeStamp-double<320){double=0;villa.zoome(villa.zoom>1.2?1:1.9)}else double=e.timeStamp}));
+  toile.addEventListener('wheel',e=>{if(!C.open)return;e.preventDefault();villa.zoome(villa.zoom*Math.exp(-e.deltaY*.0014))},{passive:false});
+  toile.addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();e.stopPropagation();touche();villa.pas(k);setTimeout(dire,700)}else if(e.key==='Enter'&&!C.open)ouvre();else if(C.open&&/^[+-]$/.test(e.key))villa.zoome(villa.zoom*(e.key==='+'?1.25:.8))});
+  $('ronde').onclick=()=>{touche();villa.tourne?villa.arrete():villa.tour()};
+
+  // h : villa décrite par son adresse ; f : façade choisie ailleurs dans la page.
+  function ouvre(h,f){
+    if(C.open)return;if(!pret())return ouvreFiche(par('villa'));if(h){villa.lis(h);$('aff').fetchPriority='high'}if(F.some(x=>x[0]===f)&&F[E.f][0]!==f)villa.lis(villa.code().replace(/^villa-[a-z]+/,'villa-'+f));vient($('aff'));villa.donnees().catch(repli);
+    const r=plat.getBoundingClientRect(),vue=r.bottom>60&&r.top<innerHeight-60;lieu.style.height=lieu.offsetHeight+'px';scn.prepend(plat);document.body.classList.add('fixe');dispatchEvent(new Event('plein'));C.showModal();empile(clot,'#'+villa.code());villa.ouvert=true;villa.voit(true);
+    if(vue&&!calme){const q=plat.getBoundingClientRect();plat.animate([{transform:`translate(${r.left+r.width/2-q.left-q.width/2}px,${r.top+r.height/2-q.top-q.height/2}px) scale(${Math.min(1.2,r.height/q.height)})`},{transform:'none'}],{duration:750,easing:'cubic-bezier(.2,.75,.2,1)'})}
+  }
+  function clot(){C.close();document.body.classList.remove('fixe');lieu.append(plat);lieu.style.height='';villa.ouvert=false;const r=lieu.getBoundingClientRect();villa.voit(r.bottom>0&&r.top<innerHeight,r.top<innerHeight*2&&r.bottom>-innerHeight)}
+  $('ax').onclick=retire;C.addEventListener('cancel',e=>{e.preventDefault();retire()});
+  // Sans carte graphique : l'image seule, et l'ancienne fiche.
+  function repli(){document.body.classList.add('sans3d');if(C.open){retire();ouvreFiche(par('villa'))}}
+  if(!pret())repli();plat.addEventListener('click',()=>{if(!pret())ouvreFiche(par('villa'))});
+  toile.addEventListener('webglcontextlost',e=>{e.preventDefault();villa.perd();toile.classList.remove('on');$('aff').classList.remove('off')});toile.addEventListener('webglcontextrestored',()=>villa.donnees().catch(repli));
+
+  const garde=()=>{const h=villa.code();if(PJ.some(x=>x.h===h))return false;PJ.push({n:'Villa composée',d:villa.recit(),h,im:villa.vignette()});majPJ(1);return true};
+  $('garde').onclick=()=>{garde();$('garde').textContent='Gardée'};
+  $('entre').onclick=e=>{if(!glisse||!e.detail)entrer($('entre'),'entree')};
+
+  // Loin de l'écran, elle rend sa mémoire.
+  new IntersectionObserver(([x])=>{if(!pret()||C.open)return;if(x.isIntersecting){vient($('aff'));villa.donnees().catch(repli)}else villa.libere()},{rootMargin:'110% 0px'}).observe(lieu);
+  new IntersectionObserver(([x])=>{if(!C.open)villa.voit(x.isIntersecting)}).observe(lieu);new ResizeObserver(()=>villa.taille()).observe(plat);addEventListener('visite',()=>villa.libere());
+  // Tant qu'on n'y a pas touché, elle tourne avec le défilement.
+  suivre.push(()=>{if(touchee||calme||C.open||!villa.pret)return;const r=lieu.getBoundingClientRect(),x=(r.top+retard+r.height/2)/innerHeight-.5;if(Math.abs(x)>1.1)return;villa.incline(300+50*x);clearTimeout(rdv);rdv=setTimeout(()=>touchee||C.open||villa.pas(0),160)});
+  // Lien vers une villa déjà composée.
+  if(/^#villa-/.test(location.hash)){const h=location.hash;try{history.replaceState(null,'',location.pathname+location.search)}catch{}setTimeout(()=>ouvre(h),0)}
+  return{ouvre,garde,pret,get ouvert(){return C.open}};
 })();
 
 /* ---- visite libre ---- */
@@ -948,12 +1327,12 @@ function aplat(toile,D){
   }
   function cadre(){l=V.clientWidth;h=V.clientHeight;if(!l)return;const r=Math.min(devicePixelRatio||1,(taille?820:1020)/focale()*z)*(marche&&peine?.6:1);W.width=Math.round(l*r);W.height=Math.round(h*r);sale=true}
   async function ouvre(n,vue){
-    if(!await charge(n))throw 0;dispatchEvent(new Event('visite'));document.body.classList.add('fixe');V.showModal();history.pushState({f:1},'');cadre();
+    if(!await charge(n))throw 0;dispatchEvent(new Event('visite'));document.body.classList.add('fixe');V.showModal();empile(clot);cadre();
     cap=vue?vue[3]:P[n][1][0];haut=vue?vue[4]:P[n][1][1];z=vue?1:P[n][1][2]||1;vc=vh=0;marche=null;W.classList.remove('noir');aide.classList.remove('off');arrive(n);W.focus({preventScroll:true});tourne=calme?0:performance.now()+900;tp=0;requestAnimationFrame(tic);
   }
-  const clot=()=>{V.close();document.body.classList.remove('fixe');marche=null;but='';doigts.clear();T.forEach(t=>{gl.deleteTexture(t.tex);gl.deleteBuffer(t.buf)});T.clear();relance()},ferme=()=>{if(!V.open)return;clot();if(history.state&&history.state.f)history.back()};
-  $('vx').onclick=ferme;V.addEventListener('cancel',e=>{e.preventDefault();ferme()});addEventListener('popstate',()=>{if(V.open)clot()});
-  $('vi').onclick=async()=>{const b=$('vi'),t=b.textContent;if(b.dataset.o)return;b.dataset.o=1;const s=setTimeout(()=>b.textContent='Chargement',250);await ouvre('sejour',finFilm()).catch(()=>{});clearTimeout(s);b.textContent=t;delete b.dataset.o};
+  const clot=()=>{V.close();document.body.classList.toggle('fixe',!!document.querySelector('dialog[open]'));marche=null;but='';doigts.clear();T.forEach(t=>{gl.deleteTexture(t.tex);gl.deleteBuffer(t.buf)});T.clear();relance();if(atelier.ouvert)villa.relance()},ferme=()=>{if(V.open)retire()};self.visiteDans=ouvre;
+  $('vx').onclick=ferme;V.addEventListener('cancel',e=>{e.preventDefault();ferme()});
+  $('vi').onclick=()=>entrer($('vi'),'sejour',finFilm());
   // Depuis le menu : on arrive par le jardin. Sans WebGL, le lien mène au film.
   document.querySelectorAll('[data-visite]').forEach(a=>a.onclick=async e=>{e.preventDefault();const s=a.querySelector('small'),t=s.textContent;s.textContent='Chargement';const ok=await charge('jardin').catch(()=>false);s.textContent=t;menu(false);if(ok)ouvre('jardin').catch(()=>{});else location.hash='film'});
   addEventListener('fin-film',()=>donnees().then(()=>fichier('sejour')).catch(()=>{}));
@@ -977,7 +1356,7 @@ function aplat(toile,D){
 /* ---- phrase, camion ---- */
 $('ph').innerHTML=$('ph').textContent.split(' ').map(m=>`<i>${m}</i>`).join(' ');
 suivre.push(()=>{const r=$('ph').getBoundingClientRect(),n=$('ph').children,k=(innerHeight*.86-r.top)/(innerHeight*.5)*n.length;for(let i=0;i<n.length;i++)n[i].classList.toggle('on',i<k)});
-suivre.push(()=>{const m=$('route'),r=m.getBoundingClientRect();if(r.top>innerHeight+200||r.bottom<-200)return;const k=borne((innerHeight-r.top-retard)/(innerHeight*.62)),e=1-Math.pow(1-k,3);m.firstChild.style.transform=calme?'':`translateX(${(1-e)*105}%)`});
+suivre.push(()=>{const m=$('route'),r=m.getBoundingClientRect();if(calme||r.top>innerHeight+100||r.bottom<-100)return;m.querySelector('img').style.transform=`scale(${(1.14-.14*borne((innerHeight-r.top-retard)/(innerHeight+r.height*.2))).toFixed(4)})`});
 let att=0,tp=0;
 function suis(t){
   const brut=t-tp,dt=Math.min(40,brut||16);tp=t;att=0;encore=false;
@@ -991,7 +1370,43 @@ function relance(){if(!att)att=requestAnimationFrame(suis)}
 const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vu');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 
-$('fo').onsubmit=e=>{e.preventDefault();const a=document.createElement('a');a.target='_blank';a.rel='noopener';a.href=wa(`Bonjour TIDJANI & Co, je m'appelle ${$('cn').value.trim()}. Projet : ${$('cp').value.toLowerCase()}. ${$('cd').value.trim()}${PJ.length?`\nMa sélection : ${PJ.map(x=>`${x.n} (${x.d})`).join(', ')}`:''}`.trim());a.click()};
+/* ---- demande de devis ---- */
+// Questions par type de projet : titre, réponses, m : plusieurs réponses possibles.
+const DEBUT=['Début',['Dès que possible','Dans 3 mois',"Dans l'année"]],TERRAIN=['Terrain',['Déjà acheté','En recherche']],SURFACE=['Surface du terrain',['Moins de 300 m²','300 à 600 m²','Plus de 600 m²']],CHAMBRES=['Chambres',['1','2','3','4','5','6 et plus']];
+const QU={
+  construire:['Construire',[['Bâtiment',['Villa','Immeuble','Commerce']],TERRAIN,SURFACE,CHAMBRES,DEBUT]],
+  plans:['Dessiner des plans',[['Besoin',['Plans','Permis de construire','Rendus 3D'],'m'],TERRAIN,SURFACE,CHAMBRES]],
+  amenager:['Aménager',[['Pièces',['Salon','Cuisine','Chambre','Salle de bain','Bureau'],'m'],['Logement',['Neuf','Déjà habité']],DEBUT]],
+  renover:['Rénover',[['Travaux',['Extension','Façade','Toiture','Intérieur'],'m'],DEBUT]],
+  louer:['Louer',[['Matériel',['Grue','Camion-benne','Échafaudage','Autre'],'m'],['Durée',['Une journée','Une semaine','Un mois','Plus longtemps']],['Opérateur',['Avec','Sans']],DEBUT]]
+};
+(()=>{
+  const V=$('dv'),fo=$('fo'),qs=$('qs'),R={};let type='construire';
+  const puces=(L,choix,m)=>L.map(x=>`<button type="button" aria-pressed="${choix(x)}">${x}</button>`).join('');
+  $('types').innerHTML=Object.entries(QU).map(([k,q])=>`<button type="button" data-dv="${k}">${q[0]}</button>`).join('');
+  function peint(){
+    qs.innerHTML=`<fieldset data-q="type"><legend>Votre projet</legend><div class="op">${Object.entries(QU).map(([k,q])=>`<button type="button" data-t="${k}" aria-pressed="${k===type}">${q[0]}</button>`).join('')}</div></fieldset>`+
+      QU[type][1].map(([t,L,m])=>`<fieldset data-q="${t}"${m?' data-m':''}><legend>${t}</legend><div class="op">${puces(L,x=>(R[t]||[]).includes(x))}</div></fieldset>`).join('');
+  }
+  qs.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t){type=b.dataset.t;peint();qs.querySelector(`[data-t=${type}]`).focus({preventScroll:true});return}
+    const f=b.closest('fieldset'),t=f.dataset.q,x=b.textContent,a=R[t]||[],on=a.includes(x);R[t]='m' in f.dataset?on?a.filter(y=>y!==x):[...a,x]:on?[]:[x];f.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',R[t].includes(y.textContent)))};
+  // Ce qui a été gardé part avec la demande.
+  const lien=h=>(/github\.io$/.test(location.hostname)?location.origin+location.pathname:SITE)+'#'+h;
+  devisListe=()=>{$('dl').innerHTML='';PJ.forEach((x,i)=>{const l=document.createElement('li'),im=new Image,t=document.createElement('span'),b=document.createElement('button');im.src=x.im||`img/${x.i||'villa-creme'}-s.webp`;im.alt='';t.innerHTML='<b></b><small></small>';t.firstChild.textContent=x.n;t.lastChild.textContent=x.d;b.type='button';b.textContent='Retirer';b.setAttribute('aria-label','Retirer '+x.n);b.onclick=()=>{PJ.splice(i,1);majPJ()};l.append(im,t,b);$('dl').append(l)})};
+  function message(){
+    const L=['Bonjour TIDJANI & Co, je souhaite un devis.','',`Projet : ${QU[type][0].toLowerCase()}`];QU[type][1].forEach(([t])=>{if(R[t]&&R[t].length)L.push(`${t} : ${R[t].join(', ').toLowerCase().replace('rendus 3d','rendus 3D')}`)});
+    const v=$('cl').value.trim(),d=$('cd').value.trim();if(v)L.push(`Lieu : ${v}`);if(d)L.push(`Précisions : ${d}`);
+    if(PJ.length){L.push('');PJ.forEach(x=>{L.push(`• ${x.n} : ${x.d}`);if(x.h)L.push(lien(x.h))})}
+    return L.concat('',`Nom : ${$('cn').value.trim()}`).join('\n');
+  }
+  ouvreDevis=(t,rep)=>{
+    if(V.open)return;if(QU[t])type=t;Object.entries(rep||{}).forEach(([k,v])=>R[k]=[].concat(v));peint();devisListe();V.showModal();V.scrollTop=0;document.body.classList.add('fixe');$('de').textContent='';empile(()=>{V.close();document.body.classList.toggle('fixe',!!document.querySelector('dialog[open]'))});
+  };
+  $('dx').onclick=retire;V.addEventListener('cancel',e=>{e.preventDefault();retire()});
+  document.addEventListener('click',e=>{const a=e.target.closest('[data-dv]');if(!a)return;e.preventDefault();if(M.classList.contains('on'))menu(false);if(a.id==='ad')atelier.garde();if(T.open)T.close();ouvreDevis(a.dataset.dv||type,a.rep)});
+  fo.onsubmit=e=>{e.preventDefault();const a=document.createElement('a');a.target='_blank';a.rel='noopener';a.href=wa(message());a.click();$('de').textContent="La demande s'ouvre dans WhatsApp."};
+  $('ad').rep={Bâtiment:'Villa'};peint();
+})();
 
 /* ---- images : ce qui se voit d'abord arrive d'abord ---- */
 document.querySelectorAll('main img').forEach(arrive);
